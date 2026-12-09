@@ -111,30 +111,34 @@ export const copy = {
     visitQuestions: 'Bisitan, egun bat euskaraz nola iragaten den eta bazkariak eta haurtzaindegia nola antolatzen diren azalduko dizuegu. Kotizazioaz, batzordeen hautuaz eta bestetako lan txandez ere mintzatzen ahalko gara.',
     welcomeTitle: 'Beste familia bat ondoan',
     welcomeBody: 'Harreman batzordeko burasoek familia berriei ongietorria egiten diete. Ikasturtean zehar, galderak nori egin jakiten eta ikastolako bizitzan zuen lekua aurkitzen laguntzen dizuete.',
-    gatherings: 'Nola antolatzen dira batzordeak?',
-    commissionIntro: 'Familia bakoitzari batzorde batean izena ematea eskatzen diogu. Batzordeko burasoek urteko lana antolatzen dute. Besta egunetan, familia guziek txandaka parte hartzen dute.',
-    commissionGroups: [
-      { title: 'Errobi Ikastolan', entries: [
-        ['Besta Taldea', 'Biper Bestako zikiroa antolatzen du, besteak beste. Burasoek mahaiak ezartzen eta bazkaria zerbitzatzen dute. Etekinak ikastolako gastuak ordaintzeko dira.'],
-        ['Harreman', 'Familia berriei ongietorria egiten die sartzeko kafean, ate idekiak prestatzen ditu eta ikastolako hitzorduen berri ematen du.'],
-        ['Txintxuketa', 'Batzordeko burasoek ikastolako egoitza zaintzen dute eta behar diren konponketak egiten dituzte.'],
-        ['Garbiketa', 'Burasoen garbiketa txandak antolatzen ditu eta behar den materiala prestatzen du.'],
-        ['Jantegi', 'Jantokiari buruzko galderak biltzen ditu eta ikastolaren eta jantokiko taldearen arteko lotura egiten du.'],
-        ['Pedagogia Taldea', 'Burasoek etxean edo ikastolan hezkuntzari buruz dituzten galderen inguruan solasaldiak antolatzen ditu.'],
-        ['Herri Urratseko arropen salmenta', 'Herri Urratseko arropen salmenta antolatzen du Kanbon. Salmenten zati bat ikastolarentzat da.'],
-        ['Bixkotxak', 'Ikastolako 2021eko gidan, euskal bixkotxen salmenta antolatzen duen taldearen izena da.']
-      ] },
-      { title: 'Beste ikastolekin batera', entries: [
-        ['Herri Urrats', 'Seaskaren besta prestatzen parte hartzen du eta besta egunean Errobiko burasoen lan txandak antolatzen ditu.'],
-        ['Ikastolen Kontseilua', 'Errobiko ordezkariek beste ikastoletako ordezkariekin batera erabakitzen dituzte Seaskaren norabideak eta aurrekontua.'],
-        ['Integrazio Batzordea', 'Desgaitasuna duten haurrak ikastolan eskolatzeko eta haien familiak laguntzeko lan egiten du.'],
-        ['Egoitza', 'Ikastolen eraikuntza eta berritze proiektuak aztertzen ditu eta Seaskari proposamenak egiten dizkio.'],
-        ['Euskaraz Bizi', 'Euskara ikastolatik kanpo ere erabiltzeko aukerak sortzen ditu, hala nola familien arteko topaketak eta euskarazko haur liburuen salmentak.']
-      ] }
+    chartTitle: 'Nola antolatzen da ikastola?',
+    chartSource: 'Harrera liburuxka · 2021 · 10. orrialdea',
+    chartLink: 'Jatorrizko eskema handitu (frantsesez)',
+    chartSteps: [
+      ['Biltzar nagusia', 'Buraso guziek dute hitza. Kontuak eta batzordeen lana aztertzen dituzte, elkartearen norabidea erabakitzen dute eta bulegoa hautatzen dute. Errobik ordezkariak ditu Seaskako Ikastolen Kontseiluan.'],
+      ['Bulegoa', 'Elkartearen administrazioaz eta aurrekontuaz arduratzen da. Biltzar nagusiaren erabakiak gauzatzeko, irakasleen eta batzordeen ordezkariekin biltzen da.'],
+      ['Batzordeak', 'Familia bakoitzeko pertsona batek batzorde batean izena ematen du. Burasoek taldean antolatzen dituzte ikasturteko proiektuak eta eguneroko lanak.']
     ],
+    gatherings: 'Liburuxkako hamar batzordeak',
+    commissions: [
+      ['Pedagogia', 'Ikastolako hezkuntza gaiei buruzko solasaldiak antolatu.'],
+      ['Besta Taldea', 'Bestak, animazioak eta salmentak antolatu, ikastolako gastuak ordaintzen laguntzeko.'],
+      ['Garbiketa', 'Lokalen garbiketa antolatu eta familien txandak prestatu.'],
+      ['Euskaraz Bizi', 'Euskararen erabilera sustatu, topaketen, animazioen eta salmenten bidez.'],
+      ['Txintxuketa', 'Ikastolako egoitza zaindu eta behar diren konponketak egin.'],
+      ['Jantegi', 'Ikastolaren eta jantokiko taldearen arteko lotura egin.'],
+      ['Harreman', 'Familiei eta ikastolatik kanpokoei berriak eman, tresna digitalak kudeatu eta ate idekiak antolatu.'],
+      ['Bixkotxak', 'Euskal bixkotxen salmentak antolatu.'],
+      ['Herri Urrats', 'Herri Urratseko arropen salmenta antolatu. Salmenten zati bat ikastolarentzat da.'],
+      ['Integrazio Batzordea', 'Desgaitasuna duten haurren eskolatzea sustatu eta haien familiak lagundu.']
+    ],
+    shiftsTitle: 'Txandak eta bestak',
+    shiftsBody: 'Batzordeek lana prestatzen dute eta familia guziek beren txanda hartzen dute. Biper Bestan, adibidez, batzuek zikiroko mahaiak ezartzen dituzte eta besteek bazkaria zerbitzatzen dute. Garbiketa eta bixkotxen salmentak ere familien artean banatzen dira.',
+    networkTitle: 'Beste ikastolekin batera',
+    networkBody: 'Errobiko burasoek Herri Urrats bestako lan txandak ere antolatzen dituzte. Egoitza batzordean, ikastolen eraikuntza eta berritze proiektuak aztertzen dira.',
     dailyIntro:'Hemen aurkituko dituzue ikastolako egunaren antolatzeko behar diren argibideak.',
     assocIntro:'Kanbon, burasoek elkarrekin kudeatzen dute ikastola. Urtean zehar antolatzen dituzten besten eta salmenten etekinek, familien kotizazioekin batera, ikastolaren eguneroko gastuak ordaintzen laguntzen dute. Horrela, ondoko haur belaunaldiek ere Kanbon euskaraz ikasten ahalko dute.',
-    assocHeading:'Burasoek nola hartzen dituzte erabakiak?',assocBody:'Biltzar nagusian, burasoek kontuak aztertzen dituzte, elkartearen norabidea erabakitzen dute eta bulegoa hautatzen dute. Bulegoak erabaki horiek gauzatzen ditu, batzordeetako eta irakasle taldeko ordezkariekin. Elkarteak ditu, besteak beste, ama ikastolako laguntzaileak enplegatzen eta ikasmateriala erosten.',
+    assocHeading:'Zer hartzen du elkarteak bere gain?',assocBody:'Burasoen elkarteak ama ikastolako laguntzaileak enplegatzen ditu, ikasmateriala erosten du eta kontuak kudeatzen ditu. Burasoek antolatutako besten etekinek gastu horiek ordaintzen laguntzen dute.',
     gift:'Ikastola lagundu',giftIntro:'Dohaintzek, kotizazioek eta besten etekinek ikastolako gastuak ordaintzen laguntzen dute, hala nola ikasmateriala eta eskola-ateraldien zati bat.',giftAction:'Dohaintza egin HelloAsson',
     contactHeading:'Elkar ezagut dezagun',contactIntro:'Zuen haurraren eskolatzea prestatzen ari zarete? Idatzi edo deitu ikastolara. Taldearekin hitz egin eta izena emateko urratsak ezagutzen ahalko dituzue.',
     emailAction:'Emailez idatzi',call:'Deitu', visit:'Ikastolara etorri', directions:'Ibilbidea ikusi',
@@ -172,30 +176,34 @@ export const copy = {
     visitQuestions: 'La visite est aussi le moment de poser vos questions sur une journée en euskara, les repas ou la garderie. Nous pourrons aussi vous expliquer la cotisation, le choix d’une commission et les tours de travail lors des fêtes.',
     welcomeTitle: 'Une famille pour vous accueillir',
     welcomeBody: 'Les parents de la commission Harreman accueillent les nouvelles familles. À la rentrée et au fil de l’année, vous avez ainsi quelqu’un à qui poser vos questions et qui peut vous présenter d’autres parents.',
-    gatherings: 'Comment fonctionnent les commissions ?',
-    commissionIntro: 'Nous demandons à chaque famille de rejoindre une commission. Les parents qui en font partie organisent son travail sur l’année. Les jours de fête, toutes les familles se relaient en prenant un tour de travail, une txanda.',
-    commissionGroups: [
-      { title: 'À Errobi Ikastola', entries: [
-        ['Besta Taldea · Fêtes', 'Pour le zikiro de Biper Besta, la commission organise le repas. Les parents se relaient pour dresser les tables et assurer le service. Le bénéfice contribue aux frais de l’école.'],
-        ['Harreman · Accueil et communication', 'Les parents accueillent les nouvelles familles au café de rentrée, préparent les portes ouvertes et font connaître les rendez-vous de l’ikastola.'],
-        ['Txintxuketa · Entretien', 'Les parents entretiennent les locaux et se chargent des réparations.'],
-        ['Garbiketa · Ménage', 'La commission organise les tours de ménage des familles et prévoit le matériel nécessaire.'],
-        ['Jantegi · Cantine', 'La commission fait le lien entre l’ikastola et l’équipe de la cantine pour les questions qui concernent les repas.'],
-        ['Pedagogia Taldea · Pédagogie', 'Les parents organisent des rencontres pour discuter des questions d’éducation qui se posent à la maison ou à l’ikastola.'],
-        ['Herri Urrats · Vente de vêtements', 'Les parents organisent à Cambo la vente des vêtements Herri Urrats. Une part des ventes revient à l’ikastola.'],
-        ['Bixkotxak · Gâteaux basques', 'Dans le guide de l’école de 2021, Bixkotxak désigne le groupe chargé d’organiser les ventes de gâteaux basques.']
-      ] },
-      { title: 'Avec les autres ikastolas', entries: [
-        ['Herri Urrats · Organisation de la fête', 'Les parents participent à la préparation de la fête de Seaska et coordonnent les tours de travail des familles d’Errobi le jour venu.'],
-        ['Ikastolen Kontseilua · Conseil des ikastolas', 'Les représentants d’Errobi portent la voix de l’école au conseil, où les ikastolas décident ensemble des orientations et du budget de Seaska.'],
-        ['Integrazio Batzordea · Inclusion', 'Les parents se mobilisent pour la scolarisation des enfants en situation de handicap dans les ikastolas et pour accompagner leurs familles.'],
-        ['Egoitza · Bâtiments scolaires', 'La commission étudie les projets de construction et de rénovation des ikastolas et soumet ses propositions à Seaska.'],
-        ['Euskaraz Bizi · Vivre en euskara', 'Les rencontres entre familles et les ventes de livres jeunesse en basque donnent aux enfants et aux parents des occasions de vivre la langue au-delà de l’école.']
-      ] }
+    chartTitle: 'Comment fonctionne l’ikastola ?',
+    chartSource: 'Livret d’accueil · 2021 · page 10',
+    chartLink: 'Agrandir le schéma du livret',
+    chartSteps: [
+      ['L’assemblée générale', 'Tous les parents ont voix au chapitre. Ils examinent les comptes et le travail des commissions, votent les orientations de l’association et élisent le bureau. Des parents représentent aussi Errobi au conseil des ikastolas de Seaska, Ikastolen Kontseilua.'],
+      ['Bulegoa · Le bureau', 'Il suit le budget et assure l’administration de l’association. Pour mettre en œuvre les décisions de l’assemblée générale, il réunit les représentants des commissions et de l’équipe enseignante.'],
+      ['Les commissions', 'Une personne par famille rejoint une commission. Ensemble, ces parents préparent les projets de l’année et organisent le travail dans leur domaine.']
     ],
+    gatherings: 'Les dix commissions du livret',
+    commissions: [
+      ['Pedagogia · Pédagogie', 'Organiser des débats et des temps de réflexion sur l’éducation à l’ikastola.'],
+      ['Besta Taldea · Fêtes', 'Préparer les fêtes, les animations et les ventes qui contribuent au financement de l’école.'],
+      ['Garbiketa · Ménage', 'Organiser le nettoyage des locaux et préparer le planning des familles.'],
+      ['Euskaraz Bizi · Vivre en euskara', 'Donner aux familles des occasions de pratiquer le basque à travers des rencontres, des animations et des ventes.'],
+      ['Txintxuketa · Entretien', 'Entretenir les locaux de l’école et effectuer les réparations.'],
+      ['Jantegi · Cantine', 'Faire le lien entre l’ikastola et l’équipe de la cantine.'],
+      ['Harreman · Communication', 'Informer les familles et le public, s’occuper des outils numériques et organiser les portes ouvertes.'],
+      ['Bixkotxak · Gâteaux basques', 'Organiser les ventes de gâteaux basques.'],
+      ['Herri Urrats · Vêtements', 'Organiser la vente des vêtements Herri Urrats, dont une part des recettes revient à l’ikastola.'],
+      ['Integrazio Batzordea · Inclusion', 'Favoriser la scolarisation des enfants en situation de handicap et accompagner leurs familles.']
+    ],
+    shiftsTitle: 'Les txandak, des tours de travail partagés',
+    shiftsBody: 'Les commissions préparent le travail, puis toutes les familles prennent leur tour. Au zikiro de Biper Besta, les unes dressent les tables, les autres servent le repas. Les familles se relaient aussi pour le ménage et les ventes de gâteaux basques.',
+    networkTitle: 'Avec les autres ikastolas',
+    networkBody: 'Des parents d’Errobi coordonnent aussi les tours de travail à la fête Herri Urrats. La commission Egoitza, elle, étudie les projets de construction et de rénovation des ikastolas.',
     dailyIntro:'Les repères pour organiser la journée de votre enfant à l’ikastola.',
     assocIntro:'À Cambo, les parents gèrent ensemble l’ikastola. Les bénéfices des fêtes et des ventes qu’ils organisent tout au long de l’année complètent les cotisations et financent le fonctionnement de l’école. Cet engagement permet aux enfants d’aujourd’hui et de demain d’y faire leur scolarité en basque.',
-    assocHeading:'Comment les parents prennent-ils les décisions ?',assocBody:'En assemblée générale, les parents examinent les comptes, votent les orientations de l’association et élisent le bureau. Le bureau met ces décisions en œuvre avec les représentants des commissions et de l’équipe enseignante. L’association emploie notamment les aides de maternelle et achète le matériel des classes.',
+    assocHeading:'Que prend en charge l’association ?',assocBody:'L’association des parents emploie les aides de maternelle, achète le matériel des classes et tient les comptes. Les recettes des fêtes organisées par les familles aident à couvrir ces dépenses.',
     gift:'Soutenir l’ikastola',giftIntro:'Avec les cotisations et les recettes des fêtes, les dons contribuent aux dépenses de l’école, notamment au matériel de classe et aux sorties scolaires.',giftAction:'Faire un don sur HelloAsso',
     contactHeading:'Faisons connaissance',contactIntro:'Vous préparez la scolarité de votre enfant ? Écrivez ou téléphonez à l’école pour échanger avec l’équipe et connaître les étapes de l’inscription.',
     emailAction:'Écrire à l’équipe',call:'Appeler',visit:'Venir à l’ikastola',directions:'Voir l’itinéraire',

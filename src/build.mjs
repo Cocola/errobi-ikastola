@@ -162,11 +162,22 @@ function render(lang, key, file) {
           <div class="community-spread">${printPhoto('feast', true)}
             <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p></div>
           </div>
-          <section class="gatherings"><h2>${t.gatherings}</h2><p>${t.commissionIntro}</p>
-            <div>${t.commissionGroups.map(group=>`<section><h3>${group.title}</h3><dl>
-              ${group.entries.map(([name,mission])=>`<dt>${name}</dt><dd>${mission}</dd>`).join('')}
-            </dl></section>`).join('')}</div>
+          <section class="school-chart"><h2>${t.chartTitle}</h2>
+            <div class="chart-layout">
+              <figure class="guide-print">
+                <a href="${asset('ikastola-antolaketa-2021.png')}" target="_blank" rel="noopener" aria-describedby="new-tab-hint">
+                  <img src="${asset('ikastola-antolaketa-2021.png')}" width="1551" height="2200" alt="" loading="lazy">
+                  <span>${t.chartLink} ${icon('external')}</span>
+                </a><figcaption>${t.chartSource}</figcaption>
+              </figure>
+              <div class="chart-steps">${t.chartSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
+            </div>
           </section>
+          <section class="gatherings"><h2>${t.gatherings}</h2>
+            <dl>${t.commissions.map(([name,mission])=>`<div><dt>${name}</dt><dd>${mission}</dd></div>`).join('')}</dl>
+          </section>
+          <section class="shift-note"><h2>${t.shiftsTitle}</h2><p>${t.shiftsBody}</p></section>
+          <details class="network-note"><summary>${t.networkTitle}</summary><p>${t.networkBody}</p></details>
           <section class="song-note"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
             ${link(school.donations,t.giftAction,'button','external')}</section>
         </article>`;
