@@ -1,0 +1,85 @@
+site/assets/errobi-medailoia.svg
+  s_5b87aae6df6a40::t_9f61ee307d12d1 1
+site/assets/style.css
+  s_5b87aae6df6a40::t_e4a5a6cefffdf8 58-62,68-73,93-97,99-105,111-118,120-133,192,197-207
+  s_5b87aae6df6a40::t_f272e9343dadf2 293
+  s_5b87aae6df6a40::t_d0ae2510512fab 39-48,63-65,234-256
+  s_5b87aae6df6a40::t_5d0d1637bb7949 134,136,160-163,217-218,233,305-325,327-337,349-350,352-366,422
+  s_5b87aae6df6a40::t_3c21226c3e5fcc 98,119,196
+  s_5b87aae6df6a40::t_cbec81a81746d5 144-159,226-232
+  s_5b87aae6df6a40::t_a05a9ad3c878ab 66,74-92,278,372-421
+  s_5b87aae6df6a40::t_db6222258ab44c 1-38,49-57,67,106-110,135,137-143,165-191,193-195,208-216,219-225,257-260
+  s_5b87aae6df6a40::t_4f98ea23f4a32a 164,261-277,279-292,294-304,326,338-339
+  s_5b87aae6df6a40::t_bc0b0fbf11f817 340-348,351,367-371
+README.md
+  s_5b87aae6df6a40::t_28a42690dc9994 1-6,8-11,14-21
+  s_5b87aae6df6a40::t_8f7ed4c42fb274 7,12-13
+site/assets/fonts/Quicksand-OFL.txt
+  s_5b87aae6df6a40::t_dfc07b5b64f5f3 1-93
+site/assets/menu.js
+  s_5b87aae6df6a40::t_6ca57c28805f75 2,5,30,32-33
+  s_5b87aae6df6a40::t_db6222258ab44c 1,10,13,15,27,34
+  s_5b87aae6df6a40::t_491fa13f3665f8 3-4,6-9,11-12,14,16-26,28-29,31,35-40,42-44,46-47
+  s_5b87aae6df6a40::t_d11848cd9abe78 41,45
+site/assets/decoration.svg
+  s_5b87aae6df6a40::t_da8f4054fbaf3c 1-5
+site/assets/album.js
+  s_5b87aae6df6a40::t_b6ab6d9c78356e 1-35
+site/assets/motion.js
+  s_5b87aae6df6a40::t_db6222258ab44c 1-2,31-32
+  s_5b87aae6df6a40::t_b6ab6d9c78356e 3,5,8,13-19,21-30
+  s_5b87aae6df6a40::t_d0ae2510512fab 4,6-7,9-12,20
+src/build.mjs
+  s_5b87aae6df6a40::t_c07a9c086e5498 2-3,5-25,29,31-32,37-41,47-49,68,81,83,115,128,141-144,146,148,157,168,184-191,193-195,213,217-226
+  s_5b87aae6df6a40::t_8f7ed4c42fb274 1,27,98-99
+  s_5b87aae6df6a40::t_6d41028a7b0cb0 42
+  s_5b87aae6df6a40::t_4f98ea23f4a32a 4,43,52,77,82,84,86,90-93,95-97,113-114,129,145,147,158-163,167,212
+  s_5b87aae6df6a40::t_bc0b0fbf11f817 196-211
+  s_5b87aae6df6a40::t_367af5354089f4 44-46,116-127,130-137
+  s_5b87aae6df6a40::t_b6ab6d9c78356e 30,33-36,85,100-112,140,214-215
+  s_5b87aae6df6a40::t_491fa13f3665f8 88-89,94,138-139,149-151,153-156,164-166,169-183,192,216
+  s_5b87aae6df6a40::t_dfea25a1240499 152
+  s_5b87aae6df6a40::t_f272e9343dadf2 87
+  s_5b87aae6df6a40::t_6ca57c28805f75 26,28,50-51,53-67,69-76,78-80
+vercel.json
+  s_5b87aae6df6a40::t_8afef431efea95 1-5
+.vercelignore
+  s_5b87aae6df6a40::t_8afef431efea95 1,3
+  s_5b87aae6df6a40::t_a7e83b5064c7bc 2
+site/assets/fonts/LeagueSpartan-OFL.txt
+  s_5b87aae6df6a40::t_dfc07b5b64f5f3 1-93
+.gitignore
+  s_5b87aae6df6a40::t_a7e83b5064c7bc 2,5-8
+  s_5b87aae6df6a40::t_e0b44ba108f1b3 4
+  s_5b87aae6df6a40::t_8afef431efea95 1,3
+src/content.mjs
+  s_5b87aae6df6a40::t_4f98ea23f4a32a 10,24-32,35,40,58-60
+  s_5b87aae6df6a40::t_dfea25a1240499 41-45,47,49-57
+  s_5b87aae6df6a40::t_b6ab6d9c78356e 17,21-23
+  s_5b87aae6df6a40::t_8afef431efea95 18-20
+  s_5b87aae6df6a40::t_2e7fc8e41a5c6a 11-16
+  s_5b87aae6df6a40::t_92ce7f4fd00e34 33-34,36,38-39,46,79-85,88-95,98-99,125-131,134-141,144-145
+  s_5b87aae6df6a40::t_6d41028a7b0cb0 37,48
+  s_5b87aae6df6a40::t_2f6edf4018d534 1-9,61-78,96-97,100-124,142-143,146-154
+  s_5b87aae6df6a40::t_7541f903e497f6 86-87,132-133
+site/assets/vendor/ScrollTrigger.min.js
+  s_5b87aae6df6a40::t_6fc61e42601f7e 1-11
+site/assets/vendor/gsap.min.js
+  s_5b87aae6df6a40::t_572649beb9cd89 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9d1f02b536cdbc151625ebdaa0927d3fd2120de7",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
