@@ -173,7 +173,26 @@ function render(lang, key, file) {
       case 'home':
         return poster()+quick()+immersion()+question+album()+action;
       case 'school':
-        return heading()+immersion()+'<div class="school-feature wrap">'+printPhoto('artwork', true)+question+'</div>'+action;
+        return `<section class="school-cover"><div class="page-head wrap">
+          <div><a class="back" href="${url('home')}">Errobi Ikastola</a>
+            <h1>${t.schoolHeading}</h1><p>${t.schoolIntro}</p>
+            ${link(url('contact'),t.contactAction,'button')}
+          </div>${printPhoto('plaque', true)}
+        </div></section>
+        <section class="school-learning wrap">
+          <h2>${t.learningTitle}</h2>
+          <div class="school-feature">
+            ${printPhoto('mosaic', true)}
+            <div class="school-lessons">${t.learningSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
+          </div>
+        </section>`+question+`<section class="school-network wrap">
+          <div><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p>
+            ${link(url('association'),t.parentsLink)}
+          </div>${cut('hostoa','school-leaf')}
+        </section>
+        <section class="school-practical"><div class="wrap"><h2>${t.practicalTitle}</h2></div>
+          ${quick()}<div class="wrap">${link(url('daily'),t.titles.daily)}</div>
+        </section>`+action;
       case 'daily':
         return heading()+quick()+`<article class="article wrap daily-story">
           <div class="editorial-spread">
