@@ -113,12 +113,14 @@ export const copy = {
     welcomeBody: 'Harreman batzordeko burasoek familia berriei ongietorria egiten diete. Ikasturtean zehar, galderak nori egin jakiten eta ikastolako bizitzan zuen lekua aurkitzen laguntzen dizuete.',
     chartTitle: 'Nola antolatzen da ikastola?',
     chartSource: 'Harrera liburuxka · 2021 · 10. orrialdea',
-    chartLink: 'Jatorrizko eskema handitu (frantsesez)',
-    chartSteps: [
-      ['Biltzar nagusia', 'Buraso guziek dute hitza. Kontuak eta batzordeen lana aztertzen dituzte, elkartearen norabidea erabakitzen dute eta bulegoa hautatzen dute. Errobik ordezkariak ditu Seaskako Ikastolen Kontseiluan.'],
-      ['Bulegoa', 'Elkartearen administrazioaz eta aurrekontuaz arduratzen da. Biltzar nagusiaren erabakiak gauzatzeko, irakasleen eta batzordeen ordezkariekin biltzen da.'],
-      ['Batzordeak', 'Familia bakoitzeko pertsona batek batzorde batean izena ematen du. Burasoek taldean antolatzen dituzte ikasturteko proiektuak eta eguneroko lanak.']
-    ],
+    chartLink: 'Jatorrizko eskema ikusi (frantsesez)',
+    chartRoles: {
+      assembly: ['Biltzar nagusia', 'Buraso guziek dute hitza. Kontuak eta batzordeen lana aztertzen dituzte, elkartearen norabidea erabakitzen dute eta bulegoa hautatzen dute.'],
+      bureau: ['Bulegoa', 'Elkartearen administrazioaz eta aurrekontuaz arduratzen da. Biltzar nagusiaren erabakiak gauzatzeko, irakasleen eta batzordeen ordezkariekin biltzen da.'],
+      commissionIntro: 'Familia bakoitzeko pertsona batek batzorde batean izena ematen du. Burasoek taldean antolatzen dituzte ikasturteko proiektuak eta eguneroko lanak.',
+      council: ['Ikastolen Kontseilua', 'Errobiko burasoen ordezkariek beste ikastoletako ordezkariekin batera erabakitzen dituzte Seaskaren norabideak eta aurrekontua.']
+    },
+    chartHint: 'Hautatu talde bat haren eginkizuna ezagutzeko.',
     gatherings: 'Liburuxkako hamar batzordeak',
     commissions: [
       ['Pedagogia', 'Ikastolako hezkuntza gaiei buruzko solasaldiak antolatu.'],
@@ -178,12 +180,14 @@ export const copy = {
     welcomeBody: 'Les parents de la commission Harreman accueillent les nouvelles familles. À la rentrée et au fil de l’année, vous avez ainsi quelqu’un à qui poser vos questions et qui peut vous présenter d’autres parents.',
     chartTitle: 'Comment fonctionne l’ikastola ?',
     chartSource: 'Livret d’accueil · 2021 · page 10',
-    chartLink: 'Agrandir le schéma du livret',
-    chartSteps: [
-      ['L’assemblée générale', 'Tous les parents ont voix au chapitre. Ils examinent les comptes et le travail des commissions, votent les orientations de l’association et élisent le bureau. Des parents représentent aussi Errobi au conseil des ikastolas de Seaska, Ikastolen Kontseilua.'],
-      ['Bulegoa · Le bureau', 'Il suit le budget et assure l’administration de l’association. Pour mettre en œuvre les décisions de l’assemblée générale, il réunit les représentants des commissions et de l’équipe enseignante.'],
-      ['Les commissions', 'Une personne par famille rejoint une commission. Ensemble, ces parents préparent les projets de l’année et organisent le travail dans leur domaine.']
-    ],
+    chartLink: 'Voir le schéma original',
+    chartRoles: {
+      assembly: ['L’assemblée générale', 'Tous les parents ont voix au chapitre. Ils examinent les comptes et le travail des commissions, votent les orientations de l’association et élisent le bureau.'],
+      bureau: ['Bulegoa · Le bureau', 'Il suit le budget et assure l’administration de l’association. Pour mettre en œuvre les décisions de l’assemblée générale, il réunit les représentants des commissions et de l’équipe enseignante.'],
+      commissionIntro: 'Une personne par famille rejoint une commission. Ensemble, ces parents préparent les projets de l’année et organisent le travail dans leur domaine.',
+      council: ['Ikastolen Kontseilua · Le conseil', 'Des parents y représentent Errobi. Avec les autres ikastolas, ils décident des orientations et du budget de Seaska.']
+    },
+    chartHint: 'Sélectionnez un groupe pour découvrir son rôle.',
     gatherings: 'Les dix commissions du livret',
     commissions: [
       ['Pedagogia · Pédagogie', 'Organiser des débats et des temps de réflexion sur l’éducation à l’ikastola.'],

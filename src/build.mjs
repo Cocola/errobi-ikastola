@@ -115,6 +115,27 @@ function render(lang, key, file) {
       </div>
     </section>`;
   }
+  function associationChart() {
+    const node = ([title, description], cls = '') => `<details class="chart-node ${cls}">
+      <summary>${escape(title)}</summary><p>${escape(description)}</p>
+    </details>`;
+    const roles = t.chartRoles;
+    return `<section class="school-chart" id="organigramme" aria-labelledby="chart-title">
+      <h2 id="chart-title">${t.chartTitle}</h2><p class="chart-hint">${t.chartHint}</p>
+      <div class="chart-board">
+        ${node(roles.assembly, 'chart-assembly')}
+        <div class="chart-branches">
+          ${node(roles.bureau, 'chart-bureau')}${node(roles.council, 'chart-council')}
+        </div>
+        <section class="chart-commissions"><h3>${t.gatherings}</h3>
+          <p>${roles.commissionIntro}</p>
+          <div class="chart-missions">${t.commissions.map(entry=>node(entry)).join('')}</div>
+        </section>
+        ${node([t.shiftsTitle,t.shiftsBody], 'chart-shifts')}
+      </div>
+      <p class="chart-source">${t.chartSource} · ${link(asset('ikastola-antolaketa-2021.png'),t.chartLink,'text-link','external')}</p>
+    </section>`;
+  }
   function immersion() {
     const scenes = t.scenes.map(([name, body], i) => `<article class="moment">
       <span class="icon-disc">${icon(['book','sun','dish'][i])}</span>
@@ -162,21 +183,7 @@ function render(lang, key, file) {
           <div class="community-spread">${printPhoto('feast', true)}
             <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p></div>
           </div>
-          <section class="school-chart"><h2>${t.chartTitle}</h2>
-            <div class="chart-layout">
-              <figure class="guide-print">
-                <a href="${asset('ikastola-antolaketa-2021.png')}" target="_blank" rel="noopener" aria-describedby="new-tab-hint">
-                  <img src="${asset('ikastola-antolaketa-2021.png')}" width="1551" height="2200" alt="" loading="lazy">
-                  <span>${t.chartLink} ${icon('external')}</span>
-                </a><figcaption>${t.chartSource}</figcaption>
-              </figure>
-              <div class="chart-steps">${t.chartSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
-            </div>
-          </section>
-          <section class="gatherings"><h2>${t.gatherings}</h2>
-            <dl>${t.commissions.map(([name,mission])=>`<div><dt>${name}</dt><dd>${mission}</dd></div>`).join('')}</dl>
-          </section>
-          <section class="shift-note"><h2>${t.shiftsTitle}</h2><p>${t.shiftsBody}</p></section>
+          ${associationChart()}
           <details class="network-note"><summary>${t.networkTitle}</summary><p>${t.networkBody}</p></details>
           <section class="song-note"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
             ${link(school.donations,t.giftAction,'button','external')}</section>
