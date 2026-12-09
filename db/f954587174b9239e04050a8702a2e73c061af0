@@ -1,0 +1,21 @@
+src/build.mjs
+  s_5b87aae6df6a40::t_97237818551f2e 163,165,168-169
+src/content.mjs
+  s_5b87aae6df6a40::t_93261e7fc3ca50 111,114-115,117-119,122-123,158,161-162,164-166,169-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dbf954587174b9239e04050a8702a2e73c061af0",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
