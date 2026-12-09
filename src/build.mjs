@@ -1,0 +1,227 @@
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path/posix';
+import { fileURLToPath } from 'node:url';
+import { copy, school, photographs } from './content.mjs';
+
+const output = fileURLToPath(new URL('../site/', import.meta.url));
+const domain = 'https://www.errobi-ikastola-kanbo.com';
+const primary = ['school', 'daily', 'association', 'contact'];
+const routes = Object.keys(copy.eu.urls);
+const pathFor = (lang, key) => join(lang, copy[lang].urls[key], 'index.html');
+const webPath = (lang, key) => '/' + pathFor(lang,key).replace(/index\.html$/, '');
+const escape = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const shapes = {
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  external:'<path d="M5 19 18 6M7 6h11v11"/>',
+  menu:'<path d="M3 8h18M3 16h18"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  dish:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 6-4 11h4"/>',
+  pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+  book:'<path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2ZM12 7v14"/>',
+  sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  mail:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+const icon = name => '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>';
+const decoration = await readFile(join(output, 'assets/decoration.svg'), 'utf8');
+const availableAssets = new Set(await readdir(join(output, 'assets')));
+const petals = decoration.replace('<svg ', '<svg class="petals" aria-hidden="true" focusable="false" ');
+
+
+function render(lang, key, file) {
+  const t = copy[lang], other = lang === 'eu' ? 'fr' : 'eu';
+  const newTab = lang === 'eu' ? 'Fitxa berri batean irekitzen da' : 'S’ouvre dans un nouvel onglet';
+  const externalAttrs = 'target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint"';
+  const link = (href, label, cls='text-link', symbol='arrow') =>
+    `<a class="${cls}" href="${escape(href)}" ${symbol === 'external' ? externalAttrs : ''}>${label}${icon(symbol)}</a>`;
+  const from = dest => relative(dirname(file),dest) || 'index.html';
+  const url = page => from(pathFor(lang,page));
+  const asset = name => from('assets/'+name);
+  const title = key === 'home' ? t.title : t.titles[key]+' · Errobi Ikastola';
+  const description = ({home:t.intro, school:t.schoolIntro, daily:t.dailyIntro, hours:t.hourIntro, meals:t.mealIntro, association:t.assocIntro, contact:t.contactIntro})[key];
+  const photo = '<img class="school-photo" src="'+asset('kanbo-720.webp')+'" srcset="'+asset('kanbo-720.webp')+' 720w, '+asset('kanbo-1440.webp')+' 1440w" sizes="(min-width: 860px) 48vw, 95vw" width="1440" height="823" alt="'+t.photo+'" fetchpriority="high">';
+  const logo = '<img class="logo" src="'+asset('errobi-medailoia.svg')+'" width="216" height="216" alt="Errobi Ikastola">';
+  function cut(name, position) {
+    return `<img class="print-cut cut-${position}" src="${asset(name+'.webp')}" alt="" aria-hidden="true" draggable="false">`;
+  }
+  function navLink(k) {
+    return '<a href="'+url(k)+'"'+(k === key ? ' aria-current="page"' : '')+'>'+t.titles[k]+'</a>';
+  }
+  const closeMenu = lang === 'eu' ? 'Itxi' : 'Fermer';
+  const header = `<header class="header">
+    <div class="header-ink" aria-hidden="true">${cut('hegoa','mast-right')}</div>
+    <div class="wrap top">
+      <a class="brand" href="${url('home')}" aria-label="${t.homeLabel}">${logo}</a>
+      <nav class="wide-nav" aria-label="${t.menu}">${primary.map(navLink).join('')}</nav>
+      <div class="head-tools">
+        <a class="language" lang="${other}" hreflang="${other}" href="${from(pathFor(other,key))}">${icon('globe')}${t.lang}</a>
+        <details class="nav-menu"><summary><span class="menu-lines" aria-hidden="true"></span><span class="open-label">${t.menu}</span><span class="close-label">${closeMenu}</span></summary>
+          <nav class="menu-board" aria-label="${t.menu}">
+            <div class="menu-paper"><div class="menu-pages">${primary.map(navLink).join('')}</div>
+              <div class="menu-quick">${link(url('hours'),t.titles.hours,'menu-shortcut','clock')}${link(url('meals'),t.titles.meals,'menu-shortcut','dish')}</div>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>`;
+
+  const introPrint = `<div class="print-intro" aria-hidden="true"><div class="intro-sign">${petals}<span>Errobi Ikastola</span></div></div>`;
+  function poster() {
+    return `<section class="poster-stage"><div class="hero wrap">
+      <div class="hero-copy"><h1>${t.hero[0]} <em>${t.hero[1]}</em></h1>
+        <p>${t.intro}</p>${link(url('contact'),t.contactAction,'button')}
+      </div>
+      <figure class="hero-figure"><div class="photo-mask">${photo}</div>
+        <figcaption>${icon('pin')}${t.place}</figcaption>
+        <span class="corner-spray spray-lower-left" aria-hidden="true">${petals}</span>
+      </figure>
+    </div></section>`;
+  }
+  function quick() {
+    return '<nav class="quick wrap" aria-label="'+t.quick+'">'+[['hours','clock',t.hoursHint],['meals','dish',t.mealHint]].map(([k,s,h])=>'<a class="shortcut" href="'+url(k)+'"><span class="icon-disc">'+icon(s)+'</span><span><strong>'+t.titles[k]+'</strong><small>'+h+'</small></span>'+icon('arrow')+'</a>').join('')+'</nav>';
+  }
+  function printPhoto(id, corner = false) {
+    const { file, width, height, source, credit: photographer, [lang]: [caption, alt] } = photographs[id];
+    if (!availableAssets.has(file + '.webp')) return '';
+    const label = lang === 'eu' ? 'Jatorrizko argitalpena' : 'Publication originale';
+    const lastSpace = caption.lastIndexOf(' ') + 1;
+    const linkedCaption = escape(caption.slice(0, lastSpace)) + '<span class="credit-end">' + escape(caption.slice(lastSpace)) + icon('external') + '</span>';
+    const credit = source ? `<a ${externalAttrs} href="${source}" aria-label="${escape(caption+' · '+label)}">${linkedCaption}</a>` : escape(caption);
+    return `<figure class="print-photo">
+      <div class="print-image"><img src="${asset(file+'.webp')}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${escape(alt)}">
+        ${corner ? '<span class="corner-spray spray-upper-right" aria-hidden="true">'+petals+'</span>' : ''}
+      </div>
+      <figcaption>${credit}${photographer ? '<small>© '+escape(photographer)+'</small>' : ''}</figcaption>
+    </figure>`;
+  }
+  function album() {
+    const photos = ['playground', 'firstAid', 'singing', 'library', 'artwork', 'gate', 'feast']
+      .filter(id => availableAssets.has(photographs[id].file + '.webp'));
+    const previous = lang === 'eu' ? 'Aitzineko argazkia' : 'Photo précédente';
+    const next = lang === 'eu' ? 'Ondoko argazkia' : 'Photo suivante';
+    return `<section class="album wrap" id="album" aria-labelledby="album-title">
+      <div class="album-heading"><h2 id="album-title">${lang === 'eu' ? 'Ikastola iruditan' : 'L’ikastola en images'}</h2>
+        <div class="album-controls" hidden>
+          <button type="button" class="album-prev" aria-controls="album-track" aria-label="${previous}">${icon('arrow')}</button>
+          <span class="album-count" aria-live="polite" aria-atomic="true">1 / ${photos.length}</span>
+          <button type="button" class="album-next" aria-controls="album-track" aria-label="${next}">${icon('arrow')}</button>
+        </div>
+      </div>
+      <div class="album-track" id="album-track" tabindex="0" role="group" aria-labelledby="album-title">
+        ${photos.map((id,i)=>printPhoto(id,i===0)).join('')}
+      </div>
+    </section>`;
+  }
+  function immersion() {
+    const scenes = t.scenes.map(([name, body], i) => `<article class="moment">
+      <span class="icon-disc">${icon(['book','sun','dish'][i])}</span>
+      <div><h3>${name}</h3><p>${body}</p></div>
+    </article>`).join('');
+    return `<section class="story wrap">
+      <div class="story-intro">
+        ${cut('hostoa','story-leaf')}${cut('hegoa','story-wing')}
+        <h2>${t.storyTitle}</h2><p>${t.storyIntro}</p>
+        ${key==='home'?link(url('school'),t.schoolAction):''}
+      </div>
+      <div class="moments">${scenes}</div>
+    </section>`;
+  }
+  const question = `<aside class="question wrap">
+    <div><h2>${t.question}</h2><p>${t.answer}</p></div>
+    ${cut('txoria','question')}
+  </aside>`;
+  const action = `<section class="action">
+    ${cut('hazia','action-seed')}${cut('hostoa','action-leaf')}
+    <div class="wrap action-inner"><h2>${t.quickContact}</h2>${link(url('contact'),t.contactAction,'button light')}</div>
+  </section>`;
+
+  const mobileContact = key === 'contact' ? '' :
+    `<div class="mobile-contact">${link(url('contact'),t.stickyContact,'button','mail')}</div>`;
+  const footer = '<footer class="footer"><div class="wrap"><a class="footer-brand" href="'+url('home')+'">Errobi Ikastola</a><p>'+t.foot+'</p><a '+externalAttrs+' href="https://seaska.eus/'+lang+'">'+t.seaska+icon('external')+'</a><a '+externalAttrs+' href="https://www.instagram.com/errobi_ikastola/">Instagram'+icon('external')+'</a></div></footer>';
+  const heading = (s=description) => '<section class="page-head wrap"><a class="back" href="'+url('home')+'">Errobi Ikastola</a><h1>'+t.titles[key]+'</h1><p>'+s+'</p></section>';
+  function main() {
+    switch (key) {
+      case 'home':
+        return poster()+quick()+immersion()+question+album()+action;
+      case 'school':
+        return heading()+immersion()+'<div class="school-feature wrap">'+printPhoto('artwork', true)+question+'</div>'+action;
+      case 'daily':
+        return heading()+quick()+`<article class="article wrap daily-story">
+          <div class="editorial-spread">
+            <div class="reading">${t.dailySections.map(([title,text])=>`<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
+            <div class="daily-photo">${printPhoto('reading',true)}</div>
+          </div>
+          <section class="song-note"><div><h2>${t.songs}</h2><p>${t.songsIntro}</p></div>
+          ${link('mailto:'+school.email+'?subject=Kantuz-liburua',lang==='eu'?'Kantu-liburua eskatu':'Demander le carnet de chants','text-link','mail')}</section>
+        </article>`+action;
+      case 'association':
+        return heading()+`<article class="article wrap association-story">
+          <div class="community-spread">${printPhoto('feast', true)}
+            <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p>
+              <h2>${t.gift}</h2><p>${t.giftIntro}</p>${link(school.donations,t.giftAction,'button','external')}
+            </div>
+          </div>
+          <section class="gatherings"><h2>${t.gatherings}</h2>
+            <div>${t.events.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
+          </section>
+        </article>`;
+      case 'contact':
+        return heading()+`<article class="article wrap">
+          <div class="editorial-spread contact-spread">
+            <div class="reading"><section><h2>${t.contactHeading}</h2>
+              <a class="contact-line" href="mailto:${school.email}">${school.email}</a>
+              <a class="contact-line" href="${school.phoneHref}">${school.phone}</a>
+              ${link('mailto:'+school.email,t.emailAction,'button','mail')}</section>
+              <section><h2>${t.visitPrep}</h2><p>${t.visitBody}</p><p>${t.visitQuestions}</p></section>
+              <section><h2>${t.welcomeTitle}</h2><p>${t.welcomeBody}</p></section>
+            </div>
+            <section class="visit-place">${printPhoto('gate', true)}
+              <h2>${t.visit}</h2><address>Errobi Ikastola<br>Allée des Marronniers<br>64250 ${lang==='eu'?'Kanbo':'Cambo-les-Bains'}</address>
+              ${link(school.map,t.directions,'text-link','external')}
+            </section>
+          </div>
+        </article>`;
+      case 'hours':
+        return heading()+'<section class="article wrap schedule"><table><thead><tr><td></td><th scope="col">'+t.morning+'</th><th scope="col">'+t.afternoon+'</th></tr></thead><tbody><tr><th scope="row">'+t.lessons+'</th><td>8:30 – 11:45</td><td>13:45 – 16:30</td></tr><tr><th scope="row">'+t.care+'</th><td>7:45 – 8:30</td><td>16:30 – 18:30</td></tr></tbody></table><p>'+t.hourNote+'</p>'+link(url('contact'),t.contactAction)+'<p class="source"><a href="'+domain+'/'+lang+'/informations">'+t.hoursSource+'</a></p></section>';
+      case 'meals':
+        return heading()+'<section class="article wrap"><h2>'+(lang==='eu'?'Kanboko eskola jantokia':'Le restaurant scolaire de Cambo')+'</h2>'+link(school.meals,t.mealAction,'button','external')+'<p><a href="tel:+33559936518">'+t.mealContact+' · 05 59 93 65 18</a></p></section>';
+    }
+  }
+  return `<!doctype html>
+<html lang="${lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${escape(title)}</title><meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${domain+webPath(lang,key)}">
+${['eu','fr'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+domain+webPath(l,key)+'">').join('\n')}
+<script>
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  const insideSite = document.referrer.startsWith(location.origin + '/') && navigationType !== 'reload';
+  if (insideSite) {
+    document.documentElement.classList.add('panel-entry');
+    addEventListener('pagereveal', event => {
+      if (event.viewTransition) document.documentElement.classList.remove('panel-entry');
+    }, { once: true });
+  }
+  ${key==='home' ? `try {
+    if (!insideSite && (!sessionStorage.getItem('errobi-intro') || navigationType === 'reload')) {
+      document.documentElement.classList.add('show-intro');
+      sessionStorage.setItem('errobi-intro','1');
+    }
+  } catch {}` : ''}
+</script>
+<link rel="icon" href="${asset('errobi-medailoia.svg')}"><link rel="stylesheet" href="${asset('style.css')}">
+<script defer src="${asset('menu.js')}"></script>
+${key==='home' ? '<script defer src="'+asset('album.js')+'"></script>' : ''}
+${['vendor/gsap.min.js','vendor/ScrollTrigger.min.js','motion.js'].map(s=>'<script defer src="'+asset(s)+'"></script>').join('')}
+</head><body class="page-${key}"><span id="new-tab-hint" hidden>${newTab}</span><a class="skip" href="#main">${t.skip}</a>${header}${key==='home'?introPrint:''}<main id="main">${main()}</main>${footer}${mobileContact}</body></html>\n`;
+}
+
+async function generate(file, lang, page) {
+  await mkdir(join(output,dirname(file)),{recursive:true});
+  await writeFile(join(output,file),render(lang,page,file));
+}
+for (const lang of ['eu','fr']) {
+  for (const page of routes) await generate(pathFor(lang,page),lang,page);
+}
+await generate('index.html','eu','home');

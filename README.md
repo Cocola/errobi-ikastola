@@ -1,0 +1,21 @@
+# Errobi Ikastola
+
+Le site statique s’ouvre en euskara. Les deux langues possèdent une page distincte pour chaque rubrique, y compris la cantine et la garderie.
+
+## Aperçu local
+
+Depuis ce dossier, lancer `node src/build.mjs`, puis `python3 -m http.server 8472 --bind 127.0.0.1 --directory site` et ouvrir [l’accueil](http://127.0.0.1:8472/). Le fichier `site/index.html` s’ouvre aussi directement dans un navigateur.
+
+## Modifier le site
+
+Les textes et les adresses des rubriques se trouvent dans `src/content.mjs`, les gabarits dans `src/build.mjs`. Après modification, lancer `node src/build.mjs` pour régénérer les pages dans `site/`. Les styles, polices, visuels et scripts sont servis localement depuis `site/assets/`.
+
+Le carrousel et les rubriques utilisent les photos présentes dans `site/assets/`. La version partagée montre le jeu d’équilibre et le portail dans le carrousel, ainsi que la lecture sur la page « Au quotidien ». Les autres photos de la maquette restent dans le dossier local.
+
+## Relecture avant publication
+
+Faire relire l’euskara par l’équipe de Kanbo. La réponse aux parents non bascophones reprend le guide 2021, p. 3. Confirmer les horaires de l’année de lancement et les coordonnées avec l’école. Le carnet de chants se demande par courriel en attendant la confirmation du lien de téléchargement.
+
+- [Horaires publiés par l’ikastola](https://www.errobi-ikastola-kanbo.com/fr/informations)
+- [Restaurant scolaire de Cambo-les-Bains](https://sivu-artzamendi.fr/)
+- [Association sur HelloAsso](https://www.helloasso.com/associations/errobi-ikastola)

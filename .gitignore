@@ -1,0 +1,10 @@
+/output/
+.vercel/
+.DS_Store
+.env*
+/site/**/*.html
+/site/assets/50-urte-kantuz.webp
+/site/assets/kanboko-mediateka.webp
+/site/assets/lehen-sorospenak.webp
+/site/assets/biper-besta.webp
+/site/assets/euskal-herrian.webp
