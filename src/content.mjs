@@ -8,6 +8,30 @@ export const school = {
 };
 
 export const photographs = {
+  mosaic: {
+    file: 'koloretako-laukiak', width: 348, height: 352,
+    source: 'https://www.instagram.com/errobi_ikastola/p/DgAO_DMlcM6/',
+    fr: ['« Euskal Herrian Euskaraz » en couleurs', 'Les lettres noires se détachent sur une mosaïque de carrés dessinés et coloriés.'],
+    eu: ['« Euskal Herrian Euskaraz » kolorez', 'Letra beltzak ageri dira eskuz marraztu eta margotutako laukien gainean.']
+  },
+  bookBins: {
+    file: 'mediatekako-albumak', width: 380, height: 364,
+    source: 'https://www.instagram.com/errobi_ikastola/p/DFqSN8ioL3W/',
+    fr: ['Des albums à feuilleter à la médiathèque', 'Des albums illustrés sont rangés à hauteur d’enfant dans des bacs en bois.'],
+    eu: ['Albumak hostokatzeko parada mediatekan', 'Zurezko kutxetan, haurren eskura daude album irudidunak.']
+  },
+  trail: {
+    file: 'kanbokorrika-bidea', width: 640, height: 480,
+    fr: ['Sur les chemins de Kanboko’rrika', 'Un chemin bordé de grands arbres longe une prairie. On aperçoit les collines au loin.'],
+    eu: ['Kanboko’rrikako bideetan', 'Zuhaitz handiz inguratutako bidea pentze baten bazterretik doa. Mendiak ageri dira urrunean.']
+  },
+  plaque: {
+    file: 'errobi-zurezko-plaka', width: 960, height: 640,
+    source: 'https://www.instagram.com/errobi_ikastola/p/DaN_6EGjts9/',
+    credit: 'Marc Mittoux',
+    fr: ['Le nom de l’ikastola gravé dans le bois', 'Sur une plaque de bois, un personnage et une croix basque entourent les mots « Errobi Ikastola ».'],
+    eu: ['Ikastolaren izena zurean zizelkatua', 'Zurezko plakan, pertsonaia bat eta lauburu bat ageri dira « Errobi Ikastola » izenaren bi aldeetan.']
+  },
   playground: {
     file: 'jostalekuan', width: 337, height: 515,
     source: 'https://www.instagram.com/errobi_ikastola/reel/CpLVSpHjf7p/',

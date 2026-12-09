@@ -96,7 +96,9 @@ function render(lang, key, file) {
     </figure>`;
   }
   function album() {
-    const photos = ['playground', 'firstAid', 'singing', 'library', 'artwork', 'gate', 'feast']
+    const artwork = availableAssets.has(photographs.artwork.file + '.webp') ? 'artwork' : 'mosaic';
+    const library = availableAssets.has(photographs.library.file + '.webp') ? 'library' : 'bookBins';
+    const photos = ['playground', artwork, 'firstAid', library, 'trail', 'singing', 'plaque', 'feast', 'gate']
       .filter(id => availableAssets.has(photographs[id].file + '.webp'));
     const previous = lang === 'eu' ? 'Aitzineko argazkia' : 'Photo précédente';
     const next = lang === 'eu' ? 'Ondoko argazkia' : 'Photo suivante';
@@ -195,26 +197,17 @@ function render(lang, key, file) {
 <link rel="canonical" href="${domain+webPath(lang,key)}">
 ${['eu','fr'].map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+domain+webPath(l,key)+'">').join('\n')}
 <script>
-  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-  const insideSite = document.referrer.startsWith(location.origin + '/') && navigationType !== 'reload';
-  if (insideSite) {
-    document.documentElement.classList.add('panel-entry');
-    addEventListener('pagereveal', event => {
-      if (event.viewTransition) document.documentElement.classList.remove('panel-entry');
-    }, { once: true });
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (nav?.type === 'back_forward' || (nav?.type !== 'reload' && document.referrer.startsWith(location.origin + '/'))) {
+    document.documentElement.classList.add('internal-entry');
   }
-  ${key==='home' ? `try {
-    if (!insideSite && (!sessionStorage.getItem('errobi-intro') || navigationType === 'reload')) {
-      document.documentElement.classList.add('show-intro');
-      sessionStorage.setItem('errobi-intro','1');
-    }
-  } catch {}` : ''}
 </script>
 <link rel="icon" href="${asset('errobi-medailoia.svg')}"><link rel="stylesheet" href="${asset('style.css')}">
+<script defer src="${asset('navigation.js')}"></script>
 <script defer src="${asset('menu.js')}"></script>
 ${key==='home' ? '<script defer src="'+asset('album.js')+'"></script>' : ''}
 ${['vendor/gsap.min.js','vendor/ScrollTrigger.min.js','motion.js'].map(s=>'<script defer src="'+asset(s)+'"></script>').join('')}
-</head><body class="page-${key}"><span id="new-tab-hint" hidden>${newTab}</span><a class="skip" href="#main">${t.skip}</a>${header}${key==='home'?introPrint:''}<main id="main">${main()}</main>${footer}${mobileContact}</body></html>\n`;
+</head><body class="page-${key}"><span id="new-tab-hint" hidden>${newTab}</span><a class="skip" href="#main">${t.skip}</a>${introPrint}${header}<main id="main">${main()}</main>${footer}${mobileContact}</body></html>\n`;
 }
 
 async function generate(file, lang, page) {

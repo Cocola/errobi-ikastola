@@ -10,7 +10,7 @@ Depuis ce dossier, lancer `node src/build.mjs`, puis `python3 -m http.server 847
 
 Les textes et les adresses des rubriques se trouvent dans `src/content.mjs`, les gabarits dans `src/build.mjs`. Après modification, lancer `node src/build.mjs` pour régénérer les pages dans `site/`. Les styles, polices, visuels et scripts sont servis localement depuis `site/assets/`.
 
-Le carrousel et les rubriques utilisent les photos présentes dans `site/assets/`. La version partagée montre le jeu d’équilibre et le portail dans le carrousel, ainsi que la lecture sur la page « Au quotidien ». Les autres photos de la maquette restent dans le dossier local.
+Le carrousel et les rubriques utilisent les photos présentes dans `site/assets/`. La version partagée présente six images, de la cour aux archives de l’ikastola. La photo de lecture illustre la page « Au quotidien ». Les autres photos de la maquette restent dans le dossier local.
 
 ## Relecture avant publication
 
