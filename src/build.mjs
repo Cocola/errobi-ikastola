@@ -121,13 +121,18 @@ function render(lang, key, file) {
     </details>`;
     const roles = t.chartRoles;
     return `<section class="school-chart" id="organigramme" aria-labelledby="chart-title">
-      <h2 id="chart-title">${t.chartTitle}</h2><p class="chart-hint">${t.chartHint}</p>
+      <div class="chart-heading">
+        <h2 id="chart-title">${t.chartTitle}</h2><p class="chart-hint">${t.chartHint}</p>
+        ${cut('hostoa','chart-leaf')}
+      </div>
       <div class="chart-board">
         ${node(roles.assembly, 'chart-assembly')}
         <div class="chart-branches">
           ${node(roles.bureau, 'chart-bureau')}${node(roles.council, 'chart-council')}
         </div>
-        <section class="chart-commissions"><h3>${t.gatherings}</h3>
+        <section class="chart-commissions">
+          <span class="corner-spray spray-upper-right" aria-hidden="true">${petals}</span>
+          <h3>${t.gatherings}</h3>
           <p>${roles.commissionIntro}</p>
           <div class="chart-missions">${t.commissions.map(entry=>node(entry)).join('')}</div>
         </section>

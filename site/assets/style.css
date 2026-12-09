@@ -356,12 +356,15 @@ thead { background:#e2eee7; }
   display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap;
 }
 .school-chart { margin-top: clamp(40px,6vw,90px); }
+.chart-heading { position: relative; padding-right: clamp(58px,15%,170px); }
+.cut-chart-leaf { width: clamp(45px,10vw,138px); right: 2%; top: 10%; rotate: -14deg; }
 .chart-hint, .network-note p { margin-top: .5em; }
 .chart-board {
   --wire: #739c8e;
-  margin-top: 20px; padding: clamp(16px,4vw,48px);
-  border: 1px solid var(--line); border-radius: 12px 32px 12px 18px;
-  background: radial-gradient(circle, #c8d8ca 1px, transparent 1px) 0 0 / 16px 16px, #f3f5ea;
+  margin-top: 20px; padding: clamp(12px,3vw,40px);
+  border: clamp(8px,1.3vw,18px) solid transparent; border-radius: 8px 32px 10px 24px;
+  background: linear-gradient(var(--paper),var(--paper)) padding-box,
+              var(--sky) url('baso-berri.webp') center / 420px auto repeat border-box;
 }
 .chart-node { position: relative; background: var(--paper); border: 1px solid #9bb9aa; border-radius: 6px 15px 6px 10px; }
 .chart-node summary {
@@ -398,6 +401,8 @@ thead { background:#e2eee7; }
 .chart-branches::after { top: 0; height: 16px; }
 .chart-shifts::before { bottom: 100%; height: 22px; }
 .chart-commissions { position: relative; background: #e0eeea; border: 1px solid #9bb9aa; border-radius: 6px 22px 6px 12px; padding: clamp(14px,2.4vw,30px); }
+.chart-commissions .spray-upper-right { right: 10px; top: 6px; }
+.chart-commissions .petals { width: clamp(32px,4.4vw,58px); }
 .chart-commissions h3 { font-size: clamp(1.65rem,3vw,2.35rem); }
 .chart-commissions > p { margin: .5em 0 1em; }
 .chart-missions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; align-items: start; }
