@@ -160,13 +160,13 @@ function render(lang, key, file) {
       case 'association':
         return heading()+`<article class="article wrap association-story">
           <div class="community-spread">${printPhoto('feast', true)}
-            <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p>
-              <h2>${t.gift}</h2><p>${t.giftIntro}</p>${link(school.donations,t.giftAction,'button','external')}
-            </div>
+            <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p></div>
           </div>
-          <section class="gatherings"><h2>${t.gatherings}</h2>
+          <section class="gatherings"><h2>${t.gatherings}</h2><p>${t.commissionIntro}</p>
             <div>${t.events.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
           </section>
+          <section class="song-note"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
+            ${link(school.donations,t.giftAction,'button','external')}</section>
         </article>`;
       case 'contact':
         return heading()+`<article class="article wrap">
