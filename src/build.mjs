@@ -163,7 +163,9 @@ function render(lang, key, file) {
             <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p></div>
           </div>
           <section class="gatherings"><h2>${t.gatherings}</h2><p>${t.commissionIntro}</p>
-            <div>${t.events.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
+            <div>${t.commissionGroups.map(group=>`<section><h3>${group.title}</h3><dl>
+              ${group.entries.map(([name,mission])=>`<dt>${name}</dt><dd>${mission}</dd>`).join('')}
+            </dl></section>`).join('')}</div>
           </section>
           <section class="song-note"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
             ${link(school.donations,t.giftAction,'button','external')}</section>

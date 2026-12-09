@@ -356,11 +356,13 @@ thead { background:#e2eee7; }
   display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap;
 }
 .gatherings { margin-top: clamp(40px, 6vw, 90px); }
-.gatherings > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,3vw,48px); margin-top:24px; }
+.gatherings > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,76px); margin-top:24px; }
 .gatherings h3 { font-size:clamp(1.5rem,2.2vw,2rem); }
 .gatherings section { border-top: 4px solid var(--mint); padding-top: 16px; }
 .gatherings section:nth-child(2) { border-color: var(--gold); }
-.gatherings section:nth-child(3) { border-color: var(--coral); }
+.gatherings dl { margin: 0; }
+.gatherings dt { margin-top: 1.15em; font-weight: 700; }
+.gatherings dd { margin: .25em 0 0; }
 @media (max-width: 1050px) {
   :root { --menu-bar-height: 90px; }
   html:has(.nav-menu[open]) { overflow: hidden; }
