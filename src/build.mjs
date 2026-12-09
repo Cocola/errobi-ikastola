@@ -164,7 +164,7 @@ function render(lang, key, file) {
     <div class="wrap action-inner"><h2>${t.quickContact}</h2>${link(url('contact'),t.contactAction,'button light')}</div>
   </section>`;
 
-  const mobileContact = key === 'contact' ? '' :
+  const mobileContact = key === 'contact' || key === 'school' ? '' :
     `<div class="mobile-contact">${link(url('contact'),t.stickyContact,'button','mail')}</div>`;
   const footer = '<footer class="footer"><div class="wrap"><a class="footer-brand" href="'+url('home')+'">Errobi Ikastola</a><p>'+t.foot+'</p><a '+externalAttrs+' href="https://seaska.eus/'+lang+'">'+t.seaska+icon('external')+'</a><a '+externalAttrs+' href="https://www.instagram.com/errobi_ikastola/">Instagram'+icon('external')+'</a></div></footer>';
   const heading = (s=description) => '<section class="page-head wrap"><a class="back" href="'+url('home')+'">Errobi Ikastola</a><h1>'+t.titles[key]+'</h1><p>'+s+'</p></section>';
@@ -176,19 +176,21 @@ function render(lang, key, file) {
         return `<section class="school-cover"><div class="page-head wrap">
           <div><a class="back" href="${url('home')}">Errobi Ikastola</a>
             <h1>${t.schoolHeading}</h1><p>${t.schoolIntro}</p>
-            ${link(url('contact'),t.contactAction,'button')}
-          </div>${printPhoto('plaque', true)}
+          </div>${printPhoto('mosaic', true)}
         </div></section>
+        <section class="school-network wrap">
+          <div><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p><p>${t.schoolPedagogy}</p>
+            ${link(t.schoolProjectUrl,t.schoolProjectLink,'text-link','external')}
+          </div>${cut('hostoa','school-leaf')}
+        </section>
         <section class="school-learning wrap">
           <h2>${t.learningTitle}</h2>
           <div class="school-feature">
-            ${printPhoto('mosaic', true)}
+            ${printPhoto('bookBins', true)}
             <div class="school-lessons">${t.learningSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
           </div>
-        </section>`+question+`<section class="school-network wrap">
-          <div><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p>
-            ${link(url('association'),t.parentsLink)}
-          </div>${cut('hostoa','school-leaf')}
+        </section>`+question+`<section class="school-local wrap">
+          <h2>Errobi Ikastola</h2><p>${t.schoolLocal}</p>${link(url('association'),t.parentsLink)}
         </section>
         <section class="school-practical"><div class="wrap"><h2>${t.practicalTitle}</h2></div>
           ${quick()}<div class="wrap">${link(url('daily'),t.titles.daily)}</div>

@@ -43,5 +43,5 @@ if (mobileContact && 'IntersectionObserver' in window) {
     }
     mobileContact.hidden = linksInView.size > 0;
   }, { threshold: .8 });
-  document.querySelectorAll('.hero .button, .school-cover .button, .action .button').forEach(button => observer.observe(button));
+  document.querySelectorAll('.hero .button, .action .button').forEach(button => observer.observe(button));
 }

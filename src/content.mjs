@@ -99,16 +99,19 @@ export const copy = {
       ['Mahai inguruan','Bazkaltzean ere, haurrek eta laguntzaileek euskaraz egiten dute elkarrekin.']
     ],
     question:'Eta etxean euskaraz ari ez bagara?',answer:'Familia euskaldunek euskara ez dakiten burasoak laguntzen dituzte. Galderak badituzue, irakasleekin mintzatzen ahal zarete zuen haurraren egunerokoaz.',
-    schoolIntro:'Kurutxaga auzoan, haurrek euskaraz egiten dute eskola, ama ikastolatik lehen mailaren bukaeraraino. Errobi Ikastola elkarte eskola laikoa da, Hezkuntza Nazionalarekin kontratupean.',
-    schoolHeading:'Kanboko ikastola, 1976az geroztik',
+    schoolIntro:'Errobi Ikastolan, euskaraz entzuten dute ipuin bat, elkarri galderak egiten dizkiote eta jostalekuan jolas baten arauak adosten dituzte. Hori da murgiltzea. Ama ikastolatik lehen mailaren bukaeraraino, euskara dute ikasteko eta elkarrekin bizitzeko hizkuntza.',
+    schoolHeading:'Euskarazko murgiltzea Kanbon',
     learningTitle:'Nola ikasten dute haurrek euskaraz?',
     learningSteps:[
       ['Ama ikastolako lehen hitzak', 'Goizean elkar agurtu, kantu baten leloa errepikatu, jostailu bat eskatu… Egunero errepikatzen diren hitzei eta keinuei esker, haurrak euskara ulertzen eta erabiltzen hasten dira. Irakasleak eta laguntzaileak ondoan dituzte, gelan bezala jantokian ere.'],
       ['Irakurri, idatzi eta zenbatu', 'Lehen mailan, haurrek euskaraz ikasten dute irakurtzen, idazten eta matematika egiten. Frantsesa lehen mailako bigarren urtean (CE1) hasten dira ikasten. Euskara dute gainerako ikasgaietako eta eskolako eguneroko hizkuntza.'],
       ['Norberak egin, elkarrekin ikasi', 'Galdera bat egin, bere ideia azaldu, ikaskide baten ideia entzun… Haur bakoitzak taldean bere lekua hartzen du. Irakasleak haur bakoitzaren aitzinamendua segitzen du eta burasoekin solastatzen da.']
     ],
-    networkSchoolTitle:'Errobi eta Seaskako beste ikastolak',
-    networkSchoolBody:'Seaskak Ipar Euskal Herriko ikastolak biltzen ditu. Kanbon, irakasleak haurren ikaskuntzaz arduratzen dira. Burasoek elkartea kudeatzen dute eta, batzordeen eta besten bidez, ikastolako gastuak ordaintzen laguntzen dute.',
+    networkSchoolTitle:'Seaskako ikastolen hezkuntza proiektua',
+    networkSchoolBody:'Seaskako ikastola guziek hezkuntza proiektu bera dute. Haurrak euskara bere egin dezan nahi dute, bere ideiak adierazteko, besteenak entzuteko eta euskal kulturan parte hartzeko.',
+    schoolPedagogy:'Haur bakoitzak bere erritmoa du. Irakasleak jarduerak egokitzen ditu, bakoitzak bere bidea egin dezan. Taldeko proiektu batean, haurrek zer egin erabakitzen dute, ideiak probatzen dituzte eta elkarri laguntzen diote. Horrela lantzen dituzte autonomia eta elkarlana.',
+    schoolProjectLink:'Seaskaren hezkuntza proiektua irakurri', schoolProjectUrl:'https://seaska.eus/eu/hezkuntza-proiektua',
+    schoolLocal:'Errobi Ikastola 1976an sortu zen Kanbon. Kurutxaga auzoko elkarte eskola laikoa da, Hezkuntza Nazionalarekin kontratupean. Burasoek elkartea kudeatzen dute eta ikastolako gastuak ordaintzen laguntzen dute.',
     parentsLink:'Burasoen eginkizuna ezagutu',practicalTitle:'Eskola eguna prestatu',
     stickyContact: 'Ikastolarekin harremanetan jarri',
     dailySections: [
@@ -176,16 +179,19 @@ export const copy = {
       ['À table','Au déjeuner, enfants et adultes échangent en euskara autour du repas.']
     ],
     question:'Et si nous ne parlons pas basque à la maison ?',answer:'Les parents bascophones accompagnent les familles qui ne parlent pas encore basque. Vous pouvez aussi échanger avec les enseignants sur le quotidien de votre enfant.',
-    schoolIntro:'Dans le quartier Kurutxaga, les enfants font leur scolarité en basque, de la maternelle au CM2. Errobi Ikastola est une école associative laïque sous contrat avec l’Éducation nationale.',
-    schoolHeading:'Une ikastola à Cambo depuis 1976',
+    schoolIntro:'À Errobi Ikastola, c’est en euskara qu’on écoute une histoire, qu’on pose une question ou qu’on se met d’accord sur les règles d’un jeu dans la cour. C’est le principe de l’immersion. De la maternelle au CM2, le basque est la langue des apprentissages et de la vie à l’école.',
+    schoolHeading:'L’immersion en basque à Cambo',
     learningTitle:'Comment les enfants apprennent-ils en basque ?',
     learningSteps:[
       ['Les premiers mots en maternelle', 'Dire bonjour, reprendre le refrain d’une chanson, demander un jouet… Les gestes et les mots qui reviennent chaque jour aident l’enfant à comprendre, puis à prendre la parole. Les enseignants et les aides de maternelle l’accompagnent en euskara, de la classe à la cantine.'],
       ['Lire, écrire et compter', 'En primaire, les enfants apprennent à lire, à écrire et à faire des mathématiques en basque. Les cours de français commencent en CE1. L’euskara reste la langue des autres apprentissages et des échanges à l’école.'],
       ['Faire par soi-même, apprendre avec les autres', 'Poser une question, expliquer son idée, écouter celle d’un camarade… Chaque enfant prend sa place dans le groupe. L’enseignant suit ses progrès et en parle avec ses parents.']
     ],
-    networkSchoolTitle:'Errobi parmi les ikastolas de Seaska',
-    networkSchoolBody:'Seaska réunit les ikastolas du Pays Basque nord. À Cambo, l’équipe enseignante accompagne les enfants dans leurs apprentissages. Les parents gèrent l’association et, à travers les commissions et les fêtes, contribuent au financement de l’école.',
+    networkSchoolTitle:'Le projet éducatif commun aux ikastolas de Seaska',
+    networkSchoolBody:'Toutes les ikastolas de Seaska partagent un même projet éducatif. L’enfant y grandit avec l’euskara pour pouvoir exprimer ses idées, écouter celles des autres et prendre part à la vie culturelle en basque.',
+    schoolPedagogy:'Chaque enfant avance à son rythme. L’enseignant adapte les activités et laisse une place aux essais. Dans un projet collectif, les enfants choisissent comment s’y prendre, testent leurs idées et s’entraident. Ils apprennent ainsi à décider par eux-mêmes et à travailler ensemble.',
+    schoolProjectLink:'Lire le projet éducatif de Seaska', schoolProjectUrl:'https://seaska.eus/fr/projet-educatif',
+    schoolLocal:'Fondée à Cambo en 1976, Errobi Ikastola est une école associative laïque du quartier Kurutxaga, sous contrat avec l’Éducation nationale. Les parents gèrent l’association et contribuent au financement de l’école.',
     parentsLink:'Découvrir le rôle des parents',practicalTitle:'Préparer la journée de votre enfant',
     stickyContact: 'Contacter l’ikastola',
     dailySections: [
