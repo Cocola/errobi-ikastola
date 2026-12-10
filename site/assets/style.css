@@ -337,8 +337,8 @@ thead { background:#e2eee7; }
   list-style: none; margin: 28px auto 0; padding: 0; max-width: 960px;
 }
 .portraits li { width: 25%; padding: 0 6px; }
-.portrait-photo { position: relative; display: block; width: min(97%,156px); margin: 0 auto 6px; }
-.portraits img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.portrait-photo { position: relative; display: block; width: min(97%,156px); margin: 0 auto 6px; mix-blend-mode: multiply; }
+.portraits img { display: block; width: 100%; height: auto; }
 .portraits strong {
   display: inline-block; font: 700 clamp(1.4rem,2.2vw,1.8rem)/1 var(--display);
   padding: .23em .58em .1em; background: #ffdf9b; rotate: -2deg; border-radius: 3px 9px 3px 7px;
