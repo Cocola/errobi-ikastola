@@ -141,6 +141,15 @@ function render(lang, key, file) {
       <p class="chart-source">${t.chartSource} · ${link(asset('ikastola-antolaketa-2021.png'),t.chartLink,'text-link','external')}</p>
     </section>`;
   }
+  function schoolTeam() {
+    return `<section class="school-team wrap" id="taldea">
+      <header><h2>${t.teamTitle}</h2><p>${t.teamIntro}</p>${cut('hegoa','team-wing')}</header>
+      <div class="team-roles">
+        <section><h3>${t.teachers}</h3><p>${t.teachingTeam}</p></section>
+        <section><h3>${t.assistants}</h3><p>${t.assistantIntro}</p></section>
+      </div>
+    </section>`;
+  }
   function immersion() {
     const scenes = t.scenes.map(([name, body], i) => `<article class="moment">
       <span class="icon-disc">${icon(['book','sun','dish'][i])}</span>
@@ -176,20 +185,27 @@ function render(lang, key, file) {
         return `<section class="school-cover"><div class="page-head wrap">
           <div><a class="back" href="${url('home')}">Errobi Ikastola</a>
             <h1>${t.schoolHeading}</h1><p>${t.schoolIntro}</p>
+            <nav class="school-links" aria-label="${t.titles.school}">
+              ${link('#proiektua',t.projectNav)}${link('#irakaskuntza',t.teachingNav)}${link('#taldea',t.teamNav)}
+            </nav>
           </div>${printPhoto('mosaic', true)}
         </div></section>
-        <section class="school-network wrap">
-          <div><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p><p>${t.schoolPedagogy}</p>
-            ${link(t.schoolProjectUrl,t.schoolProjectLink,'text-link','external')}
-          </div>${cut('hostoa','school-leaf')}
+        <section class="school-network wrap" id="proiektua">
+          <div class="school-project-intro"><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p>
+            ${cut('hostoa','school-leaf')}
+          </div>
+          <div class="moments">
+            ${t.schoolPedagogy.map(([title,text])=>`<article class="moment"><div><h3>${title}</h3><p>${text}</p></div></article>`).join('')}
+          </div>
+          ${link(t.schoolProjectUrl,t.schoolProjectLink,'text-link','external')}
         </section>
-        <section class="school-learning wrap">
+        <section class="school-learning wrap" id="irakaskuntza">
           <h2>${t.learningTitle}</h2>
           <div class="school-feature">
             ${printPhoto('bookBins', true)}
             <div class="school-lessons">${t.learningSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
           </div>
-        </section>`+question+`<section class="school-local wrap">
+        </section>`+question+schoolTeam()+`<section class="school-local wrap">
           <h2>Errobi Ikastola</h2><p>${t.schoolLocal}</p>${link(url('association'),t.parentsLink)}
         </section>
         <section class="school-practical"><div class="wrap"><h2>${t.practicalTitle}</h2></div>
@@ -231,7 +247,7 @@ function render(lang, key, file) {
           </div>
         </article>`;
       case 'hours':
-        return heading()+'<section class="article wrap schedule"><table><thead><tr><td></td><th scope="col">'+t.morning+'</th><th scope="col">'+t.afternoon+'</th></tr></thead><tbody><tr><th scope="row">'+t.lessons+'</th><td>8:30 – 11:45</td><td>13:45 – 16:30</td></tr><tr><th scope="row">'+t.care+'</th><td>7:45 – 8:30</td><td>16:30 – 18:30</td></tr></tbody></table><p>'+t.hourNote+'</p>'+link(url('contact'),t.contactAction)+'<p class="source"><a href="'+domain+'/'+lang+'/informations">'+t.hoursSource+'</a></p></section>';
+        return heading()+'<section class="article wrap schedule"><table><caption>'+t.hoursSource+'</caption><thead><tr><td></td><th scope="col">'+t.morning+'</th><th scope="col">'+t.afternoon+'</th></tr></thead><tbody><tr><th scope="row">'+t.lessons+'</th><td>8:30 – 11:45</td><td>13:30 – 16:30</td></tr><tr><th scope="row">'+t.care+'</th><td>7:45 – 8:30</td><td>16:30 – 18:30</td></tr></tbody></table><p>'+t.hourNote+'</p>'+link(url('contact'),t.contactAction)+'</section>';
       case 'meals':
         return heading()+'<section class="article wrap"><h2>'+(lang==='eu'?'Kanboko eskola jantokia':'Le restaurant scolaire de Cambo')+'</h2>'+link(school.meals,t.mealAction,'button','external')+'<p><a href="tel:+33559936518">'+t.mealContact+' · 05 59 93 65 18</a></p></section>';
     }

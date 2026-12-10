@@ -99,7 +99,7 @@ export const copy = {
       ['Mahai inguruan','Bazkaltzean ere, haurrek eta laguntzaileek euskaraz egiten dute elkarrekin.']
     ],
     question:'Eta etxean euskaraz ari ez bagara?',answer:'Familia euskaldunek euskara ez dakiten burasoak laguntzen dituzte. Galderak badituzue, irakasleekin mintzatzen ahal zarete zuen haurraren egunerokoaz.',
-    schoolIntro:'Errobi Ikastolan, euskaraz entzuten dute ipuin bat, elkarri galderak egiten dizkiote eta jostalekuan jolas baten arauak adosten dituzte. Hori da murgiltzea. Ama ikastolatik lehen mailaren bukaeraraino, euskara dute ikasteko eta elkarrekin bizitzeko hizkuntza.',
+    schoolIntro:'Ama ikastolatik lehen mailaren bukaeraraino, haurrek euskaraz ikasten dute Errobin. Ipuin bat entzun, matematika buruketa bat ebatzi, jostalekuan joko baten arauak adostu… Euskara dute egun osoko hizkuntza.',
     schoolHeading:'Euskarazko murgiltzea Kanbon',
     learningTitle:'Nola ikasten dute haurrek euskaraz?',
     learningSteps:[
@@ -109,7 +109,17 @@ export const copy = {
     ],
     networkSchoolTitle:'Seaskako ikastolen hezkuntza proiektua',
     networkSchoolBody:'Seaskako ikastola guziek hezkuntza proiektu bera dute. Haurrak euskara bere egin dezan nahi dute, bere ideiak adierazteko, besteenak entzuteko eta euskal kulturan parte hartzeko.',
-    schoolPedagogy:'Haur bakoitzak bere erritmoa du. Irakasleak jarduerak egokitzen ditu, bakoitzak bere bidea egin dezan. Taldeko proiektu batean, haurrek zer egin erabakitzen dute, ideiak probatzen dituzte eta elkarri laguntzen diote. Horrela lantzen dituzte autonomia eta elkarlana.',
+    projectNav:'Hezkuntza proiektua', teachingNav:'Irakaskuntza', teamNav:'Talde pedagogikoa',
+    schoolPedagogy:[
+      ['Norberaren erritmoan', 'Irakasleak jarduerak haurren beharretara egokitzen ditu. Batek irudi bat erakusten du, beste batek hitz bat erraten du, eta beste batek istorio osoa kontatzen du.'],
+      ['Bere kabuz ikertu', 'Ateraldi batean hosto bat bildu, beste batekin alderatu eta bien arteko aldea azaldu. Haurrek beren ingurunea behatzen dute eta galderak egiten dituzte.'],
+      ['Elkarrekin sortu', 'Ipuin bat asmatzean, haurrek elkarri entzuten diote, pertsonaiak hautatzen dituzte eta istorioa nola bururatu elkarrekin erabakitzen dute.']
+    ],
+    teamTitle:'Errobi Ikastolako taldea',
+    teamIntro:'2026–2027 ikasturtean, 112 ikasle ditugu Kanbon. Ama ikastolan 41 haur dira eta lehen mailan 71.',
+    teachers:'Irakasleak', assistants:'Laguntzaileak',
+    teachingTeam:'Ama ikastolan, bi irakaslek hiru taldeak laguntzen dituzte. Lehen mailan, irakasleek zenbait mailatan lan egiten dute. LM2tik LM5era, irakasle batek frantsesa irakasten die haurrei.',
+    assistantIntro:'Laguntzaileek irakasleekin lan egiten dute ama ikastolan. Jantokian ere haurrekin euskaraz aritzen dira.',
     schoolProjectLink:'Seaskaren hezkuntza proiektua irakurri', schoolProjectUrl:'https://seaska.eus/eu/hezkuntza-proiektua',
     schoolLocal:'Errobi Ikastola 1976an sortu zen Kanbon. Kurutxaga auzoko elkarte eskola laikoa da, Hezkuntza Nazionalarekin kontratupean. Burasoek elkartea kudeatzen dute eta ikastolako gastuak ordaintzen laguntzen dute.',
     parentsLink:'Burasoen eginkizuna ezagutu',practicalTitle:'Eskola eguna prestatu',
@@ -158,7 +168,7 @@ export const copy = {
     contactHeading:'Elkar ezagut dezagun',contactIntro:'Zuen haurraren eskolatzea prestatzen ari zarete? Idatzi edo deitu ikastolara. Taldearekin hitz egin eta izena emateko urratsak ezagutzen ahalko dituzue.',
     emailAction:'Emailez idatzi',call:'Deitu', visit:'Ikastolara etorri', directions:'Ibilbidea ikusi',
     hourIntro:'Astelehen, astearte, ostegun eta ostiraletan.', lessons:'Klaseak',care:'Haurtzaindegia',morning:'Goizez',afternoon:'Arratsaldez',
-    hourNote:'Ordutegi hauek ikastolak argitaratuak dira. Ikasturte honetako harrera baldintzak jakiteko, jar zaitezte taldearekin harremanetan.',hoursSource:'Ikastolak argitaratutako ordutegiak',
+    hourNote:'16:30etik 16:45era, zatozte haurraren bila xeila nagusira. 16:45etik goiti, gibeleko xeilara joan behar da. Bulegoak mezu bat igortzen du haurtzaindegian izena emateko.',hoursSource:'Sartze Solas · 2026–2027',
     mealIntro:'Eskolako bazkarietarako, familiek zuzenean jantokian eman behar dute izena.',mealAction:'Jantokiaren webgunea',mealContact:'Jantokira deitu',
     more:'Ikusi ere',songs:'Kantuz-liburua',songsIntro:'Ikastolako kantuak familian kantatzeko.',bookLink:'Kantu-liburua ireki',
     foot:'Kanboko ikastola, 1976az geroztik.', seaska:'Seaska federazioa',quickContact:'Ikastola bisitatu nahi?',homeLabel:'Errobi Ikastola · Harrera',schoolAction:'Ikastolari buruz gehiago',
@@ -179,7 +189,7 @@ export const copy = {
       ['À table','Au déjeuner, enfants et adultes échangent en euskara autour du repas.']
     ],
     question:'Et si nous ne parlons pas basque à la maison ?',answer:'Les parents bascophones accompagnent les familles qui ne parlent pas encore basque. Vous pouvez aussi échanger avec les enseignants sur le quotidien de votre enfant.',
-    schoolIntro:'À Errobi Ikastola, c’est en euskara qu’on écoute une histoire, qu’on pose une question ou qu’on se met d’accord sur les règles d’un jeu dans la cour. C’est le principe de l’immersion. De la maternelle au CM2, le basque est la langue des apprentissages et de la vie à l’école.',
+    schoolIntro:'De la maternelle au CM2, les enfants apprennent en euskara à Errobi Ikastola. Ils écoutent une histoire, résolvent un problème de maths et se mettent d’accord sur les règles d’un jeu dans la cour, le tout en basque.',
     schoolHeading:'L’immersion en basque à Cambo',
     learningTitle:'Comment les enfants apprennent-ils en basque ?',
     learningSteps:[
@@ -189,7 +199,17 @@ export const copy = {
     ],
     networkSchoolTitle:'Le projet éducatif commun aux ikastolas de Seaska',
     networkSchoolBody:'Toutes les ikastolas de Seaska partagent un même projet éducatif. L’enfant y grandit avec l’euskara pour pouvoir exprimer ses idées, écouter celles des autres et prendre part à la vie culturelle en basque.',
-    schoolPedagogy:'Chaque enfant avance à son rythme. L’enseignant adapte les activités et laisse une place aux essais. Dans un projet collectif, les enfants choisissent comment s’y prendre, testent leurs idées et s’entraident. Ils apprennent ainsi à décider par eux-mêmes et à travailler ensemble.',
+    projectNav:'Le projet pédagogique', teachingNav:'L’enseignement', teamNav:'L’équipe pédagogique',
+    schoolPedagogy:[
+      ['Avancer à son rythme', 'L’enseignant adapte l’activité à chacun. Devant le même album, un enfant montre une image, un autre nomme le personnage et un troisième raconte l’histoire.'],
+      ['Chercher par soi-même', 'Ramasser une feuille en sortie, la comparer à une autre, expliquer ce qui les distingue… L’enfant apprend à observer la nature et à poser ses propres questions en basque.'],
+      ['Créer ensemble', 'Pour inventer un conte, les enfants écoutent les idées des autres, choisissent les personnages et décident ensemble de la fin de l’histoire.']
+    ],
+    teamTitle:'L’équipe pédagogique d’Errobi',
+    teamIntro:'À la rentrée 2026–2027, l’ikastola accueille 112 élèves à Cambo, dont 41 en maternelle et 71 en élémentaire.',
+    teachers:'Les enseignants', assistants:'Les aides de maternelle',
+    teachingTeam:'En maternelle, deux enseignantes accompagnent les trois sections. En élémentaire, les enseignants interviennent sur plusieurs niveaux. Du CE1 au CM2, un enseignant assure les cours de français.',
+    assistantIntro:'Les laguntzaile travaillent aux côtés des enseignantes de maternelle. À la cantine aussi, les enfants retrouvent ces adultes avec qui ils parlent en euskara.',
     schoolProjectLink:'Lire le projet éducatif de Seaska', schoolProjectUrl:'https://seaska.eus/fr/projet-educatif',
     schoolLocal:'Fondée à Cambo en 1976, Errobi Ikastola est une école associative laïque du quartier Kurutxaga, sous contrat avec l’Éducation nationale. Les parents gèrent l’association et contribuent au financement de l’école.',
     parentsLink:'Découvrir le rôle des parents',practicalTitle:'Préparer la journée de votre enfant',
@@ -238,7 +258,7 @@ export const copy = {
     contactHeading:'Faisons connaissance',contactIntro:'Vous préparez la scolarité de votre enfant ? Écrivez ou téléphonez à l’école pour échanger avec l’équipe et connaître les étapes de l’inscription.',
     emailAction:'Écrire à l’équipe',call:'Appeler',visit:'Venir à l’ikastola',directions:'Voir l’itinéraire',
     hourIntro:'Les lundis, mardis, jeudis et vendredis.',lessons:'Classe',care:'Garderie',morning:'Matin',afternoon:'Après-midi',
-    hourNote:'Ces horaires sont ceux publiés par l’ikastola. Pour les conditions d’accueil de cette rentrée, contactez l’équipe.',hoursSource:'Horaires publiés par l’école',
+    hourNote:'De 16 h 30 à 16 h 45, retrouvez votre enfant au portail principal. À partir de 16 h 45, rendez-vous au portail arrière. Le bureau vous envoie les modalités d’inscription à la garderie par message.',hoursSource:'Fiche de rentrée · 2026–2027',
     mealIntro:'Pour que votre enfant déjeune à la cantine, inscrivez-le directement auprès du restaurant scolaire de Cambo-les-Bains.',mealAction:'Consulter le site du restaurant scolaire',mealContact:'Appeler la cantine',
     more:'À voir aussi',songs:'Le carnet de chants',songsIntro:'Les chansons de l’ikastola à partager en famille.',bookLink:'Ouvrir le carnet de chants',
     foot:'L’ikastola de Cambo-les-Bains, depuis 1976.',seaska:'La fédération Seaska',quickContact:'Envie de visiter l’école ?',homeLabel:'Errobi Ikastola · Accueil',schoolAction:'Découvrir notre école',

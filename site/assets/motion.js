@@ -6,6 +6,7 @@ if (window.gsap && window.ScrollTrigger) {
       ['.cut-story-leaf', 34, -42, 18],
       ['.cut-chart-leaf', 14, -24, 12],
       ['.cut-school-leaf', 14, -24, 12],
+      ['.cut-team-wing', -10, 20, -16],
       ['.cut-story-wing', -22, 38, -22],
       ['.cut-question', -30, -44, 24],
       ['.cut-action-seed', 18, 30, -15],
