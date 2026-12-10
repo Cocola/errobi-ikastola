@@ -17,7 +17,8 @@ export const team = [
   { name: 'Joanes', photo: 'joanes', role: 'french' },
   { name: 'Eukene', photo: 'eukene', role: 'assistant' },
   { name: 'Saski', photo: 'saski', role: 'assistant' },
-  { name: 'Floriane', photo: 'floriane', role: 'assistant' }
+  { name: 'Floriane', photo: 'floriane', role: 'assistant' },
+  { name: 'Sarah', photo: 'sarah', role: 'assistant', needsCutout: true }
 ];
 
 export const photographs = {

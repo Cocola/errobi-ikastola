@@ -339,6 +339,9 @@ thead { background:#e2eee7; }
 .portraits li { width: 25%; padding: 0 6px; }
 .portrait-photo { position: relative; display: block; width: min(97%,156px); margin: 0 auto 6px; mix-blend-mode: multiply; }
 .portraits img { display: block; width: 100%; height: auto; }
+.portrait-cutout img {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 8C44-1 62 0 70 11C86 10 99 27 95 43C102 55 94 73 84 78C79 94 61 100 48 95C31 101 14 93 12 77C1 68-1 49 8 38C5 22 16 9 30 8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .portraits strong {
   display: inline-block; font: 700 clamp(1.4rem,2.2vw,1.8rem)/1 var(--display);
   padding: .23em .58em .1em; background: #ffdf9b; rotate: -2deg; border-radius: 3px 9px 3px 7px;
@@ -377,6 +380,7 @@ thead { background:#e2eee7; }
 .schedule caption { text-align: left; padding-bottom: 12px; font-weight: 700; }
 @media (max-width: 850px) {
   .portraits li { width: 33.333%; }
+  .team-paper:last-child .portraits li { width: 50%; }
   .school-team header { padding-inline: 0; }
   .school-team h2 { padding-inline: 48px; }
   .cut-team-leaf { top: 10px; left: 0; width: 44px; }

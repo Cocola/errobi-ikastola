@@ -141,8 +141,8 @@ function render(lang, key, file) {
     </section>`;
   }
   function schoolTeam() {
-    const portraits = people => `<ul class="portraits">${people.map(({ name, photo, role }) =>
-      `<li><span class="portrait-photo"><img src="${asset('taldea/'+photo+'.png')}" alt="" width="268" height="268" loading="lazy"></span>
+    const portraits = people => `<ul class="portraits">${people.map(({ name, photo, role, needsCutout }) =>
+      `<li><span class="portrait-photo${needsCutout ? ' portrait-cutout' : ''}"><img src="${asset('taldea/'+photo+'.png')}" alt="" width="268" height="268" loading="lazy"></span>
         <strong>${name}</strong>${role === 'assistant' ? '' : `<span class="portrait-role">${t.teamRoles[role]}</span>`}
       </li>`).join('')}</ul>`;
     return `<section class="school-team wrap" id="taldea">
