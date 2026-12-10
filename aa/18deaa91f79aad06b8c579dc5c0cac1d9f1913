@@ -1,0 +1,23 @@
+site/assets/style.css
+  s_5b87aae6df6a40::t_e1364589cf6b20 340-341,349-376
+site/assets/motion.js
+  s_5b87aae6df6a40::t_1269e0b4b18744 3-4,36-47,49-58
+src/build.mjs
+  s_5b87aae6df6a40::t_e1364589cf6b20 146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aa18deaa91f79aad06b8c579dc5c0cac1d9f1913",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
