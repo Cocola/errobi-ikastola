@@ -113,21 +113,21 @@ export const copy = {
       ['Mahai inguruan','Bazkaltzean ere, haurrek eta laguntzaileek euskaraz egiten dute elkarrekin.']
     ],
     question:'Eta etxean euskaraz ari ez bagara?',answer:'Familia euskaldunek euskara ez dakiten burasoak laguntzen dituzte. Galderak badituzue, irakasleekin mintzatzen ahal zarete zuen haurraren egunerokoaz.',
-    schoolIntro:'Ama ikastolatik lehen mailaren bukaeraraino, haurrek euskaraz ikasten dute Errobin. Ipuin bat entzun, matematika buruketa bat ebatzi, jostalekuan joko baten arauak adostu… Euskara dute egun osoko hizkuntza.',
+    schoolIntro:'Errobi Ikastolan, euskara da irakaskuntza hizkuntza ama ikastolatik lehen mailaren bukaeraraino. Murgiltzeak gelatik kanpo ere segitzen du, haurtzaindegian, jostalekuan eta jantokian.',
     schoolHeading:'Euskarazko murgiltzea Kanbon',
-    learningTitle:'Nola ikasten dute haurrek euskaraz?',
+    learningTitle:'Irakaskuntza ama ikastolatik lehen mailaren bukaeraraino',
     learningSteps:[
-      ['Ama ikastolako lehen hitzak', 'Goizean elkar agurtu, kantu baten leloa errepikatu, jostailu bat eskatu… Egunero errepikatzen diren hitzei eta keinuei esker, haurrak euskara ulertzen eta erabiltzen hasten dira. Irakasleak eta laguntzaileak ondoan dituzte, gelan bezala jantokian ere.'],
-      ['Irakurri, idatzi eta zenbatu', 'Lehen mailan, haurrek euskaraz ikasten dute irakurtzen, idazten eta matematika egiten. Frantsesa lehen mailako bigarren urtean (CE1) hasten dira ikasten. Euskara dute gainerako ikasgaietako eta eskolako eguneroko hizkuntza.'],
-      ['Norberak egin, elkarrekin ikasi', 'Galdera bat egin, bere ideia azaldu, ikaskide baten ideia entzun… Haur bakoitzak taldean bere lekua hartzen du. Irakasleak haur bakoitzaren aitzinamendua segitzen du eta burasoekin solastatzen da.']
+      ['Ama ikastola', 'Irakasleak eta laguntzaileak euskaraz mintzatzen zaizkie haurrei, etxean edozein hizkuntza erabiltzen dutela ere. Ahozkoaren ulermena eta mintzamena lantzen dituzte jarduera guzietan.'],
+      ['Lehen maila', 'Lehen mailako lehen urtetik (CP), ikasleek euskaraz ikasten dute irakurtzen eta idazten. Matematika, zientziak eta gainerako ikasgaiak ere euskaraz lantzen dituzte.'],
+      ['Frantsesaren irakaskuntza', 'Frantses eskolak lehen mailako bigarren urtean (CE1) hasten dira. Ikasleek frantsesa ahoz eta idatziz lantzen dute. Gainerako ikasgaiak euskaraz irakasten dira lehen mailaren bukaera arte.']
     ],
-    networkSchoolTitle:'Seaskako ikastolen hezkuntza proiektua',
-    networkSchoolBody:'Seaskako ikastola guziek hezkuntza proiektu bera dute. Haurrak euskara bere egin dezan nahi dute, bere ideiak adierazteko, besteenak entzuteko eta euskal kulturan parte hartzeko.',
+    networkSchoolTitle:'Seaskaren proiektu pedagogikoa',
+    networkSchoolBody:'Ipar Euskal Herrian, euskararen familia bidezko transmisioa ahuldu da. Seaskako ikastola guzien xedea da ikasle guziek euskara ahoz eta idatziz menperatzea eta eguneroko bizian erabiltzea.',
     projectNav:'Hezkuntza proiektua', teachingNav:'Irakaskuntza', teamNav:'Talde pedagogikoa',
     schoolPedagogy:[
-      ['Norberaren erritmoan', 'Irakasleak jarduerak haurren beharretara egokitzen ditu. Batek irudi bat erakusten du, beste batek hitz bat erraten du, eta beste batek istorio osoa kontatzen du.'],
-      ['Bere kabuz ikertu', 'Ateraldi batean hosto bat bildu, beste batekin alderatu eta bien arteko aldea azaldu. Haurrek beren ingurunea behatzen dute eta galderak egiten dituzte.'],
-      ['Elkarrekin sortu', 'Ipuin bat asmatzean, haurrek elkarri entzuten diote, pertsonaiak hautatzen dituzte eta istorioa nola bururatu elkarrekin erabakitzen dute.']
+      ['Pedagogia desberdindua', 'Helburu berera heltzeko, irakasleak lan euskarriak eta azalpenak ikasle bakoitzaren beharretara egokitzen ditu.'],
+      ['Pedagogia aktiboa', 'Ikasleek aterabideak bilatzen eta probatzen dituzte. Bakoitzak bere urraspidea azaltzen du eta ikaskideenarekin alderatzen du.'],
+      ['Proiektuak eta lankidetza', 'Proiektu berean hainbat ikasgai lantzen dira. Adin desberdinetako ikasleek elkarri laguntzen diote eta euskara erabiltzen dute beren artean.']
     ],
     teamTitle:'Errobi Ikastolako taldea',
     teamIntro:'2026–2027 ikasturtean, 112 ikasle ditugu Kanbon. Ama ikastolan 41 haur dira eta lehen mailan 71.',
@@ -206,21 +206,21 @@ export const copy = {
       ['À table','Au déjeuner, enfants et adultes échangent en euskara autour du repas.']
     ],
     question:'Et si nous ne parlons pas basque à la maison ?',answer:'Les parents bascophones accompagnent les familles qui ne parlent pas encore basque. Vous pouvez aussi échanger avec les enseignants sur le quotidien de votre enfant.',
-    schoolIntro:'De la maternelle au CM2, les enfants apprennent en euskara à Errobi Ikastola. Ils écoutent une histoire, résolvent un problème de maths et se mettent d’accord sur les règles d’un jeu dans la cour, le tout en basque.',
+    schoolIntro:'À Errobi Ikastola, l’euskara est la langue d’enseignement de la maternelle au CM2. L’immersion se poursuit en dehors de la classe, à la garderie, en récréation et à la cantine.',
     schoolHeading:'L’immersion en basque à Cambo',
-    learningTitle:'Comment les enfants apprennent-ils en basque ?',
+    learningTitle:'L’enseignement de la maternelle au CM2',
     learningSteps:[
-      ['Les premiers mots en maternelle', 'Dire bonjour, reprendre le refrain d’une chanson, demander un jouet… Les gestes et les mots qui reviennent chaque jour aident l’enfant à comprendre, puis à prendre la parole. Les enseignants et les aides de maternelle l’accompagnent en euskara, de la classe à la cantine.'],
-      ['Lire, écrire et compter', 'En primaire, les enfants apprennent à lire, à écrire et à faire des mathématiques en basque. Les cours de français commencent en CE1. L’euskara reste la langue des autres apprentissages et des échanges à l’école.'],
-      ['Faire par soi-même, apprendre avec les autres', 'Poser une question, expliquer son idée, écouter celle d’un camarade… Chaque enfant prend sa place dans le groupe. L’enseignant suit ses progrès et en parle avec ses parents.']
+      ['En maternelle', 'Les enseignants et les aides de maternelle s’adressent aux enfants en euskara, quelle que soit la langue parlée à la maison. La compréhension et l’expression orales se travaillent dans toutes les activités.'],
+      ['À l’école élémentaire', 'Dès le CP, les élèves apprennent à lire et à écrire en basque. Les mathématiques, les sciences et les autres disciplines sont également enseignées en euskara.'],
+      ['La place du français', 'Les cours de français commencent en CE1 et portent sur la pratique orale et écrite de la langue. Les autres enseignements se poursuivent en basque jusqu’au CM2.']
     ],
-    networkSchoolTitle:'Le projet éducatif commun aux ikastolas de Seaska',
-    networkSchoolBody:'Toutes les ikastolas de Seaska partagent un même projet éducatif. L’enfant y grandit avec l’euskara pour pouvoir exprimer ses idées, écouter celles des autres et prendre part à la vie culturelle en basque.',
+    networkSchoolTitle:'Le projet pédagogique de Seaska',
+    networkSchoolBody:'Au Pays basque nord, la transmission familiale de l’euskara s’est fragilisée. Le projet commun aux ikastola de Seaska vise à donner à tous les élèves la maîtrise du basque à l’oral et à l’écrit pour qu’ils puissent l’utiliser au quotidien.',
     projectNav:'Le projet pédagogique', teachingNav:'L’enseignement', teamNav:'L’équipe pédagogique',
     schoolPedagogy:[
-      ['Avancer à son rythme', 'L’enseignant adapte l’activité à chacun. Devant le même album, un enfant montre une image, un autre nomme le personnage et un troisième raconte l’histoire.'],
-      ['Chercher par soi-même', 'Ramasser une feuille en sortie, la comparer à une autre, expliquer ce qui les distingue… L’enfant apprend à observer la nature et à poser ses propres questions en basque.'],
-      ['Créer ensemble', 'Pour inventer un conte, les enfants écoutent les idées des autres, choisissent les personnages et décident ensemble de la fin de l’histoire.']
+      ['Pédagogie différenciée', 'Pour atteindre un même objectif, l’enseignant adapte les supports de travail et les explications aux besoins de chaque élève.'],
+      ['Pédagogie active', 'Les élèves recherchent et testent des solutions. Chacun explique sa démarche et la confronte à celles des autres.'],
+      ['Projets et coopération', 'Un même projet peut associer plusieurs disciplines. Réunir des élèves d’âges différents favorise l’entraide et les échanges en euskara.']
     ],
     teamTitle:'L’équipe pédagogique d’Errobi',
     teamIntro:'À la rentrée 2026–2027, l’ikastola accueille 112 élèves à Cambo, dont 41 en maternelle et 71 en élémentaire.',
@@ -229,7 +229,7 @@ export const copy = {
       nursery:'Maternelle', autumn:'CP au CE2 · jusqu’en décembre', winter:'CP au CE2 · à partir de janvier',
       lower:'CP et CE1', upper:'CE2 au CM2', french:'Français · CE1 au CM2'
     },
-    assistantIntro:'Les laguntzaile travaillent aux côtés des enseignantes de maternelle. À la cantine aussi, les enfants retrouvent ces adultes avec qui ils parlent en euskara.',
+    assistantIntro:'Les laguntzaile travaillent aux côtés des enseignantes de maternelle et accompagnent les élèves en euskara pendant le repas.',
     schoolProjectLink:'Lire le projet éducatif de Seaska', schoolProjectUrl:'https://seaska.eus/fr/projet-educatif',
     schoolLocal:'Fondée à Cambo en 1976, Errobi Ikastola est une école associative laïque du quartier Kurutxaga, sous contrat avec l’Éducation nationale. Les parents gèrent l’association et contribuent au financement de l’école.',
     parentsLink:'Découvrir le rôle des parents',practicalTitle:'Préparer la journée de votre enfant',
