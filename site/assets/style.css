@@ -41,7 +41,6 @@ a:focus-visible,summary:focus-visible { outline: 3px solid #18568b; outline-offs
 .header-ink {position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
 .print-cut {position:absolute; display:block; height:auto; pointer-events:none; user-select:none;}
 .cut-mast-right {width:clamp(65px,8vw,110px);right:-45px;top:-31px;rotate:26deg;}
-.header .language {color:#fff9e9; border-color:#82a99b; background:var(--forest);}
 .header summary {color:var(--forest); background:#f7c778;}
 .header :focus-visible {outline-color:#f7c778;}
 .header .menu-board {color:var(--ink);}
@@ -54,10 +53,11 @@ a:focus-visible,summary:focus-visible { outline: 3px solid #18568b; outline-offs
 .wide-nav a,.head-tools a,summary { font-size: .96rem; font-weight: 700; text-decoration: none; }
 .wide-nav a:hover,.wide-nav [aria-current],.language:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .head-tools { gap: 10px; }
-.language,.nav-menu summary { min-height: 44px; gap: 7px; padding-inline: 8px; }
+.nav-menu summary { min-height: 44px; gap: 7px; }
 /* A single navigation at each size: inline links or a full-width printed sheet. */
 .nav-menu { display: none; }
-.language { border: 1px solid var(--line); border-radius: 24px; padding-inline: 16px; }
+.header .language { min-width: 44px; min-height: 44px; justify-content: center; font-size: .84rem; letter-spacing: .05em; color: #fff9e9; }
+.language:focus-visible { outline-color: var(--gold); }
 .wide-nav { margin-inline: auto; }
 .wide-nav a { position: relative; padding-block: 9px; }
 .wide-nav a::after { content:""; position:absolute; left:calc(100% - 8px); bottom:calc(100% - 12px); width:24px; height:16px; background:url('decoration.svg') center/contain no-repeat; opacity:0; transform:translateY(4px) rotate(8deg) scale(.65); transition:opacity .15s,transform .25s ease-out; pointer-events:none; }
@@ -215,7 +215,7 @@ thead { background:#e2eee7; }
   body { font-size:1rem; }
   .top { gap:8px; }
   .head-tools { gap:4px; }
-  .language,.nav-menu summary { font-size:.91rem; }
+  .nav-menu summary { font-size:.91rem; }
   .quick { grid-template-columns:1fr; }
   .shortcut { gap:13px; }
 

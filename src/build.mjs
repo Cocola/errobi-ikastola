@@ -14,7 +14,6 @@ const shapes = {
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   external:'<path d="M5 19 18 6M7 6h11v11"/>',
   menu:'<path d="M3 8h18M3 16h18"/>',
-  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
   dish:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 6-4 11h4"/>',
   pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
@@ -54,7 +53,7 @@ function render(lang, key, file) {
       <a class="brand" href="${url('home')}" aria-label="${t.homeLabel}">${logo}</a>
       <nav class="wide-nav" aria-label="${t.menu}">${primary.map(navLink).join('')}</nav>
       <div class="head-tools">
-        <a class="language" lang="${other}" hreflang="${other}" href="${from(pathFor(other,key))}">${icon('globe')}${t.lang}</a>
+        <a class="language" lang="${other}" hreflang="${other}" aria-label="${t.lang}" title="${t.lang}" href="${from(pathFor(other,key))}">${other === 'eu' ? 'EUS' : 'FR'}</a>
         <details class="nav-menu"><summary><span class="menu-lines" aria-hidden="true"></span><span class="open-label">${t.menu}</span><span class="close-label">${closeMenu}</span></summary>
           <nav class="menu-board" aria-label="${t.menu}">
             <div class="menu-paper"><div class="menu-pages">${primary.map(navLink).join('')}</div>
