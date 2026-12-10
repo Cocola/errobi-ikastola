@@ -337,7 +337,8 @@ thead { background:#e2eee7; }
   list-style: none; margin: 28px auto 0; padding: 0; max-width: 960px;
 }
 .portraits li { width: 25%; padding: 0 6px; }
-.portraits img { display: block; width: min(97%,156px); height: auto; margin: 0 auto 6px; mix-blend-mode: multiply; }
+.portrait-photo { position: relative; display: block; width: min(97%,156px); margin: 0 auto 6px; }
+.portraits img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .portraits strong {
   display: inline-block; font: 700 clamp(1.4rem,2.2vw,1.8rem)/1 var(--display);
   padding: .23em .58em .1em; background: #ffdf9b; rotate: -2deg; border-radius: 3px 9px 3px 7px;
@@ -345,6 +346,34 @@ thead { background:#e2eee7; }
 .portraits li:nth-child(3n+2) strong { background: #b9e2d9; rotate: 2deg; }
 .portraits li:nth-child(3n) strong { background: #f6c6ba; rotate: -1deg; }
 .portrait-role { display: block; max-width: 17ch; margin: 8px auto 0; font-size: .94rem; line-height: 1.4; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-school .print-image, .page-school .shortcut, .page-school .moment::before,
+  .portrait-photo img, .portraits strong {
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .page-school .print-photo:focus-within .print-image { transform: translateY(-4px) scale(1.025); }
+  .page-school .shortcut:focus-visible { transform: translateY(-3px); }
+  .page-school .text-link { transition: text-underline-offset .24s ease, text-decoration-color .24s ease; }
+  .page-school .text-link:is(:hover,:focus-visible) { text-underline-offset: .36em; text-decoration-color: var(--coral); }
+  .page-school .text-link:focus-visible .icon { transform: translateX(3px); }
+  .page-school .school-links .text-link:is(:hover,:focus-visible) .icon { transform: translateX(4px); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portraits li { --portrait-angle: -2deg; }
+  .portraits li:nth-child(even) { --portrait-angle: 2deg; }
+  .portrait-photo::after {
+    content: ""; position: absolute; width: 29%; aspect-ratio: 43 / 24; right: 0; top: 4%;
+    pointer-events: none; background: url('decoration.svg') center / contain no-repeat;
+    transform-origin: 50% 80%; transform: translate(12%,-42%) rotate(20deg) scale(.2);
+    opacity: 0; transition: opacity .18s ease, transform .38s cubic-bezier(.22,1,.36,1);
+  }
+  .portraits li:hover .portrait-photo::after { opacity: 1; transform: translate(12%,-42%) rotate(45deg) scale(1); }
+  .portraits li:hover img { transform: translateY(-4px) rotate(var(--portrait-angle)) scale(1.045); }
+  .portraits li:hover strong { transform: scale(1.045); }
+  .page-school .print-photo:hover .print-image { transform: translateY(-4px) scale(1.025); }
+  .page-school .shortcut:hover { transform: translateY(-3px); }
+  .page-school .moment:hover::before { transform: translateY(-4px) rotate(0deg); }
+}
 .schedule caption { text-align: left; padding-bottom: 12px; font-weight: 700; }
 @media (max-width: 850px) {
   .portraits li { width: 33.333%; }

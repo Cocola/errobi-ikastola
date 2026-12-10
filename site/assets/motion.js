@@ -1,6 +1,7 @@
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference)', () => {
     const drift = [
       ['.cut-mast-right', 12, -30, -10],
       ['.cut-story-leaf', 34, -42, 18],
@@ -32,5 +33,27 @@ if (window.gsap && window.ScrollTrigger) {
         scrollTrigger: {trigger: card, start: 'top 96%', end: 'top 54%', scrub: .3}
       });
     }
+    for (const lesson of document.querySelectorAll('.school-lessons section')) {
+      gsap.from(lesson.children, {
+        y: 12, opacity: .55, stagger: .12, ease: 'power1.out',
+        scrollTrigger: {trigger: lesson, start: 'top 98%', end: 'top 78%', scrub: .25}
+      });
+    }
+    for (const photo of document.querySelectorAll('.portrait-photo')) {
+      gsap.from(photo, {
+        scale: .92, y: 10, ease: 'power1.out',
+        scrollTrigger: {trigger: photo.parentElement, start: 'top 98%', end: 'top 75%', scrub: .25}
+      });
+    }
   });
+  const classroom = document.querySelector('.school-feature .print-photo');
+  if (classroom) {
+    media.add('(min-width: 980px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.set(classroom, {alignSelf: 'start'});
+      ScrollTrigger.create({
+        trigger: classroom, pin: true, pinSpacing: false, start: 'top 16%',
+        end: () => '+=' + Math.max(0, classroom.closest('.school-feature').offsetHeight - classroom.offsetHeight)
+      });
+    });
+  }
 }
