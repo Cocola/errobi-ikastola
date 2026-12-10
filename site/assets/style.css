@@ -318,21 +318,47 @@ thead { background:#e2eee7; }
 .school-network { margin-top: clamp(40px,6vw,80px); }
 .school-project-intro { position: relative; padding-right: clamp(68px,15vw,220px); margin-bottom: 24px; }
 .school-team { margin-bottom: clamp(48px,7vw,96px); text-align: center; }
-.school-team header { position: relative; }
+.school-team header { position: relative; padding-inline: 14%; margin-bottom: 32px; }
 .school-team p { margin: 12px auto 0; }
-.school-team h3 { font-size: clamp(1.65rem,2.6vw,2.35rem); margin-top: 36px; }
+.school-team h3 { font-size: clamp(1.8rem,3vw,2.55rem); }
+.cut-team-leaf { width: 11%; left: 1%; top: 22%; rotate: -16deg; }
 .cut-team-wing { width: clamp(42px,7vw,104px); right: 2%; top: 0; rotate: 12deg; }
-.team-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; text-align: left; }
-@media (max-width: 850px) {
-  .team-roles { grid-template-columns: 1fr; }
-  .school-team h2 { padding-inline: 48px; }
-  .cut-team-wing { right: 0; }
+.team-poster {
+  --edge: clamp(16px, 3vw, 38px);
+  display: grid; gap: var(--edge); padding: var(--edge);
+  background: var(--sky) url('baso-berri.webp') center top / clamp(440px,72vw,900px) auto;
+  border-radius: 8px 36px 8px 22px;
 }
+.team-paper { position: relative; background: var(--paper); padding: clamp(24px,3vw,44px) 10px; border-radius: 6px 24px 6px 16px; }
+.team-paper:last-child { border-radius: 18px 6px 24px 6px; }
+.team-paper .petals { width: clamp(40px,5vw,64px); }
+.portraits {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 0;
+  list-style: none; margin: 28px auto 0; padding: 0; max-width: 960px;
+}
+.portraits li { width: 25%; padding: 0 6px; }
+.portraits img { display: block; width: min(97%,156px); height: auto; margin: 0 auto 6px; mix-blend-mode: multiply; }
+.portraits strong {
+  display: inline-block; font: 700 clamp(1.4rem,2.2vw,1.8rem)/1 var(--display);
+  padding: .23em .58em .1em; background: #ffdf9b; rotate: -2deg; border-radius: 3px 9px 3px 7px;
+}
+.portraits li:nth-child(3n+2) strong { background: #b9e2d9; rotate: 2deg; }
+.portraits li:nth-child(3n) strong { background: #f6c6ba; rotate: -1deg; }
+.portrait-role { display: block; max-width: 17ch; margin: 8px auto 0; font-size: .94rem; line-height: 1.4; text-wrap: balance; }
 .schedule caption { text-align: left; padding-bottom: 12px; font-weight: 700; }
 @media (max-width: 850px) {
-  .portraits li { width: 50%; }
+  .portraits li { width: 33.333%; }
+  .school-team header { padding-inline: 0; }
   .school-team h2 { padding-inline: 48px; }
+  .cut-team-leaf { top: 10px; left: 0; width: 44px; }
   .cut-team-wing { right: 0; }
+}
+@media (max-width: 600px) {
+  .portraits li { width: 50%; padding-inline: 2px; }
+  .team-paper h3 { padding-inline: 12px; }
+  .portrait-role { font-size: .87rem; }
+  .school-team h2 { font-size: clamp(1.9rem,7vw,2.25rem); padding-inline: 30px; }
+  .cut-team-leaf, .cut-team-wing { width: 30px; }
 }
 .school-local p { margin-top: .55em; }
 .school-network h2 { max-width: 22ch; }

@@ -7,6 +7,7 @@ if (window.gsap && window.ScrollTrigger) {
       ['.cut-chart-leaf', 14, -24, 12],
       ['.cut-school-leaf', 14, -24, 12],
       ['.cut-team-wing', -10, 20, -16],
+      ['.cut-team-leaf', 14, -24, 12],
       ['.cut-story-wing', -22, 38, -22],
       ['.cut-question', -30, -44, 24],
       ['.cut-action-seed', 18, 30, -15],
@@ -23,7 +24,7 @@ if (window.gsap && window.ScrollTrigger) {
     }
     for (const spray of document.querySelectorAll('.corner-spray')) {
       gsap.fromTo(spray, {rotation: -14}, {rotation: 12, ease: 'none',
-        scrollTrigger: {trigger: spray.closest('figure, .chart-commissions'), start: 'top bottom', end: 'bottom top', scrub: .35}
+        scrollTrigger: {trigger: spray.closest('figure, .chart-commissions, .team-paper'), start: 'top bottom', end: 'bottom top', scrub: .35}
       });
     }
     for (const [i, card] of document.querySelectorAll('.moment, .question').entries()) {

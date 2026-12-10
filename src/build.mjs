@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path/posix';
 import { fileURLToPath } from 'node:url';
-import { copy, school, photographs } from './content.mjs';
+import { copy, school, photographs, team } from './content.mjs';
 
 const output = fileURLToPath(new URL('../site/', import.meta.url));
 const domain = 'https://www.errobi-ikastola-kanbo.com';
@@ -142,11 +142,22 @@ function render(lang, key, file) {
     </section>`;
   }
   function schoolTeam() {
+    const portraits = people => `<ul class="portraits">${people.map(({ name, photo, role }) =>
+      `<li><img src="${asset('taldea/'+photo+'.png')}" alt="" width="268" height="268" loading="lazy">
+        <strong>${name}</strong>${role === 'assistant' ? '' : `<span class="portrait-role">${t.teamRoles[role]}</span>`}
+      </li>`).join('')}</ul>`;
     return `<section class="school-team wrap" id="taldea">
-      <header><h2>${t.teamTitle}</h2><p>${t.teamIntro}</p>${cut('hegoa','team-wing')}</header>
-      <div class="team-roles">
-        <section><h3>${t.teachers}</h3><p>${t.teachingTeam}</p></section>
-        <section><h3>${t.assistants}</h3><p>${t.assistantIntro}</p></section>
+      <header>${cut('hostoa','team-leaf')}<h2>${t.teamTitle}</h2><p>${t.teamIntro}</p>${cut('hegoa','team-wing')}</header>
+      <div class="team-poster">
+        <section class="team-paper">
+          <span class="corner-spray spray-upper-right" aria-hidden="true">${petals}</span>
+          <h3>${t.teachers}</h3>${portraits(team.filter(person => person.role !== 'assistant'))}
+        </section>
+        <section class="team-paper">
+          <h3>${t.assistants}</h3><p>${t.assistantIntro}</p>
+          ${portraits(team.filter(person => person.role === 'assistant'))}
+          <span class="corner-spray spray-lower-left" aria-hidden="true">${petals}</span>
+        </section>
       </div>
     </section>`;
   }

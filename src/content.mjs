@@ -7,6 +7,19 @@ export const school = {
   map: 'https://www.google.com/maps/search/?api=1&query=Errobi+Ikastola+Cambo-les-Bains',
 };
 
+export const team = [
+  { name: 'Maiana', photo: 'maiana', role: 'nursery' },
+  { name: 'Pantxika', photo: 'pantxika', role: 'nursery' },
+  { name: 'Elenita', photo: 'elenita', role: 'autumn' },
+  { name: 'Maia', photo: 'maia', role: 'winter' },
+  { name: 'Naia', photo: 'naia', role: 'lower' },
+  { name: 'Aloña', photo: 'alona', role: 'upper' },
+  { name: 'Joanes', photo: 'joanes', role: 'french' },
+  { name: 'Eukene', photo: 'eukene', role: 'assistant' },
+  { name: 'Saski', photo: 'saski', role: 'assistant' },
+  { name: 'Floriane', photo: 'floriane', role: 'assistant' }
+];
+
 export const photographs = {
   mosaic: {
     file: 'koloretako-laukiak', width: 348, height: 352,
@@ -118,7 +131,10 @@ export const copy = {
     teamTitle:'Errobi Ikastolako taldea',
     teamIntro:'2026–2027 ikasturtean, 112 ikasle ditugu Kanbon. Ama ikastolan 41 haur dira eta lehen mailan 71.',
     teachers:'Irakasleak', assistants:'Laguntzaileak',
-    teachingTeam:'Ama ikastolan, bi irakaslek hiru taldeak laguntzen dituzte. Lehen mailan, irakasleek zenbait mailatan lan egiten dute. LM2tik LM5era, irakasle batek frantsesa irakasten die haurrei.',
+    teamRoles:{
+      nursery:'Ama ikastola', autumn:'LM1etik LM3ra · abendura arte', winter:'LM1etik LM3ra · urtarriletik goiti',
+      lower:'LM1 eta LM2', upper:'LM3tik LM5era', french:'Frantsesa · LM2tik LM5era'
+    },
     assistantIntro:'Laguntzaileek irakasleekin lan egiten dute ama ikastolan. Jantokian ere haurrekin euskaraz aritzen dira.',
     schoolProjectLink:'Seaskaren hezkuntza proiektua irakurri', schoolProjectUrl:'https://seaska.eus/eu/hezkuntza-proiektua',
     schoolLocal:'Errobi Ikastola 1976an sortu zen Kanbon. Kurutxaga auzoko elkarte eskola laikoa da, Hezkuntza Nazionalarekin kontratupean. Burasoek elkartea kudeatzen dute eta ikastolako gastuak ordaintzen laguntzen dute.',
@@ -208,7 +224,10 @@ export const copy = {
     teamTitle:'L’équipe pédagogique d’Errobi',
     teamIntro:'À la rentrée 2026–2027, l’ikastola accueille 112 élèves à Cambo, dont 41 en maternelle et 71 en élémentaire.',
     teachers:'Les enseignants', assistants:'Les aides de maternelle',
-    teachingTeam:'En maternelle, deux enseignantes accompagnent les trois sections. En élémentaire, les enseignants interviennent sur plusieurs niveaux. Du CE1 au CM2, un enseignant assure les cours de français.',
+    teamRoles:{
+      nursery:'Maternelle', autumn:'CP au CE2 · jusqu’en décembre', winter:'CP au CE2 · à partir de janvier',
+      lower:'CP et CE1', upper:'CE2 au CM2', french:'Français · CE1 au CM2'
+    },
     assistantIntro:'Les laguntzaile travaillent aux côtés des enseignantes de maternelle. À la cantine aussi, les enfants retrouvent ces adultes avec qui ils parlent en euskara.',
     schoolProjectLink:'Lire le projet éducatif de Seaska', schoolProjectUrl:'https://seaska.eus/fr/projet-educatif',
     schoolLocal:'Fondée à Cambo en 1976, Errobi Ikastola est une école associative laïque du quartier Kurutxaga, sous contrat avec l’Éducation nationale. Les parents gèrent l’association et contribuent au financement de l’école.',
