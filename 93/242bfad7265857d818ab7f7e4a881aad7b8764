@@ -1,0 +1,30 @@
+site/assets/motion.js
+  s_5b87aae6df6a40::t_8391fe1bff44c5 9
+src/build.mjs
+  s_5b87aae6df6a40::t_5f73058f12457f 144-146,151-152,188-190,193-200,202,208,250
+  s_5b87aae6df6a40::t_d14a6b29bfd142 147-150
+site/assets/style.css
+  s_5b87aae6df6a40::t_d14a6b29bfd142 325-329
+  s_5b87aae6df6a40::t_8391fe1bff44c5 314-324,330-336,345
+src/content.mjs
+  s_5b87aae6df6a40::t_e4e6fb6a89ef16 102,192
+  s_5b87aae6df6a40::t_90aba4774ed6ae 112-120,122,171,202-210,261
+  s_5b87aae6df6a40::t_d14a6b29bfd142 121,211
+  s_5b87aae6df6a40::t_5f73058f12457f 212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "93242bfad7265857d818ab7f7e4a881aad7b8764",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": null
+    }
+  }
+}
