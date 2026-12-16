@@ -14,7 +14,7 @@ Le carrousel et les rubriques utilisent les photos présentes dans `site/assets/
 
 ## Relecture avant publication
 
-Faire relire l’euskara par l’équipe de Kanbo. La réponse aux parents non bascophones reprend le guide 2021, p. 3. Confirmer les horaires de l’année de lancement et les coordonnées avec l’école. Le carnet de chants se demande par courriel en attendant la confirmation du lien de téléchargement.
+Faire relire l’euskara par l’équipe de Kanbo. Les sept rubriques reprennent la relecture française de décembre 2026. Vérifier les horaires et les coordonnées à chaque rentrée. Les six questions des familles figurent dans « Inscriptions et contact » et le lien « Soutenir » ouvre directement le formulaire de don. Le carnet de chants se demande par courriel en attendant la confirmation du lien de téléchargement.
 
 - [Horaires publiés par l’ikastola](https://www.errobi-ikastola-kanbo.com/fr/informations)
 - [Restaurant scolaire de Cambo-les-Bains](https://sivu-artzamendi.fr/)

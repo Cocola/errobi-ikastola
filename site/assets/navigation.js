@@ -40,3 +40,12 @@ window.addEventListener('pageshow', event => {
   const panel = document.querySelector('.print-intro');
   panel.replaceWith(panel.cloneNode(true));
 });
+
+// Both translations share the same section identifiers.
+const languageLink = document.querySelector('.language');
+function syncLanguageSection() {
+  const section = document.getElementById(location.hash.slice(1));
+  languageLink.hash = section?.matches('main section[id]') ? location.hash : '';
+}
+syncLanguageSection();
+window.addEventListener('hashchange', syncLanguageSection);

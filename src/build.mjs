@@ -19,6 +19,7 @@ const shapes = {
   pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
   book:'<path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2ZM12 7v14"/>',
   sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  question:'<path d="M21 11a9 9 0 0 1-9 9H4l1.5-3A9 9 0 1 1 21 11Z"/><path d="M9.6 8.6a2.5 2.5 0 1 1 3.8 2.1c-1 .6-1.4 1-1.4 2M12 15.8v.1"/>',
   mail:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 };
 const icon = name => '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>';
@@ -46,17 +47,18 @@ function render(lang, key, file) {
   function navLink(k) {
     return '<a href="'+url(k)+'"'+(k === key ? ' aria-current="page"' : '')+'>'+t.titles[k]+'</a>';
   }
+  const menuLinks = primary.map(navLink).join('') + link(school.donations,t.support,'support-link','external');
   const closeMenu = lang === 'eu' ? 'Itxi' : 'Fermer';
   const header = `<header class="header">
     <div class="header-ink" aria-hidden="true">${cut('hegoa','mast-right')}</div>
     <div class="wrap top">
       <a class="brand" href="${url('home')}" aria-label="${t.homeLabel}">${logo}</a>
-      <nav class="wide-nav" aria-label="${t.menu}">${primary.map(navLink).join('')}</nav>
+      <nav class="wide-nav" aria-label="${t.menu}">${menuLinks}</nav>
       <div class="head-tools">
         <a class="language" lang="${other}" hreflang="${other}" aria-label="${t.lang}" title="${t.lang}" href="${from(pathFor(other,key))}">${other === 'eu' ? 'EUS' : 'FR'}</a>
         <details class="nav-menu"><summary><span class="menu-lines" aria-hidden="true"></span><span class="open-label">${t.menu}</span><span class="close-label">${closeMenu}</span></summary>
           <nav class="menu-board" aria-label="${t.menu}">
-            <div class="menu-paper"><div class="menu-pages">${primary.map(navLink).join('')}</div>
+            <div class="menu-paper"><div class="menu-pages">${menuLinks}</div>
               <div class="menu-quick">${link(url('hours'),t.titles.hours,'menu-shortcut','clock')}${link(url('meals'),t.titles.meals,'menu-shortcut','dish')}</div>
             </div>
           </nav>
@@ -69,7 +71,9 @@ function render(lang, key, file) {
   function poster() {
     return `<section class="poster-stage"><div class="hero wrap">
       <div class="hero-copy"><h1>${t.hero[0]} <em>${t.hero[1]}</em></h1>
-        <p>${t.intro}</p>${link(url('contact'),t.contactAction,'button')}
+        <p>${t.intro}</p>
+        <div class="hero-actions">${link(url('school')+'#proiektua',t.discover,'button')}
+          ${link(url('school')+'#taldea',t.meet)}</div>
       </div>
       <figure class="hero-figure"><div class="photo-mask">${photo}</div>
         <figcaption>${icon('pin')}${t.place}</figcaption>
@@ -77,8 +81,14 @@ function render(lang, key, file) {
       </figure>
     </div></section>`;
   }
-  function quick() {
-    return '<nav class="quick wrap" aria-label="'+t.quick+'">'+[['hours','clock',t.hoursHint],['meals','dish',t.mealHint]].map(([k,s,h])=>'<a class="shortcut" href="'+url(k)+'"><span class="icon-disc">'+icon(s)+'</span><span><strong>'+t.titles[k]+'</strong><small>'+h+'</small></span>'+icon('arrow')+'</a>').join('')+'</nav>';
+  function quick(withFAQ = false) {
+    const cards = [
+      [url('hours'), 'clock', t.titles.hours, t.hoursHint],
+      [url('meals'), 'dish', t.titles.meals, t.mealHint]
+    ];
+    if (withFAQ) cards.push([url('contact')+'#faq', 'question', t.faqTitle, t.faqHint]);
+    return `<nav class="quick wrap" aria-label="${t.quick}">${cards.map(([href,symbol,label,hint])=>
+      `<a class="shortcut" href="${href}"><span class="icon-disc">${icon(symbol)}</span><span><strong>${label}</strong><small>${hint}</small></span>${icon('arrow')}</a>`).join('')}</nav>`;
   }
   function printPhoto(id, corner = false) {
     const { file, width, height, source, credit: photographer, [lang]: [caption, alt] } = photographs[id];
@@ -135,9 +145,7 @@ function render(lang, key, file) {
           <p>${roles.commissionIntro}</p>
           <div class="chart-missions">${t.commissions.map(entry=>node(entry)).join('')}</div>
         </section>
-        ${node([t.shiftsTitle,t.shiftsBody], 'chart-shifts')}
       </div>
-      <p class="chart-source">${t.chartSource} · ${link(asset('ikastola-antolaketa-2021.png'),t.chartLink,'text-link','external')}</p>
     </section>`;
   }
   function schoolTeam() {
@@ -146,14 +154,14 @@ function render(lang, key, file) {
         <strong>${name}</strong>${role === 'assistant' ? '' : `<span class="portrait-role">${t.teamRoles[role]}</span>`}
       </li>`).join('')}</ul>`;
     return `<section class="school-team wrap" id="taldea">
-      <header>${cut('hostoa','team-leaf')}<h2>${t.teamTitle}</h2><p>${t.teamIntro}</p>${cut('hegoa','team-wing')}</header>
+      <header>${cut('hostoa','team-leaf')}<h2>${t.teamNav}</h2><p>${t.teamIntro}</p>${cut('hegoa','team-wing')}</header>
       <div class="team-poster">
         <section class="team-paper">
           <span class="corner-spray spray-upper-right" aria-hidden="true">${petals}</span>
           <h3>${t.teachers}</h3>${portraits(team.filter(person => person.role !== 'assistant'))}
         </section>
         <section class="team-paper">
-          <h3>${t.assistants}</h3><p>${t.assistantIntro}</p>
+          <h3>${t.assistants}</h3>
           ${portraits(team.filter(person => person.role === 'assistant'))}
           <span class="corner-spray spray-lower-left" aria-hidden="true">${petals}</span>
         </section>
@@ -168,16 +176,26 @@ function render(lang, key, file) {
     return `<section class="story wrap">
       <div class="story-intro">
         ${cut('hostoa','story-leaf')}${cut('hegoa','story-wing')}
-        <h2>${t.storyTitle}</h2><p>${t.storyIntro}</p>
-        ${key==='home'?link(url('school'),t.schoolAction):''}
+        <h2>${t.storyTitle}</h2>
       </div>
       <div class="moments">${scenes}</div>
     </section>`;
   }
-  const question = `<aside class="question wrap">
-    <div><h2>${t.question}</h2><p>${t.answer}</p></div>
-    ${cut('txoria','question')}
-  </aside>`;
+  function faq() {
+    return `<section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">${t.faqTitle}</h2>
+      <div>${t.faq.map(([question, answer],i) => {
+        const body = escape(answer).replace('AEK', `<a href="${t.aekUrl}" ${externalAttrs}>AEK</a>`);
+        return `<details class="faq-item" id="faq-${i+1}"><summary>${escape(question)}</summary>
+          <p>${body}</p>${i===t.faq.length-1 ? link(t.familyUrl,t.explore,'text-link','external') : ''}</details>`;
+      }).join('')}</div>
+    </section>`;
+  }
+  const support = `<section class="action support">
+    ${cut('hazia','action-seed')}${cut('hostoa','action-leaf')}
+    <div class="wrap action-inner"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
+      ${link(school.donations,t.giftAction,'button light','external')}</div>
+  </section>`;
   const action = `<section class="action">
     ${cut('hazia','action-seed')}${cut('hostoa','action-leaf')}
     <div class="wrap action-inner"><h2>${t.quickContact}</h2>${link(url('contact'),t.contactAction,'button light')}</div>
@@ -186,11 +204,15 @@ function render(lang, key, file) {
   const mobileContact = key === 'contact' || key === 'school' ? '' :
     `<div class="mobile-contact">${link(url('contact'),t.stickyContact,'button','mail')}</div>`;
   const footer = '<footer class="footer"><div class="wrap"><a class="footer-brand" href="'+url('home')+'">Errobi Ikastola</a><p>'+t.foot+'</p><a '+externalAttrs+' href="https://seaska.eus/'+lang+'">'+t.seaska+icon('external')+'</a><a '+externalAttrs+' href="https://www.instagram.com/errobi_ikastola/">Instagram'+icon('external')+'</a></div></footer>';
-  const heading = (s=description) => '<section class="page-head wrap"><a class="back" href="'+url('home')+'">Errobi Ikastola</a><h1>'+t.titles[key]+'</h1><p>'+s+'</p></section>';
+  const heading = (headingText=t.titles[key], extra='') => '<section class="page-head wrap"><a class="back" href="'+url('home')+'">Errobi Ikastola</a><h1>'+headingText+'</h1><p>'+description+'</p>'+extra+'</section>';
   function main() {
     switch (key) {
       case 'home':
-        return poster()+quick()+immersion()+question+album()+action;
+        return poster()+immersion()+`<section class="question wrap">
+          <div><h2>${t.localTitle}</h2><p>${t.schoolLocal}</p>${link(url('association'),t.parentsLink)}</div>
+          ${cut('txoria','question')}
+        </section>
+        <section class="home-practical"><div class="wrap"><h2>${t.quick}</h2></div>${quick(true)}</section>`+album()+support;
       case 'school':
         return `<section class="school-cover"><div class="page-head wrap">
           <div><a class="back" href="${url('home')}">Errobi Ikastola</a>
@@ -201,7 +223,7 @@ function render(lang, key, file) {
           </div>${printPhoto('mosaic', true)}
         </div></section>
         <section class="school-network wrap" id="proiektua">
-          <div class="school-project-intro"><h2>${t.networkSchoolTitle}</h2><p>${t.networkSchoolBody}</p>
+          <div class="school-project-intro"><h2>${t.projectNav}</h2><p>${t.networkSchoolBody}</p>
             ${cut('hostoa','school-leaf')}
           </div>
           <div class="moments">
@@ -210,56 +232,64 @@ function render(lang, key, file) {
           ${link(t.schoolProjectUrl,t.schoolProjectLink,'text-link','external')}
         </section>
         <section class="school-learning wrap" id="irakaskuntza">
-          <h2>${t.learningTitle}</h2>
+          <h2>${t.teachingNav}</h2>
           <div class="school-feature">
             ${printPhoto('bookBins', true)}
             <div class="school-lessons">${t.learningSteps.map(([title,text])=>`<section><h3>${title}</h3><p>${text}</p></section>`).join('')}</div>
           </div>
-        </section>`+question+schoolTeam()+`<section class="school-local wrap">
-          <h2>Errobi Ikastola</h2><p>${t.schoolLocal}</p>${link(url('association'),t.parentsLink)}
-        </section>
-        <section class="school-practical"><div class="wrap"><h2>${t.practicalTitle}</h2></div>
-          ${quick()}<div class="wrap">${link(url('daily'),t.titles.daily)}</div>
-        </section>`+action;
+        </section>`+schoolTeam();
       case 'daily':
-        return heading()+quick()+`<article class="article wrap daily-story">
+        return heading(t.dailyHeading)+quick()+`<article class="article wrap daily-story">
           <div class="editorial-spread">
             <div class="reading">${t.dailySections.map(([title,text])=>`<section><h2>${title}</h2><p>${text}</p></section>`).join('')}</div>
             <div class="daily-photo">${printPhoto('reading',true)}</div>
           </div>
           <section class="song-note"><div><h2>${t.songs}</h2><p>${t.songsIntro}</p></div>
-          ${link('mailto:'+school.email+'?subject=Kantuz-liburua',lang==='eu'?'Kantu-liburua eskatu':'Demander le carnet de chants','text-link','mail')}</section>
+          ${link('mailto:'+school.email+'?subject=Kantuz-liburua',t.bookLink,'text-link','mail')}</section>
+          <section class="family-resources"><h2>${t.familyTitle}</h2><p>${t.familyBody}</p>
+            ${link(t.familyUrl,t.familyLink,'text-link','external')}</section>
         </article>`+action;
       case 'association':
-        return heading()+`<article class="article wrap association-story">
-          <div class="community-spread">${printPhoto('feast', true)}
+        return heading(t.assocTitle)+`<article class="article wrap association-story">
+          <div class="community-spread">${printPhoto('feast', true) || printPhoto('plaque', true)}
             <div><h2>${t.assocHeading}</h2><p>${t.assocBody}</p></div>
           </div>
           ${associationChart()}
-          <details class="network-note"><summary>${t.networkTitle}</summary><p>${t.networkBody}</p></details>
-          <section class="song-note"><div><h2>${t.gift}</h2><p>${t.giftIntro}</p></div>
-            ${link(school.donations,t.giftAction,'button','external')}</section>
-        </article>`;
+        </article>`+support;
       case 'contact':
-        return heading()+`<article class="article wrap">
+        return heading()+`<article class="article wrap contact-page">
           <div class="editorial-spread contact-spread">
-            <div class="reading"><section><h2>${t.contactHeading}</h2>
-              <a class="contact-line" href="mailto:${school.email}">${school.email}</a>
-              <a class="contact-line" href="${school.phoneHref}">${school.phone}</a>
-              ${link('mailto:'+school.email,t.emailAction,'button','mail')}</section>
-              <section><h2>${t.visitPrep}</h2><p>${t.visitBody}</p><p>${t.visitQuestions}</p></section>
+            <div class="reading">
+              <div class="contact-options">
+                <a class="contact-line" href="mailto:${school.email}"><strong>${t.emailAction}</strong><span>${school.email}</span></a>
+                <a class="contact-line" href="${school.phoneHref}"><strong>${t.call}</strong><span>${school.phone}</span></a>
+              </div>
+              <section><h2>${t.visitPrep}</h2><p>${t.visitBody}</p></section>
               <section><h2>${t.welcomeTitle}</h2><p>${t.welcomeBody}</p></section>
             </div>
-            <section class="visit-place">${printPhoto('gate', true)}
-              <h2>${t.visit}</h2><address>Errobi Ikastola<br>Allée des Marronniers<br>64250 ${lang==='eu'?'Kanbo':'Cambo-les-Bains'}</address>
-              ${link(school.map,t.directions,'text-link','external')}
-            </section>
+            ${printPhoto('gate', true)}
           </div>
+          ${faq()}
+          <section class="visit-place"><div><h2>${t.visit}</h2><address>Errobi Ikastola<br>Allée des Marronniers<br>64250 ${lang==='eu'?'Kanbo':'Cambo-les-Bains'}</address></div>
+            ${link(school.map,t.directions,'button','external')}
+          </section>
         </article>`;
-      case 'hours':
-        return heading()+'<section class="article wrap schedule"><table><caption>'+t.hoursSource+'</caption><thead><tr><td></td><th scope="col">'+t.morning+'</th><th scope="col">'+t.afternoon+'</th></tr></thead><tbody><tr><th scope="row">'+t.lessons+'</th><td>8:30 – 11:45</td><td>13:30 – 16:30</td></tr><tr><th scope="row">'+t.care+'</th><td>7:45 – 8:30</td><td>16:30 – 18:30</td></tr></tbody></table><p>'+t.hourNote+'</p>'+link(url('contact'),t.contactAction)+'</section>';
+      case 'hours': {
+        const range = (start,end) => [start,end].map(time => lang==='fr' ? time.replace(':',' h ') : time).join(' – ');
+        return heading(t.titles.hours,`<p>${t.careIntro}</p>`)+`<section class="article wrap schedule">
+          <table><caption>${t.hoursSource}</caption>
+            <thead><tr><td></td><th scope="col">${t.morning}</th><th scope="col">${t.afternoon}</th></tr></thead>
+            <tbody><tr><th scope="row">${t.lessons}</th><td>${range('8:30','11:45')}</td><td>${range('13:30','16:30')}</td></tr>
+              <tr><th scope="row">${t.care}</th><td>${range('7:45','8:30')}</td><td>${range('16:30','18:30')}</td></tr></tbody>
+          </table>
+          ${t.hourNotes.map(([q,a])=>`<section><h2>${q}</h2><p>${a}</p></section>`).join('')}
+          ${link(url('contact'),t.contactAction)}</section>`;
+      }
       case 'meals':
-        return heading()+'<section class="article wrap"><h2>'+(lang==='eu'?'Kanboko eskola jantokia':'Le restaurant scolaire de Cambo')+'</h2>'+link(school.meals,t.mealAction,'button','external')+'<p><a href="tel:+33559936518">'+t.mealContact+' · 05 59 93 65 18</a></p></section>';
+        return heading(t.mealHeading)+`<div class="article wrap meal-actions">
+          ${link(school.meals,t.mealAction,'button','external')}
+          <a class="text-link" href="tel:+33559936518">${t.mealContact}</a>
+        </div>`;
     }
   }
   return `<!doctype html>
