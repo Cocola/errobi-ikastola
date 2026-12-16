@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import type { ComponentProps } from 'astro/types';
+
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+  icon?: ComponentProps<typeof Icon>['name'];
+}
+const {href, label, class: style = 'text-link', icon = 'arrow'} = Astro.props;
+const external = icon === 'external';
+---
+<a class={style} href={href} target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  aria-describedby={external ? 'new-tab-hint' : undefined}>{label}<Icon name={icon} /></a>

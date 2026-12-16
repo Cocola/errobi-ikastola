@@ -1,0 +1,22 @@
+---
+import { copy } from '../data/content';
+import type { Lang } from '../data/routes';
+import Link from './Link.astro';
+
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang];
+---
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">{t.faqTitle}</h2>
+  <div>
+    {t.faq.map(([question, answer],i) =>
+      <details class="faq-item" id={'faq-'+(i+1)}>
+        <summary>{question}</summary>
+        <p>{answer.split(/(AEK)/).map(part => part === 'AEK'
+          ? <a href={t.aekUrl} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">AEK</a>
+          : part)}</p>
+        {i===t.faq.length-1 && <Link href={t.familyUrl} label={t.explore} icon="external" />}
+      </details>
+    )}
+  </div>
+</section>

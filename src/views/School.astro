@@ -1,0 +1,48 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Lang } from '../data/routes';
+import Link from '../components/Link.astro';
+import Cut from '../components/Cut.astro';
+import PrintPhoto from '../components/PrintPhoto.astro';
+import Team from '../components/Team.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<section class="school-cover">
+  <div class="page-head wrap">
+    <div>
+      <a class="back" href={pathFor(lang,'home')}>Errobi Ikastola</a>
+      <h1>{t.schoolHeading}</h1><p>{t.schoolIntro}</p>
+      <nav class="school-links" aria-label={t.titles.school}>
+        <Link href="#proiektua" label={t.projectNav} />
+        <Link href="#irakaskuntza" label={t.teachingNav} />
+        <Link href="#taldea" label={t.teamNav} />
+      </nav>
+    </div>
+    <PrintPhoto {lang} id="mosaic" corner />
+  </div>
+</section>
+<section class="school-network wrap" id="proiektua">
+  <div class="school-project-intro">
+    <h2>{t.projectNav}</h2><p>{t.networkSchoolBody}</p>
+    <Cut motif="hostoa" position="school-leaf" />
+  </div>
+  <div class="moments">
+    {t.schoolPedagogy.map(([title,text]) =>
+      <article class="moment"><div><h3>{title}</h3><p>{text}</p></div></article>
+    )}
+  </div>
+  <Link href={t.schoolProjectUrl} label={t.schoolProjectLink} icon="external" />
+</section>
+<section class="school-learning wrap" id="irakaskuntza">
+  <h2>{t.teachingTitle}</h2>
+  <div class="school-feature">
+    <PrintPhoto {lang} id="bookBins" corner />
+    <div class="school-lessons">
+      {t.learningSteps.map(([title,text]) => <section><h3>{title}</h3><p>{text}</p></section>)}
+    </div>
+  </div>
+</section>
+<Team {lang} />

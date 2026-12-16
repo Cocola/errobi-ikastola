@@ -1,0 +1,7 @@
+---
+interface Props { entry: string[]; class?: string }
+const {entry: [title, description]} = Astro.props;
+---
+<details class:list={['chart-node', Astro.props.class]}>
+  <summary>{title}</summary><p>{description}</p>
+</details>

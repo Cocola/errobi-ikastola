@@ -1,0 +1,8 @@
+---
+interface Props {
+  motif: 'hegoa' | 'hazia' | 'hostoa' | 'txoria';
+  position: string;
+}
+const { motif, position } = Astro.props;
+---
+<img class={'print-cut cut-' + position} src={'/assets/' + motif + '.webp'} alt="" aria-hidden="true" draggable="false" />

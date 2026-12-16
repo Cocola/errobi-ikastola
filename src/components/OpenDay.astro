@@ -1,0 +1,40 @@
+---
+import { pathFor, type Lang } from '../data/routes';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const eu = lang === 'eu';
+const end = '2027-01-30T12:00:00+01:00';
+---
+{Date.now() < Date.parse(end) &&
+  <a class="open-day" href={pathFor(lang,'contact')+'#bisita'} data-end={end}>
+    <span>
+      <strong>{eu ? 'Ate irekiak' : 'Portes ouvertes'}</strong>
+      <time datetime="2027-01-30T10:00:00+01:00">
+        {eu ? 'Urtarrilaren 30ean, larunbata · 10:00 – 12:00' : 'Samedi 30 janvier · 10 h – 12 h'}
+      </time>
+    </span>
+    <Icon name="arrow" />
+  </a>
+}
+<script is:inline>
+  // Le fichier HTML reste statique entre deux publications.
+  const banner = document.querySelector('.open-day');
+  if (banner && Date.now() >= Date.parse(banner.dataset.end)) banner.hidden = true;
+</script>
+<style>
+  .open-day:not([hidden]) {
+    background: var(--gold); color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; padding: 14px 18px 10px; text-align:center;
+  }
+  .open-day span { display:flex; gap: 16px; align-items:center; }
+  strong { font: 760 1.25rem/1 var(--display); padding-top: 3px; }
+  time { font: 700 1rem/1.35 var(--body); }
+  .open-day:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 650px) {
+    .open-day span { flex-direction:column; gap:3px; }
+    time { font-size:clamp(.82rem, 3.65vw, .96rem); text-wrap:balance; }
+    .open-day:not([hidden]) { gap:8px; padding-inline:12px; }
+  }
+</style>

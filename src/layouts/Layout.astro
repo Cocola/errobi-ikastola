@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { copy } from '../data/content';
+import { school } from '../data/school';
+import { pathFor, languages, descriptionFor, type Route } from '../data/routes';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Petals from '../components/Petals.astro';
+
+type Props = Route;
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const title = page === 'home' ? t.title : t.titles[page] + ' · Errobi Ikastola';
+const description = descriptionFor(Astro.props);
+const canonical = new URL(pathFor(lang,page), Astro.site);
+const image = new URL('/assets/kanbo-720.webp', Astro.site);
+const organization = {
+  '@context': 'https://schema.org', '@type': 'ElementarySchool',
+  '@id': new URL('/#school', Astro.site).href, name: 'Errobi Ikastola',
+  url: Astro.site, image, logo: new URL('/assets/errobi-medailoia.svg', Astro.site),
+  telephone: school.phoneHref.slice(4), email: school.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Allée des Marronniers',
+    addressLocality: 'Cambo-les-Bains', postalCode: '64250', addressCountry: 'FR' }
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {languages.map(l => <link rel="alternate" hreflang={l} href={new URL(pathFor(l,page),Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pathFor('eu',page),Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={t.photo} />
+    <link rel="icon" href="/assets/errobi-medailoia.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/LeagueSpartan.woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization).replaceAll('<','\\u003c')} />
+    <script is:inline>
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav?.type === 'back_forward' || (nav?.type !== 'reload' && document.referrer.startsWith(location.origin + '/'))) {
+        document.documentElement.classList.add('internal-entry');
+      }
+    </script>
+    <script>
+      import '../scripts/navigation.js';
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      function loadMotion() {
+        if (motion.matches) {
+          void import('../scripts/motion.js');
+          motion.removeEventListener('change', loadMotion);
+        }
+      }
+      motion.addEventListener('change', loadMotion);
+      loadMotion();
+    </script>
+  </head>
+  <body class={'page-' + page}>
+    <span id="new-tab-hint" hidden>{lang === 'eu' ? 'Fitxa berri batean irekitzen da' : 'S’ouvre dans un nouvel onglet'}</span>
+    <a class="skip" href="#main">{t.skip}</a>
+    <div class="print-intro" aria-hidden="true"><div class="intro-sign"><Petals /><span>Errobi Ikastola</span></div></div>
+    <Header {lang} {page} />
+    <main id="main"><slot /></main>
+    <Footer {lang} {page} />
+  </body>
+</html>

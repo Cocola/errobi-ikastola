@@ -1,0 +1,28 @@
+{
+  "name": "errobi-ikastola",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev --port 8472",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "npm run check && npm run build && playwright test"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "gsap": "3.13.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.56.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

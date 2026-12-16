@@ -1,0 +1,42 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Route } from '../data/routes';
+import Cut from './Cut.astro';
+import MenuLinks from './MenuLinks.astro';
+import Link from './Link.astro';
+
+type Props = Route;
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const other = lang === 'eu' ? 'fr' : 'eu';
+---
+<header class="header">
+  <div class="header-ink" aria-hidden="true"><Cut motif="hegoa" position="mast-right" /></div>
+  <div class="wrap top">
+    <a class="brand" href={pathFor(lang,'home')} aria-label={t.homeLabel}>
+      <img class="logo" src="/assets/errobi-medailoia.svg" width="216" height="216" alt="Errobi Ikastola" />
+    </a>
+    <nav class="wide-nav" aria-label={t.menu}><MenuLinks {lang} {page} /></nav>
+    <div class="head-tools">
+      <a class="language" lang={other} hreflang={other} aria-label={t.lang} title={t.lang}
+        href={pathFor(other,page)}>{other === 'eu' ? 'EUS' : 'FR'}</a>
+      <details class="nav-menu">
+        <summary>
+          <span class="menu-lines" aria-hidden="true"></span>
+          <span class="open-label">{t.menu}</span>
+          <span class="close-label">{lang === 'eu' ? 'Itxi' : 'Fermer'}</span>
+        </summary>
+        <nav class="menu-board" aria-label={t.menu}>
+          <div class="menu-paper">
+            <div class="menu-pages"><MenuLinks {lang} {page} /></div>
+            <div class="menu-quick">
+              <Link href={pathFor(lang,'hours')} label={t.titles.hours} class="menu-shortcut" icon="clock" />
+              <Link href={pathFor(lang,'meals')} label={t.titles.meals} class="menu-shortcut" icon="dish" />
+            </div>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script src="../scripts/menu.js"></script>

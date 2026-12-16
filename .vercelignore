@@ -1,8 +1,7 @@
 output/
 .env*
 .DS_Store
-site/assets/50-urte-kantuz.webp
-site/assets/biper-besta.webp
-site/assets/euskal-herrian.webp
-site/assets/kanboko-mediateka.webp
-site/assets/lehen-sorospenak.webp
+site/
+.impeccable/
+test-results/
+playwright-report/

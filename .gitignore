@@ -8,3 +8,9 @@
 /site/assets/lehen-sorospenak.webp
 /site/assets/biper-besta.webp
 /site/assets/euskal-herrian.webp
+
+/node_modules/
+/.astro/
+/dist/
+/test-results/
+/playwright-report/

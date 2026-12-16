@@ -63,10 +63,11 @@ if (mobileContact && 'IntersectionObserver' in window) {
   const linksInView = new Set();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.intersectionRatio >= .8) linksInView.add(entry.target);
+      const visible = entry.target.id === 'planoa' ? entry.isIntersecting : entry.intersectionRatio >= .8;
+      if (visible) linksInView.add(entry.target);
       else linksInView.delete(entry.target);
     }
     mobileContact.hidden = linksInView.size > 0;
-  }, { threshold: .8 });
-  document.querySelectorAll('.hero .button, .action .button').forEach(button => observer.observe(button));
+  }, { threshold: [0, .8] });
+  document.querySelectorAll('.hero .button, .action .button, #planoa').forEach(button => observer.observe(button));
 }

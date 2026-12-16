@@ -1,0 +1,44 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Lang } from '../data/routes';
+import PageHeading from '../components/PageHeading.astro';
+import GateMap from '../components/GateMap.astro';
+import Link from '../components/Link.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const range = (start: string, end: string) =>
+  [start,end].map(time => lang === 'fr' ? time.replace(':',' h ') : time).join(' – ');
+---
+<PageHeading {lang} page="hours" title={t.titles.hours}>
+  <p>{t.careIntro}</p>
+</PageHeading>
+<section class="article wrap schedule">
+  <table>
+    <caption>{t.hoursSource}</caption>
+    <thead><tr><td></td><th scope="col">{t.morning}</th><th scope="col">{t.afternoon}</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{t.lessons}</th><td>{range('8:30','11:45')}</td><td>{range('13:30','16:30')}</td></tr>
+      <tr><th scope="row">{t.care}</th><td>{range('7:45','8:30')}</td><td>{range('16:30','18:30')}</td></tr>
+    </tbody>
+  </table>
+  <section><h2>{t.hourNotes[0][0]}</h2><p>{t.hourNotes[0][1]}</p></section>
+  <GateMap {lang} />
+  <section>
+    <h2>{t.hourNotes[1][0]}</h2><p>{t.hourNotes[1][1]}</p>
+    <Link href={pathFor(lang,'contact')} label={t.contactAction} />
+  </section>
+</section>
+<style>
+  .schedule {
+    display: grid;
+    gap: 32px clamp(36px, 5vw, 82px);
+    align-items: start;
+  }
+  .schedule section { margin: 0; }
+  @media (min-width: 980px) {
+    .schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .schedule :global(#planoa) { grid-column: 2; grid-row: 1 / 4; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Route } from '../data/routes';
+import Link from './Link.astro';
+
+type Props = Route;
+const {lang, page} = Astro.props;
+const t = copy[lang];
+---
+<footer class="footer">
+  <div class="wrap">
+    <a class="footer-brand" href={pathFor(lang,'home')}>Errobi Ikastola</a>
+    <p>{t.foot}</p>
+    <Link href={'https://seaska.eus/'+lang} label={t.seaska} icon="external" class="" />
+    <Link href="https://www.instagram.com/errobi_ikastola/" label="Instagram" icon="external" class="" />
+  </div>
+</footer>
+{page !== 'contact' && page !== 'school' &&
+  <div class="mobile-contact">
+    <Link href={pathFor(lang,'contact')} label={t.stickyContact} class="button" icon="mail" />
+  </div>
+}

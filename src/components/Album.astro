@@ -1,0 +1,24 @@
+---
+import '../styles/album.css';
+import type { Lang } from '../data/routes';
+import PrintPhoto from './PrintPhoto.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const eu = Astro.props.lang === 'eu';
+const photos = ['playground', 'mosaic', 'bookBins', 'trail', 'plaque', 'gate'] as const;
+---
+<section class="album wrap" id="album" aria-labelledby="album-title">
+  <div class="album-heading">
+    <h2 id="album-title">{eu ? 'Ikastola iruditan' : 'L’ikastola en images'}</h2>
+    <div class="album-controls" hidden>
+      <button type="button" class="album-prev" aria-controls="album-track" aria-label={eu ? 'Aitzineko argazkia' : 'Photo précédente'}><Icon name="arrow" /></button>
+      <span class="album-count" aria-live="polite" aria-atomic="true">1 / {photos.length}</span>
+      <button type="button" class="album-next" aria-controls="album-track" aria-label={eu ? 'Ondoko argazkia' : 'Photo suivante'}><Icon name="arrow" /></button>
+    </div>
+  </div>
+  <div class="album-track" id="album-track" tabindex="0" role="group" aria-labelledby="album-title">
+    {photos.map((id,i) => <PrintPhoto lang={Astro.props.lang} {id} corner={i===0} />)}
+  </div>
+</section>
+<script src="../scripts/album.js"></script>

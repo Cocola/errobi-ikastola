@@ -1,0 +1,29 @@
+---
+import { routes, pathFor, type Route, type Page } from '../data/routes';
+import Layout from '../layouts/Layout.astro';
+import Home from '../views/Home.astro';
+import School from '../views/School.astro';
+import Daily from '../views/Daily.astro';
+import Association from '../views/Association.astro';
+import Contact from '../views/Contact.astro';
+import Hours from '../views/Hours.astro';
+import Meals from '../views/Meals.astro';
+
+export function getStaticPaths() {
+  const localized = routes.map(route => ({
+    params: { path: pathFor(route.lang, route.page).slice(1, -1) },
+    props: route,
+  }));
+  return [...localized, { params: { path: undefined }, props: { lang: 'eu', page: 'home' } }];
+}
+
+type Props = Route;
+const views = {
+  home: Home, school: School, daily: Daily, association: Association,
+  contact: Contact, hours: Hours, meals: Meals,
+} satisfies Record<Page, typeof Home>;
+const View = views[Astro.props.page];
+---
+<Layout {...Astro.props}>
+  <View lang={Astro.props.lang} />
+</Layout>

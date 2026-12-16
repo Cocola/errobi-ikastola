@@ -1,0 +1,11 @@
+---
+import {pathFor, descriptionFor, type Route} from '../data/routes';
+interface Props extends Route { title: string }
+const { lang, title } = Astro.props;
+---
+<section class="page-head wrap">
+  <a class="back" href={pathFor(lang,'home')}>Errobi Ikastola</a>
+  <h1>{title}</h1>
+  <p>{descriptionFor(Astro.props)}</p>
+  <slot />
+</section>

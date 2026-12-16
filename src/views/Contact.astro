@@ -1,0 +1,37 @@
+---
+import { copy } from '../data/content';
+import { type Lang } from '../data/routes';
+import { school } from '../data/school';
+import PageHeading from '../components/PageHeading.astro';
+import Link from '../components/Link.astro';
+import PrintPhoto from '../components/PrintPhoto.astro';
+import Faq from '../components/Faq.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<PageHeading {lang} page="contact" title={t.titles.contact}>
+  <Link href="#faq" label={t.faqTitle} class="text-link faq-jump" />
+</PageHeading>
+<article class="article wrap contact-page">
+  <div class="editorial-spread contact-spread">
+    <div class="reading">
+      <div class="contact-options">
+        <a class="contact-line" href={'mailto:'+school.email}><strong>{t.emailAction}</strong><span>{school.email}</span></a>
+        <a class="contact-line" href={school.phoneHref}><strong>{t.call}</strong><span>{school.phone}</span></a>
+      </div>
+      <section><h2>{t.visitPrep}</h2><p>{t.visitBody}</p></section>
+      <section><h2>{t.welcomeTitle}</h2><p>{t.welcomeBody}</p></section>
+    </div>
+    <PrintPhoto {lang} id="gate" corner />
+  </div>
+  <Faq {lang} />
+  <section class="visit-place" id="bisita">
+    <div>
+      <h2>{t.visit}</h2>
+      <address>Errobi Ikastola<br />Allée des Marronniers<br />64250 {lang==='eu'?'Kanbo':'Cambo-les-Bains'}</address>
+    </div>
+    <Link href={school.map} label={t.directions} class="button" icon="external" />
+  </section>
+</article>

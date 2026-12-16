@@ -1,103 +1,4 @@
-export const school = {
-  email: 'errobi.ikastola@orange.fr',
-  phone: '06 01 64 28 79',
-  phoneHref: 'tel:+33601642879',
-  donations: 'https://www.helloasso.com/associations/errobi-ikastola/formulaires/1',
-  meals: 'https://sivu-artzamendi.fr/',
-  map: 'https://www.google.com/maps/search/?api=1&query=Errobi+Ikastola+Cambo-les-Bains',
-};
-
-export const team = [
-  { name: 'Maiana', photo: 'maiana', role: 'nursery' },
-  { name: 'Pantxika', photo: 'pantxika', role: 'nursery' },
-  { name: 'Elenita', photo: 'elenita', role: 'autumn' },
-  { name: 'Maia', photo: 'maia', role: 'winter' },
-  { name: 'Naia', photo: 'naia', role: 'lower' },
-  { name: 'Aloña', photo: 'alona', role: 'upper' },
-  { name: 'Joanes', photo: 'joanes', role: 'french' },
-  { name: 'Eukene', photo: 'eukene', role: 'assistant' },
-  { name: 'Saski', photo: 'saski', role: 'assistant' },
-  { name: 'Floriane', photo: 'floriane', role: 'assistant' },
-  { name: 'Sarah', photo: 'sarah', role: 'assistant', needsCutout: true }
-];
-
-export const photographs = {
-  mosaic: {
-    file: 'koloretako-laukiak', width: 348, height: 352,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DgAO_DMlcM6/',
-    fr: ['« Euskal Herrian Euskaraz » en couleurs', 'Les lettres noires se détachent sur une mosaïque de carrés dessinés et coloriés.'],
-    eu: ['« Euskal Herrian Euskaraz » kolorez', 'Letra beltzak ageri dira eskuz marraztu eta margotutako laukien gainean.']
-  },
-  bookBins: {
-    file: 'mediatekako-albumak', width: 380, height: 364,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DFqSN8ioL3W/',
-    fr: ['Des albums à feuilleter à la médiathèque', 'Des albums illustrés sont rangés à hauteur d’enfant dans des bacs en bois.'],
-    eu: ['Albumak hostokatzeko parada mediatekan', 'Zurezko kutxetan, haurren eskura daude album irudidunak.']
-  },
-  trail: {
-    file: 'kanbokorrika-bidea', width: 640, height: 480,
-    fr: ['Sur les chemins de Kanboko’rrika', 'Un chemin bordé de grands arbres longe une prairie. On aperçoit les collines au loin.'],
-    eu: ['Kanboko’rrikako bideetan', 'Zuhaitz handiz inguratutako bidea pentze baten bazterretik doa. Mendiak ageri dira urrunean.']
-  },
-  plaque: {
-    file: 'errobi-zurezko-plaka', width: 960, height: 640,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DaN_6EGjts9/',
-    credit: 'Marc Mittoux',
-    fr: ['Le nom de l’ikastola gravé dans le bois', 'Sur une plaque de bois, un personnage et une croix basque entourent les mots « Errobi Ikastola ».'],
-    eu: ['Ikastolaren izena zurean zizelkatua', 'Zurezko plakan, pertsonaia bat eta lauburu bat ageri dira « Errobi Ikastola » izenaren bi aldeetan.']
-  },
-  playground: {
-    file: 'jostalekuan', width: 337, height: 515,
-    source: 'https://www.instagram.com/errobi_ikastola/reel/CpLVSpHjf7p/',
-    fr: ['Un jeu d’équilibre dans la cour', 'Un enfant tend les bras pour garder l’équilibre en traversant une palette en bois.'],
-    eu: ['Oreka jolasa ikastolako jostalekuan', 'Haur batek besoak zabaltzen ditu oreka atxikitzeko, zurezko paleta baten gainean dabilela.']
-  },
-  singing: {
-    file: '50-urte-kantuz', width: 1080, height: 720,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DaN_6EGjts9/',
-    credit: 'Marc Mittoux',
-    eu: ['Ikastolako haurrak kantuz', 'Haurrak ikastolako patioan, akordeoi-jole baten ondoan.'],
-    fr: ['Les enfants chantent dans la cour', 'Les enfants sont réunis devant le bâtiment avec un accordéoniste.']
-  },
-  artwork: {
-    file: 'euskal-herrian', width: 512, height: 640,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DgAO_DMlcM6/',
-    eu: ['Euskal Herrian Euskaraz', 'Haurrak, bizkarrez, kolorezko laukiz osatutako banderolaren aitzinean.'],
-    fr: ['Euskal Herrian Euskaraz', 'Des enfants de dos lèvent les mains devant une banderole faite de carrés de couleur.']
-  },
-  feast: {
-    file: 'biper-besta', width: 512, height: 640,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DfFg9YlkS6G/',
-    eu: ['Mahai beraren inguruan', 'Besta aretoan, mahai luze baten bi aldeetan, bazkaltiarrek eskuak altxatzen dituzte.'],
-    fr: ['Autour d’une grande table', 'Dans la salle des fêtes, les convives lèvent les bras de part et d’autre d’une longue table.']
-  },
-  gate: {
-    file: 'kanbo-720', width: 720, height: 412,
-    eu: ['Ikastolako atarian', 'Errobi Ikastolako izena, heskaia eta sartzeko ataria.'],
-    fr: ['Au portail de l’ikastola', 'L’enseigne Errobi Ikastola et le portail qui donne accès à l’école.']
-  },
-  reading: {
-    file: 'juul-irakurketa', width: 840, height: 1050,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DFa2wFJIpay/',
-    fr: ['Des livres en euskara à échanger en classe', 'Une élève de dos tient un livre ouvert devant le tableau de lecture Juul. Les couvertures des albums sont affichées au-dessus de gommettes colorées.'],
-    eu: ['Euskarazko liburuak elkarri trukatzen', 'Ikasle bat bizkarrez, liburu irekia eskuetan, Juul kanpainako taularen aitzinean. Liburuen azalak kolorezko gometsen gainean ageri dira.']
-  },
-  firstAid: {
-    file: 'lehen-sorospenak', width: 625, height: 625,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DZ6u6MJj3hx/',
-    fr: ['Les CM2 s’initient aux premiers secours', 'Des élèves assis au sol observent deux camarades qui réalisent un exercice sur un tapis blanc.'],
-    eu: ['LM5eko ikasleak lehen sorospenak ikasten', 'Lurrean jarririk, ikasleek bi ikaskideri begiratzen diete, tapiz zuri baten gainean ariketa egiten ari diren bitartean.']
-  },
-  library: {
-    file: 'kanboko-mediateka', width: 840, height: 1050,
-    source: 'https://www.instagram.com/errobi_ikastola/p/DFqSN8ioL3W/',
-    fr: ['Les maternelles à la médiathèque de Cambo', 'Les enfants avancent entre les rayonnages et les bacs à albums de la médiathèque.'],
-    eu: ['Ama ikastolako haurrak Kanboko mediatekan', 'Haurrak mediatekako apalen eta albumen kutxen artean dabiltza.']
-  }
-};
-
-export const copy = {
-  eu: {
+const eu = {
     urls: {
       home: '',
       school: 'ikastola',
@@ -123,7 +24,7 @@ export const copy = {
     homeLabel: 'Errobi Ikastola · Harrera',
     support: 'Ikastola lagundu',
     hero: ['Euskaraz ikasi eta bizi', 'Kanbon'],
-    intro: 'Ama ikastolatik lehen mailaren bukaeraraino, Errobi Ikastolako ikasleek euskaraz egiten dute eskolaldi osoa. Haurrek beren artean euskaraz naturalki egitea nahi dugu, ikastolan eta handik kanpo ere. Euskaraz ikas dezaten, sentitzen dutena adieraz dezaten, beren ideiak parteka ditzaten eta munduaz beren ikusmoldea osa dezaten.',
+    intro: 'Ama ikastolatik lehen mailaren bukaeraraino, Errobi Ikastolako ikasleek euskaraz egiten dute eskolaldi osoa. Gure xedea da haurrek euskaraz ikastea, sentitzen dutena adieraztea, beren ideiak partekatzea eta munduaz beren ikusmoldea osatzea.',
     discover: 'Gure pedagogia ezagutu',
     meet: 'Taldea ezagutu',
     contactAction: 'Ikastolarekin harremanetan jarri',
@@ -141,15 +42,16 @@ export const copy = {
       ['Jantegin', 'Eguerditan, haurrak mahai beraren inguruan biltzen dira. Euskaraz mintzatzen dira beren artean eta ondoan dituzten helduekin.']
     ],
     localTitle: 'Errobi Ikastola, Kanbon 1976az geroztik',
-    schoolLocal: '1976az geroztik, belaunaldiz belaunaldi, haurrek euskaraz egiten dute beren eskolaldia Kanbon. Kurutxaga auzoan kokatua, Errobi Ikastola elkarte eskola laikoa da, Seaskako kidea eta Hezkuntza Nazionalarekin kontratupean dena. Familiek ikastolaren bizian parte hartzen dute burasoen elkartearen bidez.',
+    schoolLocal: '1976az geroztik, belaunaldiz belaunaldi, haurrek euskaraz egiten dute beren eskolaldia Kanbon. Errobi Ikastola elkarte eskola laikoa da, Seaskako kidea eta Hezkuntza Nazionalarekin kontratupean dena. Familiek ikastolaren bizian parte hartzen dute burasoen elkartearen bidez.',
     parentsLink: 'Elkartearen bizia ezagutu',
     gift: 'Ikastola lagundu',
     giftIntro: 'Zuen dohaintzari esker, ikasgelako materiala eta eskola ateraldiak finantzatzen laguntzen duzue. Milesker zuen sustenguagatik!',
     giftAction: 'Dohaintza egin HelloAsson',
     schoolHeading: 'Eskolaldia euskarazko murgiltzean',
-    schoolIntro: 'Haur batzuek badakite euskaraz Errobi Ikastolan sartzen direlarik. Bertze batzuek hemen entzuten dituzte lehen hitzak euskaraz. Ikasgelan bezala jostalekuan ere, helduekin eta ikaskideekin hizkuntza bera entzuten dute. Emeki-emeki, haurrek berek euskara hautatzen dute jolasteko, solastatzeko eta beren burua ulertarazteko.',
+    schoolIntro: 'Haur batzuek badakite euskaraz Errobi Ikastolan sartzen direlarik. Bertze batzuek hemen entzuten dituzte lehen hitzak euskaraz. Ikasgelan bezala jostalekuan ere, helduekin eta ikaskideekin hizkuntza bera entzuten dute. Emeki-emeki, euskara haurren hizkuntza bilakatzen da jolasteko, solastatzeko eta beren burua ulertarazteko.',
     projectNav: 'Gure proiektu pedagogikoa',
     teachingNav: 'Ama ikastolatik lehen mailaren bukaeraraino',
+    teachingTitle: 'Murgiltze sistema, ama ikastolatik lehen mailaren bukaeraraino',
     teamNav: 'Talde pedagogikoa',
     networkSchoolBody: 'Errobi Ikastolan, haur bakoitzak sentitzen duena adierazten, bere iritzia osatzen eta bertzeen iritziak entzuten ikas dezan nahi dugu. Ikastola guziekin partekatzen dugun hezkuntza proiektuan, euskaraz ikastea da, halaber, nork bere kabuz pentsatzen eta gizartean bere lekua hartzen ikastea.',
     schoolPedagogy: [
@@ -163,7 +65,7 @@ export const copy = {
       ['Ama ikastolan', 'Irakasleak eta laguntzaileak euskaraz mintzatzen zaizkie haurrei. Keinuek, ipuinek eta jolasek ulertzen laguntzen diete. Bakoitza bere erritmoan hasten da mintzatzen, laguntza eskatzeko, joko batean sartzeko edo goiza nola iragan duen kontatzeko.'],
       ['LM1etik LM5era', 'Ikasleek euskaraz ikasten dute irakurtzen eta idazten. Urteak joan ahala, kalkulu bat azaltzeko, zientzietan behatu dutena deskribatzeko edo historian aztertutako garai bati buruz aritzeko hitzak bereganatzen dituzte. Mundua hobeki ulertu ahala, hizkuntza ere aberasten dute.']
     ],
-    teamIntro: 'Irakasleek haurrak laguntzen dituzte ikaskuntzan eta zuekin solastatzen dira haien aitzinamenduez. Ama ikastolan, laguntzaileak irakasleen ondoan ari dira. Ttipienei laguntzen diete beren lekua aurkitzen eta eguneroko gauzak beren kabuz egiten.',
+    teamIntro: 'Irakasleek haurrak laguntzen dituzte ikaskuntzan eta zuekin solastatzen dira haien aitzinamenduez. Ama ikastolan, laguntzaileak irakasleen ondoan ari dira. Ttipienei laguntzen diete beren lekua aurkitzen eta egunerokoan autonomia irabazten.',
     teachers: 'Irakasleak',
     assistants: 'Laguntzaileak (ASEM)',
     teamRoles: {
@@ -191,6 +93,7 @@ export const copy = {
     familyUrl: 'https://on.eus/txokoak/euskaraz-haurrekin/',
     hourIntro: 'Astelehen, astearte, ostegun eta ostiraletan badute klase haurrek. Haurtzaindegiak goizean klase aitzin eta arratsaldean klase ondotik hartzen ditu.',
     careIntro: 'Errobi Ikastolako langileak arduratzen dira haurtzaindegiaz. Izena zuzenean ikastolan eman behar da.',
+    gates: { main: 'Xeila nagusia', rear: 'Gibeleko xeila', dismissal: '16:30ean', care: '16:45etik goiti', plan: 'Ikastolako sarbideak', square: 'Errobi plaza' },
     hoursSource: '2026–2027 ikasturtea',
     morning: 'Goizez',
     afternoon: 'Arratsaldez',
@@ -205,7 +108,7 @@ export const copy = {
     mealAction: 'Jantegiko webgunea ikusi',
     mealContact: 'Jantegira deitu · 05 59 93 65 18',
     assocTitle: 'Burasoen lekua Errobi Ikastolan',
-    assocIntro: 'Zuen haurra Errobi Ikastolan sartzean, zuen familia ere burasoen elkarteko kide bilakatzen da. Bestak prestatu, lokalak zaindu, familia berriei harrera egin… Bakoitzak parte hartzen du ikastolaren bizian. Bestak ere burasoek elkar ezagutzeko parada dira.',
+    assocIntro: 'Zuen haurra Errobi Ikastolan sartzean, zuen familia burasoen elkarteko kide bilakatzen da. Bestak prestatu, lokalak zaindu, familia berriei harrera egin… Bakoitzak parte hartzen du ikastolaren bizian!',
     assocHeading: 'Zer hartzen du elkarteak bere gain?',
     assocBody: 'Elkarteak ama ikastolako laguntzaileak enplegatzen ditu, geletako materiala erosten du eta eskola ateraldiak finantzatzen laguntzen du. Familien kotizazioek eta salmenten eta besten etekinek gastu horiek ordaintzeko balio dute.',
     chartTitle: 'Nola hartzen dira erabakiak?',
@@ -218,8 +121,8 @@ export const copy = {
     },
     gatherings: 'Batzordeak',
     commissions: [
-      ['Pedagogia', 'Hezkuntzari buruzko gaien inguruan biltzen ditu familiak.'],
-      ['Besta Taldea', 'Urte osoan bestak eta ekitaldiak antolatzen ditu Errobi Ikastolaren funtzionamendua finantzatzeko. Elkarren artean biltzeko eta ikastolatik kanpo euskaraz bizitzeko parada ere badira.'],
+      ['Hezkuntza', 'Hezkuntzari buruzko gaien inguruan biltzen ditu familiak.'],
+      ['Besta', 'Urte osoan bestak eta ekitaldiak antolatzen ditu Errobi Ikastolaren funtzionamendua finantzatzeko. Elkarren artean biltzeko eta ikastolatik kanpo euskaraz bizitzeko parada ere badira.'],
       ['Garbiketa', 'Garbiketa txandak antolatzen ditu eta behar den materiala prestatzen du.'],
       ['Euskaraz Bizi', 'Elkartzeko eta euskarazko jarduerak elkarrekin egiteko paradak eskaintzen ditu.'],
       ['Txintxuketa', 'Lokalen mantentze lanez eta konponketez arduratzen da.'],
@@ -241,6 +144,7 @@ export const copy = {
       ['Gure haurrak ez daki oraindik euskaraz. Errobi Ikastolako ama ikastolan sar daiteke?', 'Bai. Haur batzuek badakite euskaraz eta bertze batzuek ikastolan sartzean ezagutzen dute hizkuntza. Irakasleek eta laguntzaileek bakoitza laguntzen dute lehen solasaldietan.'],
       ['Nola hartzen dute haurrek beren artean euskaraz mintzatzeko ohitura?', 'Horretan datza murgiltzearen interesa! Haurrek egun osoan entzuten dute euskara. Jolasean nahiz gelan, ikaskideei zuzenean mintzatzen zaizkie. Eguneko une guzietan euskara entzuteak gero eta naturalago erabiltzen laguntzen die.'],
       ['Nola lagun dezaket ene haurra euskaraz ez badakit?', 'Galdegin iezaiozu eguneko une bat bere hitzekin kontatzeko, euskaraz edo biek dakizuen hizkuntzan. Ikasten duenari erakusten diozun interesa garrantzitsua da. Irakaslearekin ere solastatzen ahal zara haurraren aitzinamenduaz. AEK-k euskara eskolak eskaintzen dizkie burasoei. Urtean zehar tailerrak ere antolatzen dira euskara ez dakiten burasoen laguntzeko.'],
+      ['Gure haurra Errobi Ikastolako ama ikastolako ttipi-ttipien sailean sar daiteke?', 'Bai, urtarriletik goiti hartzen ditugu haurrak ttipi-ttipien sailean. Egun erdiz baizik ez dira etortzen, Jantegin bazkaldu gabe.'],
       ['Gure haurra bertze eskola batean dabil. Errobi Ikastolan sar daiteke?', 'Zuen haurra Seaskatik kanpoko eskola batean badabil, jar zaitezte ikastolarekin harremanetan. Hezkuntza taldeak zuekin aztertuko du eskaera, haurraren ibilbidea kontuan hartuz.'],
       ['Zer erran nahi du gure familiarentzat elkarte eskola batean sartzeak?', 'Haurra ikastolan inskribatzean, familia bakoitza burasoen elkarteko kide bilakatzen da eta ikastolako erabakietan parte hartzen du. Familia bakoitzak batzorde batean izena ematen du eta hainbat lan txanda egiten ditu. Bisitan, burasoekin solastatzen ahalko zarete urtean zehar engaiamendu horiek nola antolatzen diren jakiteko.'],
       ['Non aurki ditzakegu ikastolatik kanpo euskaraz bizitzeko ideiak?', 'ON! atariko burasoen txokoan ipuinak, jolasak, bideoak eta aholkuak aurkituko dituzue. Zuen haurrari gustatzen zaion jarduera bat hautatzen eta elkarrekin ezagutzen ahal duzue.']
@@ -252,8 +156,9 @@ export const copy = {
     seaska: 'Seaska federazioa',
     quickContact: 'Ikastola bisitatu nahi?',
     explore: 'ON! atariko baliabideak ikusi'
-  },
-  fr: {
+  };
+
+const fr: typeof eu = {
     urls: {
       home: '',
       school: 'l-ikastola',
@@ -279,7 +184,7 @@ export const copy = {
     homeLabel: 'Errobi Ikastola · Accueil',
     support: 'Soutenir',
     hero: ['Apprendre et vivre en euskara', 'à Cambo-les-Bains'],
-    intro: 'De la maternelle au CM2, les élèves d’Errobi Ikastola font leur scolarité en euskara. Notre ambition est que les enfants parlent naturellement euskara entre eux, à l’école et au-delà. Qu’ils puissent apprendre, exprimer ce qu’ils ressentent, partager leurs idées et construire leur propre regard sur le monde en euskara.',
+    intro: 'De la maternelle au CM2, les élèves d’Errobi Ikastola font leur scolarité en euskara. Notre ambition est que les enfants puissent apprendre, exprimer ce qu’ils ressentent, partager leurs idées et construire leur propre regard sur le monde en euskara.',
     discover: 'Découvrir notre pédagogie',
     meet: 'Rencontrer l’équipe',
     contactAction: 'Contacter l’école',
@@ -297,15 +202,16 @@ export const copy = {
       ['À Jantegi', 'À midi, les enfants se retrouvent autour d’une même table. Ils échangent en euskara entre eux et avec les adultes qui les accompagnent.']
     ],
     localTitle: 'Errobi Ikastola, à Cambo depuis 1976',
-    schoolLocal: 'Depuis 1976, des générations d’enfants font leur scolarité en euskara à Cambo. Installée dans le quartier Kurutxaga, Errobi Ikastola est une école associative laïque, membre du réseau Seaska et sous contrat avec l’Éducation nationale. Les familles participent activement à la vie de l’école au sein de l’association des parents d’élèves.',
+    schoolLocal: 'Depuis 1976, des générations d’enfants font leur scolarité en euskara à Cambo. Errobi Ikastola est une école associative laïque, membre du réseau Seaska et sous contrat avec l’Éducation nationale. Les familles participent activement à la vie de l’école au sein de l’association des parents d’élèves.',
     parentsLink: 'Découvrir la vie associative',
     gift: 'Soutenir l’ikastola',
     giftIntro: 'Votre don aide à financer le matériel utilisé en classe et les sorties scolaires des enfants. Milesker pour votre soutien !',
     giftAction: 'Faire un don sur HelloAsso',
     schoolHeading: 'Une scolarité en immersion',
-    schoolIntro: 'Certains enfants parlent déjà euskara lorsqu’ils entrent à Errobi Ikastola. D’autres y entendent leurs premiers mots. De la classe à la cour, ils retrouvent la même langue auprès des adultes et de leurs camarades. Peu à peu, l’euskara devient une langue qu’ils choisissent eux-mêmes pour jouer, discuter et se faire comprendre.',
+    schoolIntro: 'Certains enfants parlent déjà euskara lorsqu’ils entrent à Errobi Ikastola. D’autres y entendent leurs premiers mots. De la classe à la cour, ils retrouvent la même langue auprès des adultes et de leurs camarades. Peu à peu, l’euskara devient leur langue pour jouer, discuter et se faire comprendre.',
     projectNav: 'Notre projet pédagogique',
     teachingNav: 'De la maternelle au CM2',
+    teachingTitle: 'Le système immersif, de la maternelle au CM2',
     teamNav: 'L’équipe pédagogique',
     networkSchoolBody: 'À Errobi Ikastola, nous tenons à ce que chaque enfant puisse mettre des mots sur une émotion, se faire une opinion et écouter un avis différent du sien. Dans le projet éducatif que nous partageons avec toutes les ikastola, apprendre en euskara, c’est aussi apprendre à penser par soi-même et à prendre sa place dans la société.',
     schoolPedagogy: [
@@ -319,7 +225,7 @@ export const copy = {
       ['En maternelle', 'Les enseignants et les ASEMS s’adressent aux enfants en euskara. Les gestes, les histoires et les jeux les aident à comprendre. Chacun prend la parole à son rythme, pour demander de l’aide, rejoindre un jeu ou raconter sa matinée.'],
       ['Du CP au CM2', 'Les élèves apprennent à lire et à écrire en euskara. Au fil des années, ils trouvent les mots pour expliquer un calcul, décrire une observation en sciences ou parler d’une époque qu’ils découvrent en histoire. Leur connaissance de la langue grandit avec leur compréhension du monde.']
     ],
-    teamIntro: 'Les enseignants accompagnent les enfants dans leurs apprentissages et échangent avec vous sur leurs progrès. En maternelle, les ASEMS travaillent à leurs côtés. Elles aident les plus jeunes à trouver leurs repères et à gagner en autonomie dans les gestes du quotidien.',
+    teamIntro: 'Les enseignants accompagnent les enfants dans leurs apprentissages et échangent avec vous sur leurs progrès. En maternelle, les ASEMS travaillent à leurs côtés. Elles aident les plus jeunes à trouver leurs repères et à gagner en autonomie au quotidien.',
     teachers: 'Les enseignants',
     assistants: 'Les ASEMS',
     teamRoles: {
@@ -347,13 +253,14 @@ export const copy = {
     familyUrl: 'https://on.eus/fr/txokoak/accompagner-mes-enfants/',
     hourIntro: 'Les enfants ont classe les lundis, mardis, jeudis et vendredis. La garderie les accueille le matin avant la classe et en fin d’après-midi.',
     careIntro: 'La garderie est assurée par le personnel d’Errobi Ikastola. L’inscription se fait directement auprès de l’école.',
+    gates: { main: 'Portail principal', rear: 'Portail arrière', dismissal: 'À 16 h 30', care: 'Dès 16 h 45', plan: 'Plan des accès à l’ikastola', square: 'Place Errobi' },
     hoursSource: 'Année scolaire 2026–2027',
     morning: 'Matin',
     afternoon: 'Après-midi',
     lessons: 'Classe',
     care: 'Garderie',
     hourNotes: [
-      ['Où retrouver votre enfant ?', 'À la sortie de 16 h 30, rendez-vous au portail principal. À partir de 16 h 45, retrouvez votre enfant au portail arrière.'],
+      ['Où retrouver votre enfant ?', 'À la sortie de 16 h 30, rendez-vous au portail principal. À partir de 16 h 45, retrouvez votre enfant au portail arrière.'],
       ['Comment inscrire votre enfant à la garderie ?', 'Le bureau des parents vous transmet les modalités d’inscription par message.']
     ],
     mealHeading: 'Les repas à Jantegi',
@@ -361,7 +268,7 @@ export const copy = {
     mealAction: 'Consulter le site de Jantegi',
     mealContact: 'Appeler Jantegi au 05 59 93 65 18',
     assocTitle: 'La place des parents à Errobi Ikastola',
-    assocIntro: 'Quand votre enfant entre à Errobi Ikastola, votre famille rejoint aussi l’association des parents d’élèves. Préparer les événements, entretenir les locaux, accueillir les nouvelles familles… Chacun prend part à la vie de l’ikastola. C’est aussi lors de ces événements que les parents font connaissance.',
+    assocIntro: 'Quand votre enfant entre à Errobi Ikastola, votre famille rejoint l’association des parents d’élèves. Préparer les événements, entretenir les locaux, accueillir les nouvelles familles… Chacun prend part à la vie de l’ikastola !',
     assocHeading: 'Que prend en charge l’association ?',
     assocBody: 'L’association emploie les ASEMS, achète le matériel pour les classes et contribue au financement des sorties scolaires. Les cotisations des familles, les ventes et les recettes des événements aident à couvrir ces dépenses.',
     chartTitle: 'Comment les décisions sont-elles prises ?',
@@ -374,8 +281,8 @@ export const copy = {
     },
     gatherings: 'Les commissions',
     commissions: [
-      ['Pedagogia · Pédagogie', 'Réunit les familles autour de questions d’éducation.'],
-      ['Besta Taldea · Fêtes et événements', 'Organise tout au long de l’année des fêtes et des événements pour financer le fonctionnement d’Errobi Ikastola. Ces rendez-vous sont aussi des occasions de se retrouver et de faire vivre l’euskara en dehors de l’école.'],
+      ['Hezkuntza · Pédagogie', 'Réunit les familles autour de questions d’éducation.'],
+      ['Besta · Fêtes et événements', 'Organise tout au long de l’année des fêtes et des événements pour financer le fonctionnement d’Errobi Ikastola. Ces rendez-vous sont aussi des occasions de se retrouver et de faire vivre l’euskara en dehors de l’école.'],
       ['Garbiketa · Ménage', 'Organise les tours de ménage et prévoit le matériel nécessaire.'],
       ['Euskaraz Bizi · Vivre en euskara', 'Propose des occasions de se retrouver et de partager des activités en euskara.'],
       ['Txintxuketa · Entretien', 'S’occupe de l’entretien des locaux et des réparations.'],
@@ -397,6 +304,7 @@ export const copy = {
       ['Notre enfant ne parle pas encore euskara. Peut-il entrer en maternelle à Errobi Ikastola ?', 'Oui. Certains enfants connaissent déjà l’euskara, d’autres découvrent la langue à leur arrivée. Les enseignants et les ASEMS accompagnent chacun dans ses premiers échanges.'],
       ['Comment les enfants prennent-ils l’habitude de parler euskara entre eux ?', 'C’est tout l’intérêt du système immersif ! Les enfants entendent l’euskara tout au long de leur journée. Dans un jeu ou en classe, les enfants s’adressent directement à leurs camarades. Retrouver l’euskara dans tous les moments de la journée les aide à l’utiliser de plus en plus spontanément.'],
       ['Comment accompagner mon enfant si je ne parle pas euskara ?', 'Demandez-lui de vous raconter un moment de sa journée avec ses mots, en euskara ou dans la langue que vous partagez. Votre intérêt pour ce qu’il apprend compte. Vous pouvez aussi échanger avec son enseignant sur ses progrès. AEK propose des cours d’euskara aux parents. Des ateliers sont également organisés dans l’année pour accompagner les parents non-bascophones.'],
+      ['Mon enfant peut-il entrer en toute petite section à Errobi Ikastola ?', 'Oui, nous accueillons les enfants en toute petite section à partir de janvier. L’accueil se fait uniquement à la demi-journée, sans repas à Jantegi.'],
       ['Mon enfant fréquente déjà une autre école. Peut-il rejoindre Errobi Ikastola ?', 'Si votre enfant est scolarisé en dehors du réseau Seaska, prenez contact avec l’ikastola. L’équipe éducative étudiera sa demande avec vous en tenant compte de son parcours.'],
       ['Que signifie, pour notre famille, rejoindre une école associative ?', 'En inscrivant son enfant à l’ikastola, chaque famille rejoint automatiquement l’association des parents d’élèves et prend part aux décisions de l’école. Concrètement, chaque famille s’inscrit dans une commission et participe à plusieurs tours de travail. Pendant la visite, vous pourrez échanger avec des parents sur la façon dont ces engagements s’organisent au fil de l’année !'],
       ['Où trouver des idées pour vivre l’euskara en dehors de l’école ?', 'L’espace parents de ON! propose des contes, des jeux, des vidéos et des conseils. Vous pouvez y choisir une activité qui plaît à votre enfant et la découvrir ensemble.']
@@ -408,5 +316,6 @@ export const copy = {
     seaska: 'La fédération Seaska',
     quickContact: 'Envie de visiter l’école ?',
     explore: 'Explorer les ressources de ON!'
-  }
-};
+  };
+
+export const copy = { eu, fr };

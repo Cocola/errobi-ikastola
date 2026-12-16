@@ -1,0 +1,33 @@
+---
+import { copy } from '../data/content';
+import { type Lang } from '../data/routes';
+import { school } from '../data/school';
+import PageHeading from '../components/PageHeading.astro';
+import Shortcuts from '../components/Shortcuts.astro';
+import PrintPhoto from '../components/PrintPhoto.astro';
+import Link from '../components/Link.astro';
+import Action from '../components/Action.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<PageHeading {lang} page="daily" title={t.dailyHeading} />
+<Shortcuts {lang} />
+<article class="article wrap daily-story">
+  <div class="editorial-spread">
+    <div class="reading">
+      {t.dailySections.map(([title,text]) => <section><h2>{title}</h2><p>{text}</p></section>)}
+    </div>
+    <div class="daily-photo"><PrintPhoto {lang} id="reading" corner /></div>
+  </div>
+  <section class="song-note">
+    <div><h2>{t.songs}</h2><p>{t.songsIntro}</p></div>
+    <Link href={'mailto:'+school.email+'?subject=Kantuz-liburua'} label={t.bookLink} icon="mail" />
+  </section>
+  <section class="family-resources">
+    <h2>{t.familyTitle}</h2><p>{t.familyBody}</p>
+    <Link href={t.familyUrl} label={t.familyLink} icon="external" />
+  </section>
+</article>
+<Action {lang} />

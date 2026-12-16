@@ -1,5 +1,13 @@
 {
-  "framework": null,
-  "buildCommand": "node src/build.mjs",
-  "outputDirectory": "site"
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/fr/systeme-scolaire/", "destination": "/fr/l-ikastola/", "permanent": true },
+    { "source": "/eu/systeme-scolaire/", "destination": "/eu/ikastola/", "permanent": true },
+    { "source": "/fr/informations/", "destination": "/fr/au-quotidien/", "permanent": true },
+    { "source": "/eu/informations/", "destination": "/eu/egunerokoa/", "permanent": true },
+    { "source": "/eu/association/", "destination": "/eu/elkartea/", "permanent": true }
+  ]
 }

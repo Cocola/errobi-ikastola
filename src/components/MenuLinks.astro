@@ -1,0 +1,16 @@
+---
+import { copy } from '../data/content';
+import { school } from '../data/school';
+import { pathFor, type Route } from '../data/routes';
+import Link from './Link.astro';
+
+type Props = Route;
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const primary = ['school', 'daily', 'association', 'contact'] as const;
+const faqLabel = lang === 'eu' ? 'Ohiko galderak' : 'FAQ';
+const faqHref = page === 'contact' ? '#faq' : pathFor(lang,'contact') + '#faq';
+---
+{primary.map(key => <a href={pathFor(lang,key)} aria-current={page === key ? 'page' : undefined}>{t.titles[key]}</a>)}
+<a href={faqHref} aria-label={faqLabel+' · '+t.faqTitle}>{faqLabel}</a>
+<Link href={school.donations} label={t.support} class="support-link" icon="external" />

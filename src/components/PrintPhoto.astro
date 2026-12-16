@@ -1,0 +1,26 @@
+---
+import { photographs, type Photograph } from '../data/school';
+import type { Lang } from '../data/routes';
+import Icon from './Icon.astro';
+import Petals from './Petals.astro';
+
+interface Props { lang: Lang; id: keyof typeof photographs; corner?: boolean }
+const {lang, id, corner} = Astro.props;
+const photo: Photograph = photographs[id];
+const [caption, alt] = photo[lang];
+const label = lang === 'eu' ? 'Jatorrizko argitalpena' : 'Publication originale';
+const lastSpace = caption.lastIndexOf(' ') + 1;
+---
+<figure class="print-photo">
+  <div class="print-image">
+    <img src={'/assets/'+photo.file+'.webp'} width={photo.width} height={photo.height} loading="lazy" decoding="async" alt={alt} />
+    {corner && <Petals corner="upper-right" />}
+  </div>
+  <figcaption>
+    {photo.source ?
+      <a target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint"
+        href={photo.source} aria-label={caption+' · '+label}>{caption.slice(0,lastSpace)}<span class="credit-end">{caption.slice(lastSpace)}<Icon name="external" /></span></a>
+      : caption}
+    {photo.credit && <small>© {photo.credit}</small>}
+  </figcaption>
+</figure>

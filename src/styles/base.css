@@ -1,0 +1,27 @@
+@font-face {
+  font-family: Spartan;
+  src: url("/assets/fonts/LeagueSpartan.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Quicksand;
+  src: url("/assets/fonts/Quicksand.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --ink: #173d35;
+  --green: #27705f;
+  --paper: #fffcf5;
+  --line: #cdd7cd;
+  --mint: #95cfcc;
+  --coral: #f25450;
+  --gold: #f8bf6b;
+  --sky: #d3e8fc;
+  --body: Quicksand, sans-serif;
+  --display: Spartan, sans-serif;
+  --menu-bar-height: 90px;
+  --trim: 22px;
+  scroll-padding-top: calc(var(--menu-bar-height) - var(--trim) + 18px);
+}

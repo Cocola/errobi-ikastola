@@ -1,0 +1,23 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Lang } from '../data/routes';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; faq?: boolean }
+const { lang, faq } = Astro.props;
+const t = copy[lang];
+const cards = [
+  { href: pathFor(lang,'hours'), icon: 'clock', label: t.titles.hours, hint: t.hoursHint },
+  { href: pathFor(lang,'meals'), icon: 'dish', label: t.titles.meals, hint: t.mealHint },
+  { href: pathFor(lang,'contact')+'#faq', icon: 'question', label: t.faqTitle, hint: t.faqHint },
+] as const;
+---
+<nav class="quick wrap" aria-label={t.quick}>
+  {cards.slice(0,faq ? 3 : 2).map(({href,icon,label,hint}) =>
+    <a class="shortcut" href={href}>
+      <span class="icon-disc"><Icon name={icon} /></span>
+      <span><strong>{label}</strong><small>{hint}</small></span>
+      <Icon name="arrow" />
+    </a>
+  )}
+</nav>

@@ -1,20 +1,27 @@
 # Errobi Ikastola
 
-Le site statique s’ouvre en euskara. Les deux langues possèdent une page distincte pour chaque rubrique, y compris la cantine et la garderie.
+Le site bilingue utilise Astro et TypeScript. La compilation produit du HTML statique dans `dist/`. Les composants partagés sont rendus à la compilation. Le site s’ouvre en euskara. Chaque rubrique possède aussi une adresse française.
 
-## Aperçu local
+## Développement
 
-Depuis ce dossier, lancer `node src/build.mjs`, puis `python3 -m http.server 8472 --bind 127.0.0.1 --directory site` et ouvrir [l’accueil](http://127.0.0.1:8472/). Le fichier `site/index.html` s’ouvre aussi directement dans un navigateur.
+Utiliser Node 24 (voir `.nvmrc`) et npm. Après `nvm use` et `npm ci`, lancer `npm run dev` puis ouvrir [l’accueil local](http://127.0.0.1:8472/).
+
+- `npm run check` vérifie les types et les composants Astro.
+- `npm run build` génère les pages, les images responsives, le sitemap et le fichier robots.txt.
+- `npm run preview` sert la dernière compilation en HTTP.
+- `npm test` lance les contrôles de types, la compilation et les tests Playwright avec Google Chrome installé. Les tests utilisent le port 4849.
 
 ## Modifier le site
 
-Les textes et les adresses des rubriques se trouvent dans `src/content.mjs`, les gabarits dans `src/build.mjs`. Après modification, lancer `node src/build.mjs` pour régénérer les pages dans `site/`. Les styles, polices, visuels et scripts sont servis localement depuis `site/assets/`.
-
-Le carrousel et les rubriques utilisent les photos présentes dans `site/assets/`. La version partagée présente six images, de la cour aux archives de l’ikastola. La photo de lecture illustre la page « Au quotidien ». Les autres photos de la maquette restent dans le dossier local.
+- `src/data/content.ts` regroupe les textes et les adresses. L’objet français suit la structure de l’objet basque.
+- `src/data/school.ts` contient les coordonnées, le trombinoscope et les légendes. Les images publiques vont dans `public/assets/`. Le carrousel sélectionne explicitement six photos. Ne pas placer les documents et photos de travail dans le dossier public.
+- `src/data/routes.ts` et `src/pages/[...path].astro` associent chaque rubrique à une vue, dans les deux langues. Le domaine canonique est défini dans `astro.config.mjs`. Les anciennes adresses redirigées sont dans `vercel.json`.
+- `src/layouts/Layout.astro` contient les métadonnées et le cadre commun. Les sept rubriques se trouvent dans `src/views/`, les éléments réutilisables dans `src/components/`, les styles partagés dans `src/styles/` et les interactions dans `src/scripts/`.
+- Pour la prochaine rentrée, vérifier les horaires dans `Hours.astro`, les indications des deux portails dans `GateMap.astro` et les libellés correspondants dans `content.ts`. Le bandeau d’accueil se règle dans `OpenDay.astro`. Après le 30 janvier 2027 à midi, il est masqué au chargement et retiré du HTML à la prochaine compilation.
 
 ## Relecture avant publication
 
-Faire relire l’euskara par l’équipe de Kanbo. Les sept rubriques reprennent la relecture française de décembre 2026. Vérifier les horaires et les coordonnées à chaque rentrée. Les six questions des familles figurent dans « Inscriptions et contact » et le lien « Soutenir » ouvre directement le formulaire de don. Le carnet de chants se demande par courriel en attendant la confirmation du lien de téléchargement.
+Faire relire l’euskara par l’équipe de Kanbo. Les sept rubriques reprennent la relecture française de décembre 2026. Vérifier les horaires et les coordonnées à chaque rentrée. Les sept questions des familles figurent dans « Inscriptions et contact » et le lien « Soutenir » ouvre le formulaire de don. Le carnet de chants se demande par courriel.
 
 - [Horaires publiés par l’ikastola](https://www.errobi-ikastola-kanbo.com/fr/informations)
 - [Restaurant scolaire de Cambo-les-Bains](https://sivu-artzamendi.fr/)

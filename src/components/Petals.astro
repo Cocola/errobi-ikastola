@@ -1,0 +1,10 @@
+---
+import Decoration from '../images/decoration.svg';
+interface Props { corner?: 'lower-left' | 'upper-right' }
+const {corner} = Astro.props;
+---
+{corner ? (
+  <span class={'corner-spray spray-' + corner} aria-hidden="true">
+    <Decoration class="petals" aria-hidden="true" focusable="false" />
+  </span>
+) : <Decoration class="petals" aria-hidden="true" focusable="false" />}

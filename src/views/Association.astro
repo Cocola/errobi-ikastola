@@ -1,0 +1,21 @@
+---
+import { copy } from '../data/content';
+import { type Lang } from '../data/routes';
+import PageHeading from '../components/PageHeading.astro';
+import PrintPhoto from '../components/PrintPhoto.astro';
+import AssociationChart from '../components/AssociationChart.astro';
+import Action from '../components/Action.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<PageHeading {lang} page="association" title={t.assocTitle} />
+<article class="article wrap association-story">
+  <div class="community-spread">
+    <PrintPhoto {lang} id="plaque" corner />
+    <div><h2>{t.assocHeading}</h2><p>{t.assocBody}</p></div>
+  </div>
+  <AssociationChart {lang} />
+</article>
+<Action {lang} support />

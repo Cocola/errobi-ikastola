@@ -1,0 +1,56 @@
+.school-chart { margin-top: clamp(40px,6vw,90px); }
+.chart-heading { position: relative; padding-right: clamp(58px,15%,170px); }
+.cut-chart-leaf { width: clamp(45px,10vw,138px); right: 2%; top: 10%; rotate: -14deg; }
+.chart-hint { margin-top: .5em; }
+.chart-board {
+  --wire: #739c8e;
+  margin-top: 20px; padding: clamp(12px,3vw,40px);
+  border: clamp(8px,1.3vw,18px) solid transparent; border-radius: 8px 32px 10px 24px;
+  background: linear-gradient(var(--paper),var(--paper)) padding-box,
+              var(--sky) url('/assets/baso-berri.webp') center / 420px auto repeat border-box;
+}
+.chart-node { position: relative; background: var(--paper); border: 1px solid #9bb9aa; border-radius: 6px 15px 6px 10px; }
+.chart-node summary {
+  display: flex; justify-content: space-between; align-items: center; gap: .75em;
+  min-height: 48px; padding: 12px 16px; list-style: none; cursor: pointer;
+  font: 700 1.18rem/1.12 var(--display); border-radius: inherit;
+}
+.chart-node summary:hover { background-color: #173d350a; }
+.chart-node[open] { border-color: var(--green); }
+.chart-node p { padding: 0 16px 15px; font-size: 1rem; line-height: 1.5; }
+.chart-assembly { max-width: 32rem; margin-inline: auto; }
+.chart-assembly { background: var(--ink); color: var(--paper); }
+.chart-bureau { background: #fae5bb; }
+.chart-council { background: var(--sky); }
+.chart-branches {
+  position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;
+  align-items: start; padding: 32px 0;
+  background: linear-gradient(var(--wire),var(--wire)) calc(25% - 5px) 100% / 2px calc(100% - 16px) no-repeat;
+}
+.chart-branches::before {
+  content: ''; position: absolute; inset: 16px calc(25% - 5px) auto;
+  height: 16px; border: 2px solid var(--wire); border-bottom: 0;
+}
+.chart-branches::after {
+  content: ''; position: absolute; left: 50%; width: 2px; background: var(--wire);
+}
+.chart-branches::after { top: 0; height: 16px; }
+.chart-commissions { position: relative; background: #e0eeea; border: 1px solid #9bb9aa; border-radius: 6px 22px 6px 12px; padding: clamp(14px,2.4vw,30px); }
+.chart-commissions .spray-upper-right { right: 10px; top: 6px; }
+.chart-commissions .petals { width: clamp(32px,4.4vw,58px); }
+.chart-commissions h3 { font-size: clamp(1.65rem,3vw,2.35rem); }
+.chart-commissions > p { margin: .5em 0 1em; }
+.chart-missions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; align-items: start; }
+@media (max-width: 700px) {
+  .chart-missions { grid-template-columns: 1fr; }
+  .chart-branches {
+    grid-template-columns: 1fr; gap: 10px; padding: 14px 0 14px 18px;
+    background: linear-gradient(var(--wire),var(--wire)) 5px 0 / 2px 100% no-repeat;
+  }
+  .chart-branches::before, .chart-branches::after { display: none; }
+  .chart-branches > details::before {
+    content: ''; position: absolute; right: 100%; top: 23px; width: 13px; height: 2px; background: var(--wire);
+  }
+  .chart-node summary { padding-inline: 12px; }
+  .chart-assembly { max-width: none; }
+}

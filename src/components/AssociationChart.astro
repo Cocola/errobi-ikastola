@@ -1,0 +1,30 @@
+---
+import '../styles/chart.css';
+import { copy } from '../data/content';
+import type { Lang } from '../data/routes';
+import ChartNode from './ChartNode.astro';
+import Cut from './Cut.astro';
+import Petals from './Petals.astro';
+
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang];
+const roles = t.chartRoles;
+---
+<section class="school-chart" id="organigramme" aria-labelledby="chart-title">
+  <div class="chart-heading">
+    <h2 id="chart-title">{t.chartTitle}</h2><p class="chart-hint">{t.chartHint}</p>
+    <Cut motif="hostoa" position="chart-leaf" />
+  </div>
+  <div class="chart-board">
+    <ChartNode entry={roles.assembly} class="chart-assembly" />
+    <div class="chart-branches">
+      <ChartNode entry={roles.bureau} class="chart-bureau" />
+      <ChartNode entry={roles.council} class="chart-council" />
+    </div>
+    <section class="chart-commissions">
+      <Petals corner="upper-right" />
+      <h3>{t.gatherings}</h3><p>{roles.commissionIntro}</p>
+      <div class="chart-missions">{t.commissions.map(entry => <ChartNode {entry} />)}</div>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import { copy } from '../data/content';
+import { school } from '../data/school';
+import { pathFor, type Lang } from '../data/routes';
+import Cut from './Cut.astro';
+import Link from './Link.astro';
+
+interface Props { lang: Lang; support?: boolean }
+const {lang, support} = Astro.props;
+const t = copy[lang];
+---
+<section class:list={['action', {support}]}>
+  <Cut motif="hazia" position="action-seed" />
+  <Cut motif="hostoa" position="action-leaf" />
+  <div class="wrap action-inner">
+    {support ? <>
+      <div><h2>{t.gift}</h2><p>{t.giftIntro}</p></div>
+      <Link href={school.donations} label={t.giftAction} class="button light" icon="external" />
+    </> : <>
+      <h2>{t.quickContact}</h2>
+      <Link href={pathFor(lang,'contact')} label={t.contactAction} class="button light" />
+    </>}
+  </div>
+</section>

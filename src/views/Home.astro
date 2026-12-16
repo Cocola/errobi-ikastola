@@ -1,0 +1,70 @@
+---
+import { copy } from '../data/content';
+import { pathFor, type Lang } from '../data/routes';
+import { getImage } from 'astro:assets';
+import portal from '../images/kanbo-1440.webp';
+import Link from '../components/Link.astro';
+import Cut from '../components/Cut.astro';
+import Icon from '../components/Icon.astro';
+import Petals from '../components/Petals.astro';
+import Album from '../components/Album.astro';
+import OpenDay from "../components/OpenDay.astro";
+import Shortcuts from '../components/Shortcuts.astro';
+import Action from '../components/Action.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const icons = ['book','sun','dish'] as const;
+const medium = await getImage({src: portal, width: 960, format: 'webp', quality: 85});
+---
+<OpenDay {lang} />
+<section class="poster-stage">
+  <div class="hero wrap">
+    <div class="hero-copy">
+      <h1>{t.hero[0]} <em>{t.hero[1]}</em></h1>
+      <p>{t.intro}</p>
+      <div class="hero-actions">
+        <Link href={pathFor(lang,'school')+'#proiektua'} label={t.discover} class="button" />
+        <Link href={pathFor(lang,'school')+'#taldea'} label={t.meet} />
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="photo-mask">
+        <img class="school-photo" src="/assets/kanbo-720.webp"
+          srcset={'/assets/kanbo-720.webp 720w, '+medium.src+' 960w, '+portal.src+' 1440w'}
+          sizes="(min-width: 860px) min(46vw, 630px), min(578px, calc(83vw - 14px))"
+          width={portal.width} height={portal.height} alt={t.photo} fetchpriority="high" />
+      </div>
+      <figcaption><Icon name="pin" />{t.place}</figcaption>
+      <Petals corner="lower-left" />
+    </figure>
+  </div>
+</section>
+<section class="story wrap">
+  <div class="story-intro">
+    <Cut motif="hostoa" position="story-leaf" /><Cut motif="hegoa" position="story-wing" />
+    <h2>{t.storyTitle}</h2>
+  </div>
+  <div class="moments">
+    {t.scenes.map(([name, body],i) =>
+      <article class="moment">
+        <span class="icon-disc"><Icon name={icons[i]} /></span>
+        <div><h3>{name}</h3><p>{body}</p></div>
+      </article>
+    )}
+  </div>
+</section>
+<section class="question wrap">
+  <div>
+    <h2>{t.localTitle}</h2><p>{t.schoolLocal}</p>
+    <Link href={pathFor(lang,'association')} label={t.parentsLink} />
+  </div>
+  <Cut motif="txoria" position="question" />
+</section>
+<section class="home-practical">
+  <div class="wrap"><h2>{t.quick}</h2></div>
+  <Shortcuts {lang} faq />
+</section>
+<Album {lang} />
+<Action {lang} support />

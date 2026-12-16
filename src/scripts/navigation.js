@@ -45,7 +45,7 @@ window.addEventListener('pageshow', event => {
 const languageLink = document.querySelector('.language');
 function syncLanguageSection() {
   const section = document.getElementById(location.hash.slice(1));
-  languageLink.hash = section?.matches('main section[id]') ? location.hash : '';
+  languageLink.hash = section?.matches('main :is(section, figure, details)[id]') ? location.hash : '';
 }
 syncLanguageSection();
 window.addEventListener('hashchange', syncLanguageSection);
