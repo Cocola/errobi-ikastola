@@ -47,7 +47,11 @@ function render(lang, key, file) {
   function navLink(k) {
     return '<a href="'+url(k)+'"'+(k === key ? ' aria-current="page"' : '')+'>'+t.titles[k]+'</a>';
   }
-  const menuLinks = primary.map(navLink).join('') + link(school.donations,t.support,'support-link','external');
+  const faqHref = key === 'contact' ? '#faq' : url('contact')+'#faq';
+  const faqLabel = lang === 'eu' ? 'Ohiko galderak' : 'FAQ';
+  const menuLinks = primary.map(navLink).join('') +
+    `<a href="${faqHref}" aria-label="${faqLabel} · ${t.faqTitle}">${faqLabel}</a>` +
+    link(school.donations,t.support,'support-link','external');
   const closeMenu = lang === 'eu' ? 'Itxi' : 'Fermer';
   const header = `<header class="header">
     <div class="header-ink" aria-hidden="true">${cut('hegoa','mast-right')}</div>
@@ -86,7 +90,7 @@ function render(lang, key, file) {
       [url('hours'), 'clock', t.titles.hours, t.hoursHint],
       [url('meals'), 'dish', t.titles.meals, t.mealHint]
     ];
-    if (withFAQ) cards.push([url('contact')+'#faq', 'question', t.faqTitle, t.faqHint]);
+    if (withFAQ) cards.push([faqHref, 'question', t.faqTitle, t.faqHint]);
     return `<nav class="quick wrap" aria-label="${t.quick}">${cards.map(([href,symbol,label,hint])=>
       `<a class="shortcut" href="${href}"><span class="icon-disc">${icon(symbol)}</span><span><strong>${label}</strong><small>${hint}</small></span>${icon('arrow')}</a>`).join('')}</nav>`;
   }
@@ -257,7 +261,7 @@ function render(lang, key, file) {
           ${associationChart()}
         </article>`+support;
       case 'contact':
-        return heading()+`<article class="article wrap contact-page">
+        return heading(t.titles.contact,link(faqHref,t.faqTitle,'text-link faq-jump'))+`<article class="article wrap contact-page">
           <div class="editorial-spread contact-spread">
             <div class="reading">
               <div class="contact-options">

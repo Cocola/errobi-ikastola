@@ -3,6 +3,31 @@ const trigger = menu.querySelector('summary');
 const header = menu.closest('header');
 const background = document.querySelectorAll('main, .footer, .mobile-contact, .skip');
 
+// Shift the bar without reflowing the page or changing the scroll position.
+function updateHeader() {
+  header.classList.toggle('is-compact', window.scrollY > 80);
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);
+
+// Highlight the FAQ when the reader reaches it on the contact page.
+const faqSection = document.getElementById('faq');
+if (faqSection && 'IntersectionObserver' in window) {
+  const contactLinks = header.querySelectorAll('a[aria-current="page"]');
+  const faqLinks = header.querySelectorAll('a[href="#faq"]');
+  new IntersectionObserver(([entry]) => {
+    for (const link of contactLinks) {
+      if (entry.isIntersecting) link.removeAttribute('aria-current');
+      else link.setAttribute('aria-current', 'page');
+    }
+    for (const link of faqLinks) {
+      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-85px 0px -120px 0px' }).observe(faqSection);
+}
+
 function syncMenu() {
   background.forEach(element => { element.inert = menu.open; });
 }
