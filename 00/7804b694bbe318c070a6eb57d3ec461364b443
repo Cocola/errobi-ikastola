@@ -1,0 +1,138 @@
+tsconfig.json
+  s_5b87aae6df6a40::t_9553f6bcead370 1-5
+.nvmrc
+  s_5b87aae6df6a40::t_10ea9764a587ef 1
+src/components/Shortcuts.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-23
+src/views/Meals.astro
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-16
+src/components/Icon.astro
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-16
+src/pages/robots.txt.ts
+  s_5b87aae6df6a40::t_9553f6bcead370 1-4
+vercel.json
+  s_5b87aae6df6a40::t_9553f6bcead370 2-12
+src/views/Home.astro
+  s_5b87aae6df6a40::t_64b796d832071a 11,21
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-10,12-20,22-70
+src/styles/chart.css
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-43
+  s_5b87aae6df6a40::t_392cefd6978f8b 44-56
+src/views/Daily.astro
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-33
+src/components/MenuLinks.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-16
+src/components/Faq.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-22
+src/components/Cut.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-8
+src/views/Contact.astro
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-29,31-37
+  s_5b87aae6df6a40::t_64b796d832071a 30
+README.md
+  s_5b87aae6df6a40::t_abcb76176bedf9 3,5,7,9-12,14,16-20,24
+src/components/PageHeading.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-11
+src/components/Link.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-16
+src/components/Album.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-24
+astro.config.mjs
+  s_5b87aae6df6a40::t_9553f6bcead370 1-8
+src/pages/sitemap.xml.ts
+  s_5b87aae6df6a40::t_9553f6bcead370 1-11
+src/components/Petals.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1,3-5
+  s_5b87aae6df6a40::t_f4745c9e711110 2,6-10
+src/views/Hours.astro
+  s_5b87aae6df6a40::t_658df916d9e284 26,28-31,36,39,41-42
+  s_5b87aae6df6a40::t_0be8bc7fbd3b72 5,27,33-35,37-38,40,43-44
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-4,6-25,32
+src/components/Action.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-24
+src/scripts/navigation.js
+  s_5b87aae6df6a40::t_658df916d9e284 1-51
+src/views/School.astro
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-39,41-48
+  s_5b87aae6df6a40::t_64b796d832071a 40
+src/styles/global.css
+  s_5b87aae6df6a40::t_a8461318bbc68e 45,356
+  s_5b87aae6df6a40::t_392cefd6978f8b 395-396,425
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-44,46-355,357-394,397-424,426-517
+  s_5b87aae6df6a40::t_658df916d9e284 518-527
+.gitignore
+  s_5b87aae6df6a40::t_ad1b6ab33e415b 11-16
+package.json
+  s_5b87aae6df6a40::t_10ea9764a587ef 16,18
+  s_5b87aae6df6a40::t_75fd1f4130f6e5 26
+  s_5b87aae6df6a40::t_ad1b6ab33e415b 1-4,8-15,17,19-23,27-28
+  s_5b87aae6df6a40::t_c360ef554df767 5-7,24-25
+.vercelignore
+  s_5b87aae6df6a40::t_9553f6bcead370 4-7
+src/scripts/motion.js
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-59
+tests/site.spec.ts
+  s_5b87aae6df6a40::t_f6068bb0b53d6f 83
+  s_5b87aae6df6a40::t_dacc7a8bc44298 1-51,53-82,84-86,88-154
+  s_5b87aae6df6a40::t_abcb76176bedf9 87
+  s_5b87aae6df6a40::t_0ed460d8de1cd3 52
+src/layouts/Layout.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-72
+src/pages/[...path].astro
+  s_5b87aae6df6a40::t_9553f6bcead370 1-29
+src/data/content.ts
+  s_5b87aae6df6a40::t_64b796d832071a 27,45,51,54,68,111,124-125,147,187,205,211,214,228,271,284-285,307
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-26,28-44,46-50,52-53,55-67,69-95,97-110,112-123,126-146,148-186,188-204,206-210,212-213,215-227,229-255,257-262,264-270,272-283,286-306,308-321
+  s_5b87aae6df6a40::t_75fd1f4130f6e5 96,256
+  s_5b87aae6df6a40::t_658df916d9e284 263
+src/data/school.ts
+  s_5b87aae6df6a40::t_658df916d9e284 1-2
+  s_5b87aae6df6a40::t_5bdfe7462d2145 3-116
+src/styles/base.css
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-27
+src/components/Footer.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-22
+src/components/Team.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-40
+src/components/AssociationChart.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-30
+src/styles/album.css
+  s_5b87aae6df6a40::t_5bdfe7462d2145 1-30
+src/components/PrintPhoto.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-26
+src/data/routes.ts
+  s_5b87aae6df6a40::t_9553f6bcead370 1-23
+src/components/ChartNode.astro
+  s_5b87aae6df6a40::t_f4745c9e711110 1-7
+src/views/Association.astro
+  s_5b87aae6df6a40::t_585dcc33eb01c3 1-21
+src/components/GateMap.astro
+  s_5b87aae6df6a40::t_658df916d9e284 13,107
+  s_5b87aae6df6a40::t_d95617929cd4e6 19
+  s_5b87aae6df6a40::t_abcb76176bedf9 100
+  s_5b87aae6df6a40::t_fa85c0c937f5f9 1-12,14-18,20-99,101-106,108-112
+src/components/Header.astro
+  s_5b87aae6df6a40::t_5ff8de4b3ff13b 1-42
+src/components/OpenDay.astro
+  s_5b87aae6df6a40::t_fa85c0c937f5f9 1-40
+playwright.config.ts
+  s_5b87aae6df6a40::t_dacc7a8bc44298 1-17
+src/scripts/menu.js
+  s_5b87aae6df6a40::t_abcb76176bedf9 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "007804b694bbe318c070a6eb57d3ec461364b443",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
