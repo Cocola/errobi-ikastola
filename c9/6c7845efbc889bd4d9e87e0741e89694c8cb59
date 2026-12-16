@@ -1,0 +1,27 @@
+site/assets/menu.js
+  s_5b87aae6df6a40::t_a40574c3977cdd 14-27,29-30
+  s_5b87aae6df6a40::t_cc9cc0990b98a2 6-13
+  s_5b87aae6df6a40::t_2e0bc930770fe0 28
+src/build.mjs
+  s_5b87aae6df6a40::t_73531b1d1a7f41 50-54,93,264
+site/assets/style.css
+  s_5b87aae6df6a40::t_cc9cc0990b98a2 44,131
+  s_5b87aae6df6a40::t_d33f4ddae98757 113-117,559-567,622
+  s_5b87aae6df6a40::t_99808e8cd20e8a 24-26,42-43,45-47,57,60,132-134,210,527,592-593,609-614
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c96c7845efbc889bd4d9e87e0741e89694c8cb59",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
