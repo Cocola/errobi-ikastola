@@ -14,6 +14,7 @@ Utiliser Node 24 (voir `.nvmrc`) et npm. Après `nvm use` et `npm ci`, lancer `n
 ## Modifier le site
 
 - `src/data/content.ts` regroupe les textes et les adresses. L’objet français suit la structure de l’objet basque.
+- En euskara, suivre les usages d’Iparralde des documents de Kanbo, y compris dans les menus, les textes alternatifs et les libellés accessibles. Employer « Ate idekiak » pour les portes ouvertes, « Hetsi » pour fermer et « xeila » pour le portail.
 - `src/data/school.ts` contient les coordonnées, le trombinoscope et les descriptions accessibles des photos. Les images publiques vont dans `public/assets/`. Le carrousel sélectionne explicitement six photos. Ne pas placer les documents et photos de travail dans le dossier public.
 - `src/data/routes.ts` et `src/pages/[...path].astro` associent chaque rubrique à une vue, dans les deux langues. Le domaine canonique est défini dans `astro.config.mjs`. Les anciennes adresses redirigées sont dans `vercel.json`.
 - `src/layouts/Layout.astro` contient les métadonnées et le cadre commun. Les sept rubriques se trouvent dans `src/views/`, les éléments réutilisables dans `src/components/`, les styles partagés dans `src/styles/` et les interactions dans `src/scripts/`.

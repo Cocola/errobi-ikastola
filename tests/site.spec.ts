@@ -25,6 +25,7 @@ test('Sitemap et pages bilingues sans JavaScript', async ({page,request}) => {
     expect(response?.ok()).toBe(true);
     expect(await response!.text()).toContain('<h1');
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    if (lang === 'eu') await expect(page.locator('#new-tab-hint')).toHaveText('Fitxa berri batean idekitzen da');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', site+path);
     for (const l of ['fr','eu','x-default'] as const) {
@@ -81,6 +82,7 @@ test('Menu, cantine, horaires et plan', async ({page}) => {
   const menu = page.locator('.nav-menu summary');
   const width = (await menu.boundingBox())!.width;
   await menu.click();
+  await expect(menu.locator('.close-label')).toHaveText('Hetsi');
   expect((await menu.boundingBox())!.width).toBe(width);
   await page.locator('.menu-shortcut').last().click();
   await expect(page).toHaveURL(/\/eu\/jantokia\/$/);
@@ -143,10 +145,14 @@ test('Bandeau et fin des portes ouvertes, heure de Paris', async ({page}) => {
   if (await banner.count()) {
     const popup = page.getByRole('dialog');
     await expect(popup).toHaveAccessibleName('Portes ouvertes');
+    await popup.getByText('Euskara').click();
+    await expect(popup).toHaveAccessibleName('Ate idekiak');
+    await expect(popup.locator('.dismiss')).toHaveAccessibleName('Hetsi');
     await page.keyboard.press('Escape');
     await expect(popup).toHaveCount(0);
     await page.locator('.language').click();
     await expect(page).toHaveURL(/\/eu\/$/);
+    await expect(banner.locator('strong')).toHaveText('Ate idekiak');
     await expect(popup).toHaveCount(0);
     await page.locator('.language').click();
     await expect(page).toHaveURL(/\/fr\/$/);
@@ -181,9 +187,11 @@ test('Invitation en euskara, traduction et accès à la visite', async ({page}) 
   await page.goto('/');
   test.skip(!await page.locator('#invitation').count(), 'Événement passé au moment de la compilation');
   const popup = page.getByRole('dialog');
-  await expect(popup).toHaveAccessibleName('Ate irekiak');
+  await expect(popup).toHaveAccessibleName('Ate idekiak');
+  await expect(popup.locator('.dismiss')).toHaveAccessibleName('Hetsi');
   await popup.getByText('Français').click();
   await expect(popup).toHaveAccessibleName('Portes ouvertes');
+  await expect(popup.locator('.dismiss')).toHaveAccessibleName('Fermer');
   await popup.getByText('Venir à l’ikastola').click();
   await expect(page).toHaveURL(/\/fr\/inscriptions-et-contact\/#bisita$/);
   await expect(page.locator('#bisita')).toBeInViewport();

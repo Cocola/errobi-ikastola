@@ -56,7 +56,7 @@ export const photographs = {
   trail: {
     file: 'kanbokorrika-bidea', width: 640, height: 480,
     fr: ['Sur les chemins de Kanboko’rrika', 'Un chemin bordé de grands arbres longe une prairie. On aperçoit les collines au loin.'],
-    eu: ['Kanboko’rrikako bideetan', 'Zuhaitz handiz inguratutako bidea pentze baten bazterretik doa. Mendiak ageri dira urrunean.']
+    eu: ['Kanboko’rrikako bideetan', 'Zuhaitz handiz inguratua den bidea pentze baten bazterretik doa. Mendiak ageri dira urrunean.']
   },
   plaque: {
     file: 'errobi-zurezko-plaka', width: 960, height: 640,
@@ -75,7 +75,7 @@ export const photographs = {
     file: '50-urte-kantuz', width: 1080, height: 720,
     source: 'https://www.instagram.com/errobi_ikastola/p/DaN_6EGjts9/',
     credit: 'Marc Mittoux',
-    eu: ['Ikastolako haurrak kantuz', 'Haurrak ikastolako patioan, akordeoi-jole baten ondoan.'],
+    eu: ['Ikastolako haurrak kantuz', 'Haurrak ikastolako jostalekuan, akordeoi-jole baten ondoan.'],
     fr: ['Les enfants chantent dans la cour', 'Les enfants sont réunis devant le bâtiment avec un accordéoniste.']
   },
   artwork: {
@@ -99,7 +99,7 @@ export const photographs = {
     file: 'juul-irakurketa', width: 840, height: 1050,
     source: 'https://www.instagram.com/errobi_ikastola/p/DFa2wFJIpay/',
     fr: ['Des livres en euskara à échanger en classe', 'Une élève de dos tient un livre ouvert devant le tableau de lecture Juul. Les couvertures des albums sont affichées au-dessus de gommettes colorées.'],
-    eu: ['Euskarazko liburuak elkarri trukatzen', 'Ikasle bat bizkarrez, liburu irekia eskuetan, Juul kanpainako taularen aitzinean. Liburuen azalak kolorezko gometsen gainean ageri dira.']
+    eu: ['Euskarazko liburuak elkarrekin trukatzen', 'Ikasle bat bizkarrez, liburu idekia eskuetan, Juul kanpainako taularen aitzinean. Liburuen azalak kolorezko gometsen gainean ageri dira.']
   },
   firstAid: {
     file: 'lehen-sorospenak', width: 625, height: 625,

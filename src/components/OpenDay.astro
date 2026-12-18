@@ -1,5 +1,6 @@
 ---
 import { pathFor, languages, type Lang } from '../data/routes';
+import { copy } from '../data/content';
 import Icon from './Icon.astro';
 import Petals from './Petals.astro';
 
@@ -9,12 +10,12 @@ const start = '2027-01-30T10:00:00+01:00';
 const end = '2027-01-30T12:00:00+01:00';
 const invitation = {
   eu: {
-    title: 'Ate irekiak', date: 'Urtarrilaren 30ean, larunbata', hours: '10:00 – 12:00',
-    town: 'Kanbo', visit: 'Ikastolara etorri', close: 'Itxi', other: 'Français',
+    title: 'Ate idekiak', date: 'Urtarrilaren 30ean, larunbata', hours: '10:00 – 12:00',
+    town: 'Kanbo', visit: copy.eu.visit, close: copy.eu.close, other: copy.eu.lang,
   },
   fr: {
     title: 'Portes ouvertes', date: 'Samedi 30 janvier', hours: '10 h – 12 h',
-    town: 'Cambo-les-Bains', visit: 'Venir à l’ikastola', close: 'Fermer', other: 'Euskara',
+    town: 'Cambo-les-Bains', visit: copy.fr.visit, close: copy.fr.close, other: copy.fr.lang,
   },
 };
 const t = invitation[lang];
