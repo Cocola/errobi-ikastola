@@ -14,10 +14,10 @@ Utiliser Node 24 (voir `.nvmrc`) et npm. Après `nvm use` et `npm ci`, lancer `n
 ## Modifier le site
 
 - `src/data/content.ts` regroupe les textes et les adresses. L’objet français suit la structure de l’objet basque.
-- `src/data/school.ts` contient les coordonnées, le trombinoscope et les légendes. Les images publiques vont dans `public/assets/`. Le carrousel sélectionne explicitement six photos. Ne pas placer les documents et photos de travail dans le dossier public.
+- `src/data/school.ts` contient les coordonnées, le trombinoscope et les descriptions accessibles des photos. Les images publiques vont dans `public/assets/`. Le carrousel sélectionne explicitement six photos. Ne pas placer les documents et photos de travail dans le dossier public.
 - `src/data/routes.ts` et `src/pages/[...path].astro` associent chaque rubrique à une vue, dans les deux langues. Le domaine canonique est défini dans `astro.config.mjs`. Les anciennes adresses redirigées sont dans `vercel.json`.
 - `src/layouts/Layout.astro` contient les métadonnées et le cadre commun. Les sept rubriques se trouvent dans `src/views/`, les éléments réutilisables dans `src/components/`, les styles partagés dans `src/styles/` et les interactions dans `src/scripts/`.
-- Pour la prochaine rentrée, vérifier les horaires dans `Hours.astro`, les indications des deux portails dans `GateMap.astro` et les libellés correspondants dans `content.ts`. Le bandeau d’accueil se règle dans `OpenDay.astro`. Après le 30 janvier 2027 à midi, il est masqué au chargement et retiré du HTML à la prochaine compilation.
+- Pour la prochaine rentrée, vérifier les horaires dans `Hours.astro`, les indications des deux portails dans `GateMap.astro` et les libellés correspondants dans `content.ts`. Le bandeau et l’invitation se règlent dans `OpenDay.astro`. L’invitation apparaît une fois par session sur l’accueil, dans la langue de la page. Les deux disparaissent le 30 janvier 2027 à midi, heure de Paris, et sont retirés du HTML à la prochaine compilation.
 
 ## Relecture avant publication
 

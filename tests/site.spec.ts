@@ -1,8 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { routes, pathFor } from '../src/data/routes';
 import { school } from '../src/data/school';
 
 const site = 'https://www.errobi-ikastola-kanbo.com';
+
+async function dismissInvitation(page: Page) {
+  if (await page.locator('.open-day').isVisible()) {
+    await page.locator('#invitation .dismiss').click();
+    await expect(page.locator('#invitation')).toBeHidden();
+  }
+}
 
 test('Sitemap et pages bilingues sans JavaScript', async ({page,request}) => {
   const xml = await (await request.get('/sitemap.xml')).text();
@@ -30,6 +37,7 @@ test('Sitemap et pages bilingues sans JavaScript', async ({page,request}) => {
     await expect(page.locator('a.language')).toHaveAttribute('href',pathFor(lang==='fr'?'eu':'fr',key));
     await expect(page.locator('.wide-nav .support-link')).toHaveAttribute('href',school.donations);
     expect(await page.locator('a[href^="https:"]:not([target="_blank"])').count()).toBe(0);
+    await expect(page.locator('.print-photo figcaption, .hero-figure figcaption')).toHaveCount(0);
     expect(await page.locator('img:not([alt])').count()).toBe(0);
   }
 });
@@ -69,6 +77,7 @@ test('Pages sans débordement, images et liens internes valides', async ({page})
 test('Menu, cantine, horaires et plan', async ({page}) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang','eu');
+  await dismissInvitation(page);
   const menu = page.locator('.nav-menu summary');
   const width = (await menu.boundingBox())!.width;
   await menu.click();
@@ -92,6 +101,8 @@ test('Menu, cantine, horaires et plan', async ({page}) => {
 
 test('FAQ, équipe, commissions, carrousel et navigation fixe', async ({page}) => {
   await page.goto('/fr/');
+  await dismissInvitation(page);
+  await expect(page.locator('a.print-image').first()).toHaveAttribute('target','_blank');
   await expect(page.locator('.album-track figure')).toHaveCount(6);
   await page.locator('.album-next').click();
   await expect(page.locator('.album-count')).toHaveText('2 / 6');
@@ -130,6 +141,16 @@ test('Bandeau et fin des portes ouvertes, heure de Paris', async ({page}) => {
   const banner = page.locator('.open-day');
   // Une compilation postérieure à la journée ne génère plus le bandeau.
   if (await banner.count()) {
+    const popup = page.getByRole('dialog');
+    await expect(popup).toHaveAccessibleName('Portes ouvertes');
+    await page.keyboard.press('Escape');
+    await expect(popup).toHaveCount(0);
+    await page.locator('.language').click();
+    await expect(page).toHaveURL(/\/eu\/$/);
+    await expect(popup).toHaveCount(0);
+    await page.locator('.language').click();
+    await expect(page).toHaveURL(/\/fr\/$/);
+    await expect(popup).toHaveCount(0);
     await expect(banner).toBeVisible();
     await banner.click();
     await expect(page).toHaveURL(/#bisita$/);
@@ -137,6 +158,7 @@ test('Bandeau et fin des portes ouvertes, heure de Paris', async ({page}) => {
   await page.clock.setFixedTime(new Date('2027-01-30T11:01:00Z'));
   await page.goto('/fr/');
   await expect(banner).toBeHidden();
+  await expect(page.locator('#invitation')).toBeHidden();
 });
 
 test('Animation initiale et transition de page', async ({page}) => {
@@ -147,8 +169,34 @@ test('Animation initiale et transition de page', async ({page}) => {
   }));
   await page.goto('/');
   await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('lift-print'))).toBe('ok');
+  await dismissInvitation(page);
   await page.locator('.hero .button').click();
   await expect(page).toHaveURL(/ikastola\/#proiektua$/);
   expect(await page.evaluate(()=>sessionStorage.getItem('cover-page'))).toBe('ok');
   await expect(page.locator('.cut-school-leaf')).toHaveAttribute('style',/transform/);
+});
+
+test('Invitation en euskara, traduction et accès à la visite', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2027-01-30T10:00:00Z'));
+  await page.goto('/');
+  test.skip(!await page.locator('#invitation').count(), 'Événement passé au moment de la compilation');
+  const popup = page.getByRole('dialog');
+  await expect(popup).toHaveAccessibleName('Ate irekiak');
+  await popup.getByText('Français').click();
+  await expect(popup).toHaveAccessibleName('Portes ouvertes');
+  await popup.getByText('Venir à l’ikastola').click();
+  await expect(page).toHaveURL(/\/fr\/inscriptions-et-contact\/#bisita$/);
+  await expect(page.locator('#bisita')).toBeInViewport();
+  await page.goBack();
+  await expect(page.locator('#invitation')).toBeHidden();
+});
+
+test('L’invitation et le bandeau expirent aussi sur la page ouverte', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2027-01-30T10:59:59Z'));
+  await page.goto('/fr/');
+  test.skip(!await page.locator('#invitation').count(), 'Événement passé au moment de la compilation');
+  await expect(page.locator('#invitation')).toBeVisible();
+  await page.clock.setFixedTime(new Date('2027-01-30T11:00:00Z'));
+  await expect(page.locator('#invitation')).toBeHidden();
+  await expect(page.locator('.open-day')).toBeHidden();
 });
