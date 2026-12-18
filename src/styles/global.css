@@ -340,8 +340,8 @@ thead { background:#e2eee7; }
   }
   .page-school .print-photo:focus-within .print-image { transform: translateY(-4px) scale(1.025); }
   .page-school .shortcut:focus-visible { transform: translateY(-3px); }
-  .page-school .text-link { transition: text-underline-offset .24s ease, text-decoration-color .24s ease; }
-  .page-school .text-link:is(:hover,:focus-visible) { text-underline-offset: .36em; text-decoration-color: var(--coral); }
+  .page-school .text-link { transition: text-underline-offset .24s ease; }
+  .page-school .text-link:is(:hover,:focus-visible) { text-underline-offset: .36em; }
   .page-school .text-link:focus-visible .icon { transform: translateX(3px); }
   .page-school .school-links .text-link:is(:hover,:focus-visible) .icon { transform: translateX(4px); }
 }
