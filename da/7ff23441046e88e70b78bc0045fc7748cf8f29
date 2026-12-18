@@ -1,0 +1,32 @@
+README.md
+  s_5b87aae6df6a40::t_8563a5132c09a7 17
+src/components/OpenDay.astro
+  s_5b87aae6df6a40::t_32ed9a88208282 3,13-14,18
+src/data/content.ts
+  s_5b87aae6df6a40::t_45d706d37c8e1d 42,49,66,84-85,108,126,140,147,150,154
+  s_5b87aae6df6a40::t_32ed9a88208282 23,28,31-32,35,38-39,51-52,54-55,57,59,61,69,81,86,88-90,92,95,104-105,112,114,121,129,136,145,148-149,151,184
+tests/site.spec.ts
+  s_5b87aae6df6a40::t_8563a5132c09a7 28,85,148-150,155,190-191,194
+src/data/school.ts
+  s_5b87aae6df6a40::t_32ed9a88208282 59,78,102
+src/components/Header.astro
+  s_5b87aae6df6a40::t_32ed9a88208282 27
+src/layouts/Layout.astro
+  s_5b87aae6df6a40::t_32ed9a88208282 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da7ff23441046e88e70b78bc0045fc7748cf8f29",
+  "prompts": {},
+  "sessions": {
+    "s_5b87aae6df6a40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a259ec-52b1-70b2-8835-d8cd0cc754bd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Fiascaro <n.fiascaro@gmail.com>"
+    }
+  }
+}
